@@ -14,6 +14,9 @@
   --brick:#A4321F; --ink-60:rgba(31,42,36,.62); --ink-40:rgba(31,42,36,.4); --line:rgba(31,42,36,.14);
   --serif:'Cormorant Garamond',Georgia,serif; --sans:'Inter',system-ui,sans-serif;
   --max:1280px; --gutter:24px;
+  --paper:#FBFAF7; --mist:#F1EDE6; --card:#FDFCF9; --glass:rgba(251,250,247,.58);
+  --soft:10px 10px 26px rgba(31,42,36,.055), -10px -10px 24px rgba(255,255,255,.95), inset 0 0 0 1px rgba(255,255,255,.7);
+  --soft-sm:6px 6px 16px rgba(31,42,36,.05), -6px -6px 14px rgba(255,255,255,.9), inset 0 0 0 1px rgba(255,255,255,.6);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:auto}
@@ -282,7 +285,7 @@ footer.shop b{color:var(--forest);font-weight:500}
   .cat-body{grid-template-columns:1fr}
   .filters{display:none}
   .grid{grid-template-columns:1fr 1fr}
-  .pdp{grid-template-columns:1fr;gap:32px}
+  .pdp{grid-template-columns:minmax(0,1fr);gap:32px}.pdp>*{min-width:0}
   .crud{grid-template-columns:1fr}
   .summary{position:static}
   .parcel{grid-template-columns:1fr}
@@ -727,6 +730,108 @@ header.shop .basket-link{position:relative;display:inline-flex;align-items:cente
 header.shop .basket-link svg{width:24px;height:24px;display:block;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 header.shop .basket-link .badge{position:absolute;top:-7px;right:-9px;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--gold);color:var(--forest);font:600 11px/18px var(--sans);text-align:center;letter-spacing:0;box-shadow:0 0 0 2px var(--linen)}
 header.shop .basket-link .badge:empty{display:none}
+
+/* v7: production mechanics + softer surfaces */
+#toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,16px);background:var(--forest);color:#F4F0E8;padding:12px 20px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:120;box-shadow:0 10px 30px rgba(31,42,36,.25)}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+.bhead{display:flex;justify-content:space-between;align-items:center;margin:0 0 14px}
+.linkbtn{background:none;border:0;color:var(--ink-60);font:inherit;font-size:14px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:6px 0}
+.linkbtn:hover{color:var(--brick)}
+.line .limg img{width:86px;height:110px;object-fit:cover;border-radius:4px}
+.line .lright{display:flex;flex-direction:column;align-items:flex-end;gap:10px;margin-left:auto}
+.lrm{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink-60);font-size:18px;line-height:1;cursor:pointer;transition:.2s}
+.lrm:hover{background:var(--brick);border-color:var(--brick);color:#fff}
+.empty{text-align:center;padding:56px 20px;color:var(--ink-60)}
+.empty svg{width:56px;height:56px;color:var(--dune);margin-bottom:14px}
+.empty h3{margin:0 0 6px;color:var(--forest);font-size:24px}
+.empty p{margin:0 0 20px;font-size:15px}
+.sizes.nudge{animation:nudge .5s ease}
+@keyframes nudge{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+/* fit: labelled rows instead of a colour-only bar */
+.fitrows{display:grid;gap:8px;margin:14px 0 12px}
+.frow{display:grid;grid-template-columns:112px minmax(0,1fr) 38px;align-items:center;gap:12px;font-size:14px;color:var(--ink-60)}
+.frow .fb{display:block;height:8px;border-radius:99px;background:var(--sand);overflow:hidden}
+.frow .fb i{display:block;height:100%;background:var(--dune);border-radius:99px}
+.frow b{text-align:right;font-weight:600;color:var(--ink-60)}
+.frow.main{color:var(--forest)}
+.frow.main .fb i{background:var(--forest)}
+.frow.main b{color:var(--forest)}
+@media(max-width:600px){.frow{grid-template-columns:96px minmax(0,1fr) 36px;gap:8px}}
+
+/* v7: account dashboard */
+.acct{display:grid;grid-template-columns:250px minmax(0,1fr);gap:36px;align-items:start}
+.acct-side{position:sticky;top:calc(var(--steps-h) + 84px)}
+.acct-me{display:flex;gap:12px;align-items:center;padding:16px;background:var(--linen);border-radius:10px;margin-bottom:14px}
+.acct-ava{width:44px;height:44px;border-radius:50%;background:var(--forest);color:var(--gold);display:grid;place-items:center;font:600 18px var(--serif);flex:none}
+.acct-me b{display:block;font-size:15px}
+.acct-nav{display:grid;border-top:1px solid var(--line)}
+.acct-nav a{display:flex;align-items:center;gap:12px;padding:12px 8px;border-bottom:1px solid var(--line);color:var(--ink-60);font-size:14px;text-decoration:none;transition:.2s}
+.acct-nav a svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.acct-nav a:hover{color:var(--forest);padding-left:12px}
+.acct-nav a.act{color:var(--forest);font-weight:600}
+.acct-nav a.act svg{stroke:var(--gold)}
+.acct-nav .acct-n{margin-left:auto;font-style:normal;font-size:12px;background:var(--sand);border-radius:99px;padding:1px 8px;color:var(--ink-60)}
+.acct-nav a.act .acct-n{background:var(--forest);color:#fff}
+.acct-nav .acct-out{color:var(--brick);margin-top:8px;border-bottom:0}
+.acct-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:28px}
+.astat{display:flex;flex-direction:column;gap:8px;padding:16px 18px;background:#fff;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--ink-60);font-size:13px;transition:.2s}
+a.astat:hover{border-color:var(--forest);transform:translateY(-2px);box-shadow:0 10px 24px rgba(31,42,36,.08)}
+.astat svg{width:20px;height:20px;fill:none;stroke:var(--forest);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.astat b{font:600 26px var(--serif);color:var(--forest);line-height:1}
+.acct-h{margin:28px 0 14px;font-size:20px}
+.addr-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.addr{background:#fff;border:1px solid var(--line);border-radius:10px;padding:20px;font-size:14px;display:flex;flex-direction:column;gap:10px}
+.addr h4{margin:0 0 4px;font-size:15px}
+.addr p{margin:0;color:var(--ink-60);line-height:1.6}
+.addr-f{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.addr .btn{align-self:flex-start;margin-top:auto}
+.addr-new{align-items:center;justify-content:center;text-align:center;color:var(--ink-60);border-style:dashed;min-height:200px;text-decoration:none;transition:.2s}
+.addr-new:hover{color:var(--forest);border-color:var(--forest)}
+.addr-new b{font-size:24px;display:block;color:var(--gold)}
+@media(max-width:1100px){.acct-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.addr-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:900px){.acct{grid-template-columns:minmax(0,1fr);gap:20px}.acct>*{min-width:0}.acct-side{position:static;min-width:0}.acct-nav{display:flex;overflow-x:auto;border-top:0;border-bottom:1px solid var(--line);scrollbar-width:none}.acct-nav::-webkit-scrollbar{display:none}.acct-nav a{flex:none;border-bottom:0;padding:10px 12px;white-space:nowrap}.acct-nav a:hover{padding-left:12px}.acct-nav .acct-out{margin:0 0 0 auto}.acct-stats{grid-template-columns:1fr 1fr}.addr-grid{grid-template-columns:1fr}}
+
+/* v7 palette: warm white paper, soft neumorphic cards, glass chrome */
+body{background:var(--paper);background-image:radial-gradient(900px 520px at 8% -6%, rgba(201,164,106,.10), transparent 60%), radial-gradient(1100px 640px at 100% 18%, rgba(31,42,36,.055), transparent 60%), radial-gradient(800px 600px at 40% 110%, rgba(228,224,212,.55), transparent 60%);}
+@media(max-width:900px){body{background-image:none}}
+header.shop{background:var(--glass);backdrop-filter:blur(18px) saturate(1.35);-webkit-backdrop-filter:blur(18px) saturate(1.35);border-bottom:1px solid rgba(201,164,106,.35);box-shadow:0 10px 30px rgba(31,42,36,.05)}
+.promo{position:relative;z-index:1}
+.tint{background:var(--mist)}
+.cat-head{padding:44px 0 22px}
+.order-card,.addr,.astat,.rev,.fieldset{background:var(--card);border:1px solid rgba(31,42,36,.06);box-shadow:var(--soft-sm)}
+.order-card:hover,.addr:hover,.astat:hover{box-shadow:var(--soft)}
+.summary{background:rgba(255,255,255,.5);backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2);border:1px solid rgba(255,255,255,.75);box-shadow:var(--soft);border-radius:12px}
+.summary table td,.summary table th{background:transparent}
+.pd-cta{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0 28px}.pd-cta .btn{flex:1 1 180px}
+.summary .btn{border-radius:10px;box-shadow:0 10px 24px rgba(31,42,36,.18);transition:.2s}
+.summary .btn:hover{transform:translateY(-1px);box-shadow:0 14px 30px rgba(31,42,36,.22)}
+.btn{border-radius:6px}
+.btn.sm{border-radius:6px}
+#steps{background:rgba(31,42,36,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.drawer .panel{background:rgba(251,250,247,.9);backdrop-filter:blur(22px) saturate(1.3);-webkit-backdrop-filter:blur(22px) saturate(1.3)}
+.qty{background:var(--paper);box-shadow:inset 3px 3px 7px rgba(31,42,36,.06), inset -3px -3px 7px rgba(255,255,255,.9);border-radius:99px}
+.qty button{background:transparent;box-shadow:none}
+.qty button:active{box-shadow:inset 2px 2px 5px rgba(31,42,36,.12)}
+.sizes button{background:var(--paper);border:1px solid transparent;box-shadow:var(--soft-sm)}
+.sizes button.on{background:var(--forest);color:#fff;box-shadow:var(--soft-sm)}
+.sizes button[disabled]{box-shadow:none;background:transparent;border:1px dashed var(--line)}
+input[type=text],input[type=email],input[type=tel],input[type=password],textarea,select{background:var(--paper);border:1px solid rgba(31,42,36,.06);box-shadow:inset 3px 3px 7px rgba(31,42,36,.05), inset -3px -3px 7px rgba(255,255,255,.9);border-radius:8px}
+input:focus,textarea:focus,select:focus{box-shadow:inset 3px 3px 7px rgba(31,42,36,.05), inset -3px -3px 7px rgba(255,255,255,.9), 0 0 0 2px rgba(201,164,106,.45);outline:0}
+.lang button,.dlang button{background:var(--paper);box-shadow:var(--soft-sm);border:1px solid transparent}
+.lang button.on,.dlang button.on{background:var(--forest);color:#fff;box-shadow:var(--soft-sm)}
+.lrm{background:var(--paper);border:1px solid transparent;box-shadow:var(--soft-sm)}
+.lrm:hover{box-shadow:var(--soft-sm)}
+.badge{box-shadow:0 4px 12px rgba(201,164,106,.5)}
+#toast{backdrop-filter:blur(10px);background:rgba(31,42,36,.9)}
+@media (prefers-reduced-motion: reduce){.order-card:hover,.addr:hover,.astat:hover{box-shadow:var(--soft-sm)}}
+/* v7.1 mobile product: full-width gallery, room for the demo badge */
+@media(max-width:900px){
+  .pdp .gal{grid-template-columns:minmax(0,1fr);gap:10px}
+  .pdp .gal .ph{aspect-ratio:4/5}
+  .pdp .gal .ph:nth-child(n+3){display:none}
+  .screen{padding-bottom:64px}
+}
+.mat{background:var(--card);border:1px solid rgba(201,164,106,.35);border-radius:14px;box-shadow:var(--soft)}
 </style>
 </head>
 <body>
@@ -843,7 +948,7 @@ header.shop .basket-link .badge:empty{display:none}
     <div class="small" data-i18n="pd_sz"></div>
     <div class="sizes"><button>S</button><button class="on">M</button><button>L</button><button disabled>XL</button></div>
     <p class="small" data-i18n="pd_stock"></p>
-    <div style="display:flex;gap:12px;margin:24px 0 28px"><a class="btn" href="#" data-go="basket" data-i18n="pd_add"></a><button class="btn o" data-i18n="pd_wish"></button></div>
+    <div class="pd-cta"><button class="btn" id="pd-add" data-add="p1" data-i18n="pd_add"></button><button class="btn o" data-i18n="pd_wish"></button></div>
     <div class="mat">
       <h3 data-i18n="pd_m"></h3>
       <table>
@@ -854,7 +959,7 @@ header.shop .basket-link .badge:empty{display:none}
       </table>
       <div class="certs"><span class="cert">GOTS</span><span class="cert">OEKO-TEX</span></div>
     </div>
-    <div class="fit"><div class="head"><b data-i18n="pd_fit_t"></b><span class="stars"><svg viewBox="0 0 74 13" aria-hidden="true"><path transform="translate(0,0)" d="M6.5.6l1.7 3.7 4 .5-3 2.8.8 4-3.5-2-3.5 2 .8-4-3-2.8 4-.5z" fill="#C9A46A"/><path transform="translate(15,0)" d="M6.5.6l1.7 3.7 4 .5-3 2.8.8 4-3.5-2-3.5 2 .8-4-3-2.8 4-.5z" fill="#C9A46A"/><path transform="translate(30,0)" d="M6.5.6l1.7 3.7 4 .5-3 2.8.8 4-3.5-2-3.5 2 .8-4-3-2.8 4-.5z" fill="#C9A46A"/><path transform="translate(45,0)" d="M6.5.6l1.7 3.7 4 .5-3 2.8.8 4-3.5-2-3.5 2 .8-4-3-2.8 4-.5z" fill="#C9A46A"/><path transform="translate(60,0)" d="M6.5.6l1.7 3.7 4 .5-3 2.8.8 4-3.5-2-3.5 2 .8-4-3-2.8 4-.5z" fill="#E6DFD0"/></svg><span data-i18n="pd_fitn"></span></span></div><div class="fitbar"><i style="width:25%;background:var(--gold)"></i><i style="width:50%;background:var(--forest)"></i><i style="width:25%;background:var(--gold)"></i></div><div class="fitlbl"><span data-i18n="pd_fit1"></span><span data-i18n="pd_fit2"></span><span data-i18n="pd_fit3"></span></div><div class="verdict" data-i18n="pd_fitv"></div></div>
+    <div class="fit"><div class="head"><b data-i18n="pd_fit_t"></b><span class="stars"><svg viewBox="0 0 74 13" aria-hidden="true"><path transform="translate(0,0)" d="M6.5.6l1.7 3.7 4 .5-3 2.8.8 4-3.5-2-3.5 2 .8-4-3-2.8 4-.5z" fill="#C9A46A"/><path transform="translate(15,0)" d="M6.5.6l1.7 3.7 4 .5-3 2.8.8 4-3.5-2-3.5 2 .8-4-3-2.8 4-.5z" fill="#C9A46A"/><path transform="translate(30,0)" d="M6.5.6l1.7 3.7 4 .5-3 2.8.8 4-3.5-2-3.5 2 .8-4-3-2.8 4-.5z" fill="#C9A46A"/><path transform="translate(45,0)" d="M6.5.6l1.7 3.7 4 .5-3 2.8.8 4-3.5-2-3.5 2 .8-4-3-2.8 4-.5z" fill="#C9A46A"/><path transform="translate(60,0)" d="M6.5.6l1.7 3.7 4 .5-3 2.8.8 4-3.5-2-3.5 2 .8-4-3-2.8 4-.5z" fill="#E6DFD0"/></svg><span data-i18n="pd_fitn"></span></span></div><div class="fitrows"><div class="frow"><span class="fl" data-i18n="pd_fit_s"></span><span class="fb"><i style="width:25%"></i></span><b>25%</b></div><div class="frow main"><span class="fl" data-i18n="pd_fit_m"></span><span class="fb"><i style="width:50%"></i></span><b>50%</b></div><div class="frow"><span class="fl" data-i18n="pd_fit_l"></span><span class="fb"><i style="width:25%"></i></span><b>25%</b></div></div><p class="fitv"><b data-i18n="pd_fit_v"></b> <span data-i18n="pd_fit_q"></span></p></div>
     <div class="ship" data-i18n="pd_ship"></div>
   </div>
 </div></div>
@@ -862,9 +967,11 @@ header.shop .basket-link .badge:empty{display:none}
 
 <section class="screen" id="s-basket" data-title="Basket">
 <div class="wrap"><div class="cat-head"><h1 data-i18n="bk_t"></h1></div>
+<div class="bhead"><p class="small" id="basket-count"></p><button class="linkbtn" id="basket-clear" data-clear data-i18n="bk_clear"></button></div>
 <div class="crud">
   <div id="basket-lines"></div>
-  <div class="summary"><h3 data-i18n="bk_sum"></h3>
+  <div id="basket-empty" class="empty" hidden><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 16h32l-3 26H11L8 16zm10 0V12a6 6 0 0 1 12 0v4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><h3 data-i18n="bk_empty_t"></h3><p data-i18n="bk_empty_p"></p><a class="btn" href="#" data-go="catalog" data-i18n="bk_empty_cta"></a></div>
+  <div class="summary glass"><h3 data-i18n="bk_sum"></h3>
     <table id="sum"></table>
     <a class="btn" href="#" data-go="checkout" data-i18n="bk_cta"></a>
     <p class="note" data-i18n="bk_note"></p>
@@ -874,7 +981,8 @@ header.shop .basket-link .badge:empty{display:none}
 
 <section class="screen" id="s-checkout" data-title="Checkout">
 <div class="wrap"><div class="cat-head"><h1 data-i18n="ck_t"></h1><p class="small" data-i18n="ck_s"></p></div>
-<div class="crud">
+<div id="ck-empty" class="empty" hidden><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 16h32l-3 26H11L8 16zm10 0V12a6 6 0 0 1 12 0v4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><h3 data-i18n="ck_empty_t"></h3><p data-i18n="bk_empty_p"></p><a class="btn" href="#" data-go="catalog" data-i18n="bk_empty_cta"></a></div>
+<div class="crud" id="ck-body">
   <form id="checkout" novalidate>
     <div class="fieldset"><h3 data-i18n="ck_c"></h3>
       <div class="f"><label data-i18n="ck_e"></label><input type="email" value="sanne@example.nl"></div>
@@ -891,7 +999,7 @@ header.shop .basket-link .badge:empty{display:none}
       <table class="data" id="ship-table"></table>
     </div>
   </form>
-  <div class="summary"><h3 data-i18n="bk_sum"></h3>
+  <div class="summary glass"><h3 data-i18n="bk_sum"></h3>
     <table id="ck-sum"></table>
     <h3 class="pm-h" data-i18n="ck_p"></h3>
     <div class="paym" id="paym"></div>
@@ -970,17 +1078,43 @@ header.shop .basket-link .badge:empty{display:none}
 </section>
 
 <section class="screen" id="s-account" data-title="Account">
-<div class="wrap"><div class="cat-head"><h1 data-i18n="ac_t"></h1><p class="small">Sanne de Vries, sanne@example.nl</p></div>
-<div class="search-cols">
-  <aside class="filters">
-    <a class="act" href="#" data-go="account" data-i18n="ac_orders"></a>
-    <a href="#" data-go="return" data-i18n="ac_returns"></a>
-    <a href="#" data-go="account" data-i18n="ac_addresses"></a>
-    <a href="#" data-go="account" data-i18n="ac_wishlist"></a>
+<div class="wrap"><div class="cat-head"><h1 data-i18n="ac_t"></h1></div>
+<div class="acct">
+  <aside class="acct-side">
+    <div class="acct-me"><span class="acct-ava">S</span><div><b>Sanne de Vries</b><div class="small">sanne@example.nl</div><div class="small" data-i18n="ac_since"></div></div></div>
+    <nav class="acct-nav">
+      <a href="#" class="act" data-ac="overview"><svg viewBox="0 0 24 24"><path d="M3 12l9-8 9 8v9H3z"/></svg><span data-i18n="ac_overview"></span></a>
+      <a href="#" data-ac="orders"><svg viewBox="0 0 24 24"><path d="M4 7h16v13H4zM4 7l2-3h12l2 3M10 11h4"/></svg><span data-i18n="ac_orders"></span><i class="acct-n" id="ac-n-orders">2</i></a>
+      <a href="#" data-ac="returns"><svg viewBox="0 0 24 24"><path d="M4 9h12a4 4 0 0 1 0 8H8M4 9l4-4M4 9l4 4"/></svg><span data-i18n="ac_returns"></span><i class="acct-n" id="ac-n-returns">0</i></a>
+      <a href="#" data-ac="addresses"><svg viewBox="0 0 24 24"><path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11zM12 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg><span data-i18n="ac_addresses"></span></a>
+      <a href="#" data-ac="wishlist"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg><span data-i18n="ac_wishlist"></span><i class="acct-n" id="ac-n-wish">4</i></a>
+      <a href="#" class="acct-out" data-go="home"><svg viewBox="0 0 24 24"><path d="M10 4H5v16h5M14 8l4 4-4 4M18 12H9"/></svg><span data-i18n="ac_logout"></span></a>
+    </nav>
   </aside>
-  <div>
-    <div class="order-card" id="ac-order-1"></div>
-    <div class="order-card muted" id="ac-order-2"></div>
+  <div class="acct-main">
+    <div class="acct-tab" data-tab="overview">
+      <div class="acct-stats">
+        <a href="#" data-ac="orders" class="astat"><svg viewBox="0 0 24 24"><path d="M4 7h16v13H4zM4 7l2-3h12l2 3"/></svg><b id="ac-s-orders">1</b><span data-i18n="ac_s_open"></span></a>
+        <a href="#" data-ac="returns" class="astat"><svg viewBox="0 0 24 24"><path d="M4 9h12a4 4 0 0 1 0 8H8M4 9l4-4M4 9l4 4"/></svg><b>0</b><span data-i18n="ac_s_ret"></span></a>
+        <a href="#" data-ac="wishlist" class="astat"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg><b>4</b><span data-i18n="ac_s_wish"></span></a>
+        <div class="astat"><svg viewBox="0 0 24 24"><path d="M4 6h16v12H4zM4 7l8 6 8-6"/></svg><b data-i18n="ac_s_nl_on"></b><span data-i18n="ac_s_nl"></span></div>
+      </div>
+      <h3 class="acct-h" data-i18n="ac_recent"></h3>
+      <div class="order-card" id="ac-order-1"></div>
+      <div class="order-card muted" id="ac-order-2"></div>
+      <h3 class="acct-h" data-i18n="ac_viewed"></h3>
+      <div class="rail" id="ac-viewed"></div>
+    </div>
+    <div class="acct-tab" data-tab="orders" hidden><p class="small" data-i18n="ac_orders_all"></p><div class="order-card" id="ac-order-1b"></div><div class="order-card muted" id="ac-order-2b"></div></div>
+    <div class="acct-tab" data-tab="returns" hidden><div class="empty"><svg viewBox="0 0 24 24"><path d="M4 9h12a4 4 0 0 1 0 8H8M4 9l4-4M4 9l4 4"/></svg><h3 data-i18n="ac_no_ret_t"></h3><p data-i18n="ac_no_ret_p"></p><a class="btn" href="#" data-ac="orders" data-i18n="ac_no_ret_cta"></a></div></div>
+    <div class="acct-tab" data-tab="addresses" hidden>
+      <div class="addr-grid">
+        <div class="addr"><h4 data-i18n="ac_addr_ship"></h4><p>Sanne de Vries<br>Herengracht 112<br>1015 BT Amsterdam<br>Nederland</p><div class="addr-f"><span class="pill" data-i18n="ac_addr_def"></span><span class="small">06 1234 5678</span></div><a class="btn sm o" href="#" data-i18n="ac_edit"></a></div>
+        <div class="addr"><h4 data-i18n="ac_addr_bill"></h4><p>Sanne de Vries<br>Herengracht 112<br>1015 BT Amsterdam<br>Nederland</p><div class="addr-f"><span class="small" data-i18n="ac_addr_same"></span></div><a class="btn sm o" href="#" data-i18n="ac_edit"></a></div>
+        <a class="addr addr-new" href="#"><b>+ </b><span data-i18n="ac_addr_add"></span></a>
+      </div>
+    </div>
+    <div class="acct-tab" data-tab="wishlist" hidden><div class="grid" id="ac-wish"></div></div>
   </div>
 </div></div>
 </section>
@@ -1603,7 +1737,47 @@ const I18N = {
     "hn_b4": "1 collectie",
     "hn_b5": "1 collectie",
     "hn_dec": "{n}",
-    "hd_basket": "Mandje, {n} artikelen"
+    "hd_basket": "Mandje, {n} artikelen",
+    "bk_clear": "Alles verwijderen",
+    "bk_rm": "Verwijder dit artikel",
+    "bk_less": "Minder",
+    "bk_more": "Meer",
+    "bk_cleared": "Je mandje is leeg",
+    "bk_empty_t": "Je mandje is nog leeg",
+    "bk_empty_p": "Ontdek de collectie: linnen, wol, katoen en zijde, verzonden per merk.",
+    "bk_empty_cta": "Ontdek de collectie",
+    "bk_n": "{n} artikelen",
+    "ck_empty_t": "Je mandje is leeg",
+    "pd_add": "In mandje",
+    "pd_added": "Toegevoegd · mandje ({n})",
+    "pd_picksize": "Kies eerst een maat",
+    "pd_size": "Maat",
+    "pd_fit_s": "Valt klein",
+    "pd_fit_m": "Valt naar maat",
+    "pd_fit_l": "Valt groot",
+    "pd_fit_v": "De meerderheid zegt: valt naar maat.",
+    "pd_fit_q": "Twijfel je? Bestel je eigen maat.",
+    "ac_overview": "Overzicht",
+    "ac_since": "Lid sinds maart 2026",
+    "ac_logout": "Uitloggen",
+    "ac_s_open": "open bestellingen",
+    "ac_s_ret": "retouren in behandeling",
+    "ac_s_wish": "artikelen op je verlanglijst",
+    "ac_s_nl": "Nieuwsbrief",
+    "ac_s_nl_on": "Wekelijks",
+    "ac_recent": "Recente bestellingen",
+    "ac_viewed": "Onlangs bekeken",
+    "ac_orders_all": "Alle bestellingen van dit account. Elke bestelling is per merk gesplitst, omdat elk merk zijn eigen pakket verzendt.",
+    "ac_no_ret_t": "Geen retouren in behandeling",
+    "ac_no_ret_p": "Je hebt 14 dagen na bezorging om een artikel terug te sturen. Retourlabels download je vanuit de bestelling.",
+    "ac_no_ret_cta": "Bekijk mijn bestellingen",
+    "ac_addr_ship": "Verzendadres",
+    "ac_addr_bill": "Factuuradres",
+    "ac_addr_def": "Standaard",
+    "ac_addr_same": "Zelfde als verzendadres",
+    "ac_edit": "Bewerken",
+    "ac_addr_add": "Nieuw adres toevoegen",
+    "demo_link": "Deze pagina hoort bij de live shop en zit niet in deze demo."
   },
   en: {
     demo:'Demo data',
@@ -1927,7 +2101,47 @@ const I18N = {
     "hn_b3": "2 products",
     "hn_b4": "1 collection",
     "hn_b5": "1 collection",
-    "hd_basket": "Basket, {n} items"
+    "hd_basket": "Basket, {n} items",
+    "bk_clear": "Remove all",
+    "bk_rm": "Remove this item",
+    "bk_less": "Less",
+    "bk_more": "More",
+    "bk_cleared": "Your basket is empty",
+    "bk_empty_t": "Your basket is empty",
+    "bk_empty_p": "Discover the collection: linen, wool, cotton and silk, shipped per brand.",
+    "bk_empty_cta": "Discover the collection",
+    "bk_n": "{n} items",
+    "ck_empty_t": "Your basket is empty",
+    "pd_add": "Add to basket",
+    "pd_added": "Added · basket ({n})",
+    "pd_picksize": "Pick a size first",
+    "pd_size": "Size",
+    "pd_fit_s": "Runs small",
+    "pd_fit_m": "True to size",
+    "pd_fit_l": "Runs large",
+    "pd_fit_v": "Most say: true to size.",
+    "pd_fit_q": "In doubt? Order your own size.",
+    "ac_overview": "Overview",
+    "ac_since": "Member since March 2026",
+    "ac_logout": "Log out",
+    "ac_s_open": "open orders",
+    "ac_s_ret": "returns in progress",
+    "ac_s_wish": "items on your wishlist",
+    "ac_s_nl": "Newsletter",
+    "ac_s_nl_on": "Weekly",
+    "ac_recent": "Recent orders",
+    "ac_viewed": "Recently viewed",
+    "ac_orders_all": "All orders on this account. Each order is split per brand because every brand ships its own parcel.",
+    "ac_no_ret_t": "No returns in progress",
+    "ac_no_ret_p": "You have 14 days after delivery to send an item back. Return labels are downloaded from the order.",
+    "ac_no_ret_cta": "View my orders",
+    "ac_addr_ship": "Shipping address",
+    "ac_addr_bill": "Billing address",
+    "ac_addr_def": "Default",
+    "ac_addr_same": "Same as shipping address",
+    "ac_edit": "Edit",
+    "ac_addr_add": "Add a new address",
+    "demo_link": "This page is part of the live shop and is not in this demo."
   }
 };
 let LANG = 'nl';
@@ -1949,7 +2163,7 @@ function setLang(l, save){
   document.querySelectorAll('[data-i18n-ph]').forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
   document.querySelectorAll('[data-i18n-title]').forEach(el => { el.title = t(el.dataset.i18nTitle); });
   document.querySelectorAll('.lang button, .dlang button').forEach(b => b.classList.toggle('on', b.dataset.lang === l));
-  buildSteps(); renderShopChrome(); renderPass2(); renderCatalog(); renderHomeRail(); renderBasket(); renderCheckout(); renderConfirm(); renderVendor(); renderComp(); renderGate(); renderPolicy(); labelTableCells(); tagReveal();
+  buildSteps(); renderShopChrome(); renderPass2(); renderCatalog(); renderHomeRail(); renderBasket(); renderCheckout(); renderAccount(); renderConfirm(); renderVendor(); renderComp(); renderGate(); renderPolicy(); labelTableCells(); tagReveal();
 }
 document.addEventListener('click', e => {
   const lb = e.target.closest('[data-lang]'); if(lb){ setLang(lb.dataset.lang, true); return; }
@@ -2046,7 +2260,7 @@ function renderShopChrome(){
     '<div class="news"><div><b>' + t('ft_nl_t') + '</b><span class="small">' + t('ft_nl_s') + '</span></div><div class="nl-wrap"><form class="nl" data-nl><input type="email" required data-i18n-ph="ft_nl_ph"><button type="submit">' + t('ft_nl_btn') + '</button></form><p class="nl-ok">' + t('ft_nl_ok') + '</p></div></div>' +
     '<div class="fbottom"><div class="social">' + soc + '</div><div class="fine">' + t('ft_copy') + '</div>' +
     '<div class="pays"><span class="lbl">' + t('ft_pay') + '</span>' + pays + '</div></div>' +
-    '<div class="legal"><a href="#" data-go="return">' + t('ft_legal1') + '</a><a href="#">' + t('ft_legal2') + '</a><a href="#">' + t('ft_legal3') + '</a></div>' +
+    '<div class="legal"><a href="#" data-go="return">' + t('ft_legal1') + '</a><a href="#">' + t('ft_legal2') + '</a><a href="#" data-consent>' + t('ft_legal3') + '</a></div>' +
   '</div></footer>';
   document.querySelectorAll('.screen:not(.dash)').forEach(s => {
     let h = s.querySelector(':scope > header.shop'); if(!h){ h = document.createElement('div'); s.prepend(h); }
@@ -2162,35 +2376,60 @@ function impact(policy){
 }
 
 /* =============== mechanic 2: order split =============== */
+const SHIP_BY_BRAND = {'Noordvlas': 4.95, 'Wolveld': 0, 'Katoen & Co': 3.95}; // parcel fee per brand, one source for basket, checkout and vendor payouts
+const SEED = [{id:'p1', brand:'Noordvlas', price:89, ship:4.95, qty:1}, {id:'p3', brand:'Wolveld', price:129, ship:0, qty:1}, {id:'p4', brand:'Katoen & Co', price:39, ship:3.95, qty:1}];
+// the basket is a live object: seeded once, then persisted, never reset behind the visitor's back
+const CART = { items: (() => { try { const s = JSON.parse(localStorage.getItem('zz_cart')); if (Array.isArray(s)) return s.filter(i => i && i.id && CATALOG.some(c => c.id === i.id)).map(i => Object.assign({size:'M'}, i, {ship: SHIP_BY_BRAND[i.brand] || 0})); } catch (e) {} return SEED.map(i => Object.assign({size:'M'}, i)); })() };
+function cartCount(){ return CART.items.reduce((s, i) => s + i.qty, 0); }
+function cartSave(){ try { localStorage.setItem('zz_cart', JSON.stringify(CART.items)); } catch (e) {} }
+function cartAdd(id, size){ const c = CATALOG.find(x => x.id === id); if (!c) return; const same = CART.items.find(i => i.id === id && i.size === size);
+  if (same) same.qty += 1; else CART.items.push({ id, brand: c.brand, price: c.price, ship: SHIP_BY_BRAND[c.brand] || 0, qty: 1, size });
+  cartSave(); renderBasket(); renderCheckout(); renderAccount(); toast(t('pd_added', {n: cartCount()})); }
+function cartRemove(id, size){ CART.items = CART.items.filter(i => !(i.id === id && i.size === size)); cartSave(); renderBasket(); renderCheckout(); renderAccount(); }
+function cartClear(){ CART.items = []; cartSave(); renderBasket(); renderCheckout(); renderAccount(); }
+function toast(msg){ let el = document.getElementById('toast'); if (!el) { el = document.createElement('div'); el.id = 'toast'; el.setAttribute('role', 'status'); document.body.appendChild(el); }
+  el.textContent = msg; el.classList.remove('show'); void el.offsetWidth; el.classList.add('show'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('show'), 2600); }
 const ORDER = {
-  items: [{id:'p1', brand:'Noordvlas', price:89, ship:4.95, qty:1}, {id:'p3', brand:'Wolveld', price:129, ship:0, qty:1}, {id:'p4', brand:'Katoen & Co', price:39, ship:3.95, qty:1}],
+  items: SEED,
   commission: 0.15, paid: '2027-04-30', delivery: '2027-05-04',
 };
 const round2 = n => Math.round(n * 100) / 100;
 function split(order){
-  const by = {}; order.items.forEach(i => { (by[i.brand] = by[i.brand] || {brand:i.brand, items:[], ship:i.ship}); by[i.brand].items.push(i); });
+  const by = {}; order.items.forEach(i => { (by[i.brand] = by[i.brand] || {brand:i.brand, items:[], ship:i.ship || 0}); by[i.brand].items.push(i); });
   const groups = Object.values(by);
-  const subtotal = round2(order.items.reduce((s, i) => s + i.price * i.qty, 0));
+  const subtotal = round2(order.items.reduce((s, i) => s + i.price * i.qty, 0) || 0);
   const shipping = round2(groups.reduce((s, g) => s + g.ship, 0));
   const shares = groups.map(g => { const line = g.items.reduce((s, i) => s + i.price * i.qty, 0); return {brand:g.brand, held:round2(line * (1 - order.commission)), fee:round2(line * order.commission)}; });
   return { groups, subtotal, shipping, total: round2(subtotal + shipping), shares };
 }
 function renderBasket(){
   const lines = document.getElementById('basket-lines'); if(!lines) return;
-  const s = split(ORDER);
+  const s = split(Object.assign({commission: ORDER.commission}, CART));
+  const n = cartCount();
+  const empty = document.getElementById('basket-empty'); if (empty) empty.hidden = n > 0;
+  const summary = document.querySelector('#s-basket .summary'); if (summary) summary.hidden = n === 0;
+  const cnt = document.getElementById('basket-count'); if (cnt) cnt.textContent = t('bk_n', {n: n});
+  lines.hidden = n === 0;
   lines.innerHTML = s.groups.map(g => '<div class="grpship">' + t('bk_by') + ' ' + g.brand + '</div>' + g.items.map(i =>
-    '<div class="line"><img src="img/' + IMG[i.id] + '" alt="' + t(i.id + '_t') + '"><div><div class="t">' + t(i.id + '_t') + '</div><div class="small">M</div>' +
-    '<div class="qty"><button data-qty="-1" data-id="' + i.id + '">−</button><span>' + i.qty + '</span><button data-qty="1" data-id="' + i.id + '">+</button></div></div><div class="mono">' + eur(i.price * i.qty) + '</div></div>').join('')).join('');
-  document.getElementById('sum').innerHTML = '<tr><td>' + t('bk_sub') + '</td><td class="mono">' + eur(s.subtotal) + '</td></tr>' +
+    '<div class="line"><a class="limg" href="#" data-go="product"><img src="img/' + IMG[i.id] + '" alt="' + t(i.id + '_t') + '"></a><div><div class="t">' + t(i.id + '_t') + '</div><div class="small">' + (CATALOG.find(c => c.id === i.id) || {}).fibre + ' · ' + t('pd_size') + ' ' + i.size + '</div>' +
+    '<div class="qty"><button data-qty="-1" data-id="' + i.id + '" data-size="' + i.size + '" aria-label="' + t('bk_less') + '">−</button><span>' + i.qty + '</span><button data-qty="1" data-id="' + i.id + '" data-size="' + i.size + '" aria-label="' + t('bk_more') + '">+</button></div></div>' +
+    '<div class="lright"><div class="mono">' + eur(i.price * i.qty) + '</div><button class="lrm" data-rm="' + i.id + '" data-size="' + i.size + '" aria-label="' + t('bk_rm') + '">×</button></div></div>').join('')).join('');
+  const clr = document.getElementById('basket-clear'); if (clr) clr.hidden = n === 0;
+  document.getElementById('sum').innerHTML = n ? ('<tr><td>' + t('bk_sub') + '</td><td class="mono">' + eur(s.subtotal) + '</td></tr>' +
     '<tr><td>' + t('bk_ship_p', {n: s.groups.length}) + '</td><td class="mono">' + eur(s.shipping) + '</td></tr>' +
-    '<tr class="tot"><td>' + t('tot') + '</td><td class="mono">' + eur(s.total) + '</td></tr>';
-  { const n = ORDER.items.reduce((s, i) => s + i.qty, 0); document.querySelectorAll('.basket-link').forEach(l => { const b = l.querySelector('.badge'); if(b) b.textContent = n; const lbl = t('hd_basket', {n: n}); l.setAttribute('aria-label', lbl); l.title = lbl; }); }
+    '<tr class="tot"><td>' + t('tot') + '</td><td class="mono">' + eur(s.total) + '</td></tr>') : '';
+  document.querySelectorAll('.basket-link').forEach(l => { const b = l.querySelector('.badge'); if(b) b.textContent = n; const lbl = t('hd_basket', {n: n}); l.setAttribute('aria-label', lbl); l.title = lbl; });
 }
 document.addEventListener('click', e => {
-  const q = e.target.closest('[data-qty]'); if(!q) return;
-  const it = ORDER.items.find(i => i.id === q.dataset.id); it.qty = Math.max(0, it.qty + Number(q.dataset.qty));
-  if(it.qty === 0) ORDER.items = ORDER.items.filter(i => i !== it);
-  renderBasket(); renderCheckout();
+  const q = e.target.closest('[data-qty]'); if(q){
+    const it = CART.items.find(i => i.id === q.dataset.id && i.size === q.dataset.size); if(!it) return;
+    it.qty = Math.max(0, it.qty + Number(q.dataset.qty));
+    if(it.qty === 0) CART.items = CART.items.filter(i => i !== it);
+    cartSave(); renderBasket(); renderCheckout(); return;
+  }
+  const rm = e.target.closest('[data-rm]'); if(rm){ e.preventDefault(); cartRemove(rm.dataset.rm, rm.dataset.size); return; }
+  const cl = e.target.closest('[data-clear]'); if(cl){ e.preventDefault(); cartClear(); toast(t('bk_cleared')); return; }
+  const ad = e.target.closest('[data-add]'); if(ad){ e.preventDefault(); const sz = document.querySelector('#s-product .sizes button.on'); if(!sz){ toast(t('pd_picksize')); document.querySelector('#s-product .sizes').classList.add('nudge'); setTimeout(() => document.querySelector('#s-product .sizes').classList.remove('nudge'), 600); return; } cartAdd(ad.dataset.add, sz.textContent.trim()); return; }
 });
 
 /* =============== checkout =============== */
@@ -2208,11 +2447,14 @@ function renderCheckout(){
   pm.innerHTML = PAY_GROUPS.map((g, gi) => '<div class="grp"><div class="gt">' + (g.gt.startsWith('ck_') ? t(g.gt) : g.gt) + '</div>' + g.rows.map((r, ri) =>
     '<label class="row' + (r.on ? ' on' : '') + '"><input type="radio" name="pay"' + (r.on ? ' checked' : '') + ' data-g="' + gi + '"><span class="radio"></span><span class="logo">' + r.logo + '</span><span class="nm">' + r.nm + (r.hint ? '<small>' + t(r.hint) + '</small>' : '') + '</span><span class="fee">' + t(r.fee) + '</span></label>' +
     (r.bank ? '<div class="banklist' + (r.on ? ' on' : '') + '"><select>' + BANKS.map(b => '<option>' + b + '</option>').join('') + '</select></div>' : '')).join('') + '</div>').join('');
-  const s = split(ORDER);
+  const s = split(Object.assign({commission: ORDER.commission}, CART));
+  const ckEmpty = document.getElementById('ck-empty'); if (ckEmpty) ckEmpty.hidden = cartCount() > 0;
+  const ckBody = document.getElementById('ck-body'); if (ckBody) ckBody.hidden = cartCount() === 0;
   document.getElementById('ship-table').innerHTML = s.groups.map(g => '<tr><td>' + g.brand + '</td><td>' + t('ck_items', {n: g.items.reduce((a, i) => a + i.qty, 0)}) + '</td><td class="mono">' + eur(g.ship) + '</td></tr>').join('');
   document.getElementById('ck-sum').innerHTML = '<tr><td>' + t('bk_sub') + '</td><td class="mono">' + eur(s.subtotal) + '</td></tr><tr><td>' + t('bk_ship_p', {n: s.groups.length}) + '</td><td class="mono">' + eur(s.shipping) + '</td></tr><tr class="tot"><td>' + t('tot') + '</td><td class="mono">' + eur(s.total) + '</td></tr>';
   document.getElementById('ck-pay').textContent = t('ck_cta', {t: eur(s.total)});
 }
+function renderAccount(){}
 document.addEventListener('change', e => {
   const r = e.target.closest('.paym input[name=pay]'); if(!r) return;
   document.querySelectorAll('.paym label.row').forEach(l => l.classList.remove('on')); r.closest('label').classList.add('on');
@@ -2330,7 +2572,21 @@ function renderOrderCard(el, o, who){
     '<div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap"><a class="btn sm" href="#" data-go="orders">' + t('ac_view') + '</a>' + (Object.values(o.status).includes('delivered') ? '<a class="btn sm o" href="#" data-go="return">' + t('or_return') + '</a>' : '') + '</div>';
 }
 function fmtDate(iso, opts){ const d = new Date(iso + 'T00:00:00Z'); return d.toLocaleDateString(LANG === 'nl' ? 'nl-NL' : 'en-GB', opts || {weekday:'short', day:'numeric', month:'long', year:'numeric', timeZone:'UTC'}); }
-function renderAccount(){ renderOrderCard(document.getElementById('ac-order-1'), ORDERS[0], 'buyer'); renderOrderCard(document.getElementById('ac-order-2'), ORDERS[1], 'buyer'); }
+let AC_TAB = 'overview';
+function setAcTab(name){ AC_TAB = name; document.querySelectorAll('.acct-tab').forEach(x => x.hidden = x.dataset.tab !== name); document.querySelectorAll('.acct-nav [data-ac]').forEach(a => a.classList.toggle('act', a.dataset.ac === name)); }
+function renderAccount(){
+  ['ac-order-1','ac-order-1b'].forEach(id => renderOrderCard(document.getElementById(id), ORDERS[0], 'buyer'));
+  ['ac-order-2','ac-order-2b'].forEach(id => renderOrderCard(document.getElementById(id), ORDERS[1], 'buyer'));
+  setAcTab(AC_TAB);
+  const viewed = document.getElementById('ac-viewed'); if (viewed) viewed.innerHTML = ['p3','p5','p2','p4'].map(id => { const c = CATALOG.find(x => x.id === id); return '<a class="pcard" href="#" data-go="product"><img src="img/' + IMG[id] + '" alt="' + t(id + '_t') + '" loading="lazy"><div class="b">' + c.brand + '</div><div class="t">' + t(id + '_t') + '</div><div class="mono">' + eur(c.price) + '</div></a>'; }).join('');
+  const w = document.getElementById('ac-wish'); if (w) w.innerHTML = ['p2','p5','p1','p3'].map(id => { const c = CATALOG.find(x => x.id === id); return '<div class="pcard"><a href="#" data-go="product"><img src="img/' + IMG[id] + '" alt="' + t(id + '_t') + '" loading="lazy"></a><div class="b">' + c.brand + '</div><div class="t">' + t(id + '_t') + '</div><div class="mono">' + eur(c.price) + '</div><button class="btn sm" data-wish-add="' + id + '" style="margin-top:10px;width:100%;justify-content:center">' + t('pd_add') + '</button></div>'; }).join('');
+}
+document.addEventListener('click', e => {
+  // demo fallback: any link without a real destination answers instead of dying silently
+  const dead = e.target.closest('a[href="#"]'); if (dead && !dead.dataset.go && !dead.dataset.ac && !dead.closest('#steps') && !dead.closest('.drawer') && !dead.classList.contains('burger')) { e.preventDefault(); if (dead.hasAttribute('data-consent')) { document.getElementById('consent').classList.add('on'); return; } toast(t('demo_link')); return; }
+  const a = e.target.closest('[data-ac]'); if (a) { e.preventDefault(); setAcTab(a.dataset.ac); const main = document.querySelector('.acct-main'); if (main && window.innerWidth < 900) main.scrollIntoView({behavior: 'smooth', block: 'start'}); return; }
+  const wa = e.target.closest('[data-wish-add]'); if (wa) { e.preventDefault(); cartAdd(wa.dataset.wishAdd, 'M'); }
+});
 function renderOrders(){
   const el = document.getElementById('orders-timeline'); if(!el) return;
   const o = ORDERS[0]; const s = split(o);
@@ -2469,6 +2725,14 @@ function runTests(){
   setLang('en', false); ok('EN switch: pay button translated', document.getElementById('ck-pay').textContent.indexOf('Pay') === 0);
   setLang('nl', false); ok('NL switch back', document.getElementById('ck-pay').textContent.indexOf('Betaal') === 0);
   setLang(keep, false);
+  // live basket mechanics: add, remove, clear, empty state, restore
+  { const keepCart = JSON.stringify(CART.items); const n0 = cartCount();
+    cartAdd('p2', 'M'); ok('cart: add from product page increments badge', cartCount() === n0 + 1 && document.querySelector('.basket-link .badge').textContent === String(n0 + 1));
+    cartRemove('p2', 'M'); ok('cart: remove item restores count', cartCount() === n0);
+    cartClear(); ok('cart: clear shows empty state and hides summary', document.getElementById('basket-empty').hidden === false && document.querySelector('#s-basket .summary').hidden === true && document.getElementById('sum').innerHTML === '');
+    show('checkout'); ok('cart: checkout refuses an empty basket', document.getElementById('ck-empty').hidden === false && document.getElementById('ck-body').hidden === true); show('home');
+    cartAdd('p5', 'L'); ok('cart: add again after clear works', cartCount() === 1 && document.getElementById('basket-empty').hidden === true);
+    CART.items = JSON.parse(keepCart); cartSave(); renderBasket(); renderCheckout(); ok('cart: demo basket restored (3 items)', cartCount() === 3); }
   const passed = results.filter(r => r[1]).length;
   document.title = 'SELFTEST ' + passed + '/' + results.length;
   console.log(results.map(r => (r[1] ? 'PASS ' : 'FAIL ') + r[0]).join('\n'));
