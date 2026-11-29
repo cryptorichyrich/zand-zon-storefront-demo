@@ -1275,6 +1275,111 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible, summary:focus-v
 .dash main table.data{margin-top:0}
 @media (max-width:980px){.em-flow{grid-template-columns:1fr;gap:12px;margin-bottom:20px}}
 
+/* v8.6: messaging (shopper <-> brand) + notifications */
+/* shared chip for icons in lists */
+.ms-ico,.ntf-ico{width:44px;height:44px;flex:none;border-radius:var(--r-sm,8px);display:grid;place-items:center;background:linear-gradient(145deg,#F6F3EC,#FDFCF9);box-shadow:inset 2px 2px 5px rgba(31,42,36,.07),inset -2px -2px 5px rgba(255,255,255,.95);color:var(--forest)}
+.ms-ico svg,.ntf-ico svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ms-ico.brand,.ntf-ico.brand{background:var(--forest);color:#F4F0E8;box-shadow:none}
+/* header bell */
+.ntf-bell{position:relative;display:inline-grid;place-items:center;width:40px;height:40px;border-radius:999px;color:var(--forest);text-decoration:none}
+.ntf-bell svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ntf-bell:hover{background:var(--mist,#F1EDE6)}
+.ntf-bell .ntf-n{position:absolute;top:1px;right:0;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--gold);color:var(--forest);font:600 11px/18px var(--sans);text-align:center;box-shadow:0 0 0 2px var(--paper,#FBFAF7)}
+.ntf-bell .ntf-n:empty{display:none}
+/* account nav badge reuse + messages link */
+.acct-nav .acct-n.ms-hot{background:var(--gold);color:var(--forest)}
+/* inbox (conversation list) */
+.ms-list{display:grid;gap:12px;margin-top:20px}
+.ms-row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center;padding:16px 18px;background:var(--card,#FDFCF9);border-radius:var(--r-md,14px);box-shadow:6px 6px 16px rgba(31,42,36,.05),-4px -4px 12px rgba(255,255,255,.9);text-decoration:none;color:inherit;transition:border-color .2s,transform .2s;border:1px solid transparent}
+.ms-row:hover{border-color:rgba(201,164,106,.55)}
+.ms-row b{display:flex;align-items:center;gap:8px;font:500 16px/1.2 var(--serif);color:var(--forest)}
+.ms-row b i{font:600 11px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;font-style:normal;color:var(--ink-60);border:1px solid var(--line);border-radius:999px;padding:3px 7px}
+.ms-row p{margin:4px 0 0;font-size:13px;color:var(--ink-60);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ms-row time{font-size:11px;color:var(--ink-40);white-space:nowrap}
+.ms-row.unread{background:linear-gradient(145deg,#F8F4EC,#FDFCF9);border-color:rgba(201,164,106,.35)}
+.ms-row.unread p{color:var(--forest);font-weight:600}
+.ms-row .ms-un{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--forest);color:#F4F0E8;font:600 11px/20px var(--sans)}
+/* thread */
+.ms-head{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center;padding:16px 18px;background:var(--card,#FDFCF9);border-radius:var(--r-md,14px);box-shadow:6px 6px 16px rgba(31,42,36,.05),-4px -4px 12px rgba(255,255,255,.9);margin-top:20px}
+.ms-head .ms-ico{width:48px;height:48px;border-radius:var(--r-md,14px)}
+.ms-head h2{margin:0;font:500 20px/1.1 var(--serif);color:var(--forest)}
+.ms-head .small{display:flex;align-items:center;gap:6px;margin:4px 0 0;font-size:12px}
+.ms-head .small::before{content:"";width:7px;height:7px;border-radius:999px;background:#3E7A5A;box-shadow:0 0 0 3px rgba(62,122,90,.18)}
+.ms-body{display:grid;gap:12px;padding:22px 0 96px}
+.ms-prod{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 14px;background:var(--card,#FDFCF9);border-radius:var(--r-sm,8px);border:1px solid var(--line);margin:0 0 10px}
+.ms-prod img{width:56px;height:70px;object-fit:cover;border-radius:6px;background:#F0E4C6}
+.ms-prod b{display:block;font:500 15px/1.2 var(--serif);color:var(--forest)}
+.ms-prod span{font-size:12px;color:var(--ink-60)}
+.ms-prod .mono{font-size:13px}
+.ms-day{justify-self:center;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-40);margin:6px 0}
+.ms-bub{max-width:78%;padding:12px 16px;border-radius:var(--r-md,14px);font-size:14px;line-height:1.5;box-shadow:4px 4px 10px rgba(31,42,36,.04),-3px -3px 8px rgba(255,255,255,.9)}
+.ms-bub.me{justify-self:end;background:var(--forest);color:#F4F0E8;border-bottom-right-radius:var(--r-sm,8px)}
+.ms-bub.them{justify-self:start;background:linear-gradient(145deg,#F6F3EC,#FDFCF9);color:var(--ink);border-bottom-left-radius:var(--r-sm,8px)}
+.ms-bub time{display:block;margin-top:6px;font-size:10px;opacity:.7}
+.ms-typing{display:inline-flex;gap:4px;align-items:center;padding:12px 16px}
+.ms-typing span{width:6px;height:6px;border-radius:999px;background:var(--ink-40);animation:msBlink 1.1s infinite}
+.ms-typing span:nth-child(2){animation-delay:.18s}.ms-typing span:nth-child(3){animation-delay:.36s}
+@keyframes msBlink{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-2px)}}
+.ms-quick{display:flex;flex-wrap:wrap;gap:8px;margin:0}
+.ms-quick[hidden]{display:none}
+.ms-quick button{font:500 12px/1 var(--sans);padding:9px 13px;border-radius:999px;border:1px solid rgba(201,164,106,.6);background:transparent;color:var(--forest);cursor:pointer;transition:.2s}
+.ms-quick button:hover{background:rgba(201,164,106,.14)}
+.ms-bar{position:sticky;bottom:12px;display:grid;gap:8px;padding:10px 12px 12px;background:rgba(251,250,247,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:var(--r-lg,20px);border:1px solid rgba(201,164,106,.35);box-shadow:0 10px 30px rgba(31,42,36,.08);margin-top:8px}
+.ms-comp{display:grid;grid-template-columns:minmax(0,1fr) 48px;gap:10px;align-items:end}
+.ms-comp textarea{min-height:48px;height:48px;max-height:140px;padding:13px 16px;border-radius:var(--r-md,14px);font:15px/1.4 var(--sans);resize:none;overflow:hidden;scrollbar-width:none}
+.ms-comp textarea::-webkit-scrollbar{display:none}
+.ms-comp .ms-send{width:48px;height:48px;border-radius:999px;border:0;background:var(--forest);color:#F4F0E8;display:grid;place-items:center;cursor:pointer;transition:transform .15s,background .2s}
+.ms-comp .ms-send:active{transform:scale(.96)}
+.ms-comp .ms-send svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ms-back{display:inline-flex;align-items:center;gap:8px;margin-top:20px;font-size:13px;font-weight:600;color:var(--forest);text-decoration:none}
+.ms-back svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* PDP ask button */
+.pd-ask{display:flex;align-items:center;gap:10px;margin:12px 0 0;padding:0;font-size:13px;font-weight:600;color:var(--forest);background:none;border:0;cursor:pointer;text-decoration:underline;text-decoration-color:rgba(201,164,106,.7);text-underline-offset:3px}
+.pd-ask svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* notifications */
+.ntf-list{display:grid;gap:12px;margin-top:20px}
+.ntf-row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center;padding:16px 18px;background:var(--card,#FDFCF9);border-radius:var(--r-md,14px);box-shadow:6px 6px 16px rgba(31,42,36,.05),-4px -4px 12px rgba(255,255,255,.9);text-decoration:none;color:inherit;border:1px solid transparent;transition:border-color .2s}
+.ntf-row:hover{border-color:rgba(201,164,106,.55)}
+.ntf-row b{display:block;font:500 16px/1.2 var(--serif);color:var(--forest)}
+.ntf-row p{margin:4px 0 0;font-size:13px;color:var(--ink-60)}
+.ntf-row time{font-size:11px;color:var(--ink-40);white-space:nowrap}
+.ntf-row.unread{background:linear-gradient(145deg,#F8F4EC,#FDFCF9);border-color:rgba(201,164,106,.35)}
+.ntf-row.unread .ntf-dot{display:block}
+.ntf-dot{display:none;width:8px;height:8px;border-radius:999px;background:var(--gold);justify-self:end;align-self:start;margin-top:8px}
+.ntf-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:20px}
+.ntf-top .btn.sm{min-height:36px;padding:0 14px}
+.ntf-tabs{display:flex;gap:6px;margin-top:16px;padding:4px;background:linear-gradient(145deg,#F6F3EC,#FDFCF9);border-radius:999px;box-shadow:inset 2px 2px 5px rgba(31,42,36,.06),inset -2px -2px 5px rgba(255,255,255,.95);width:max-content;max-width:100%}
+.ntf-tabs button{font:600 12px/1 var(--sans);padding:10px 14px;border-radius:999px;border:0;background:transparent;color:var(--ink-60);cursor:pointer;transition:.2s;white-space:nowrap}
+.ntf-tabs button.on{background:var(--card,#FDFCF9);color:var(--forest);box-shadow:0 2px 8px rgba(31,42,36,.08)}
+/* vendor dashboard: messages in sidebar + inbox preview */
+.dash aside a .ms-side{margin-left:auto;font-style:normal;font-size:11px;background:var(--gold);color:var(--forest);border-radius:999px;padding:2px 8px;font-weight:700}
+.dash aside a{display:flex;align-items:center;gap:8px}
+.ms-vendor{grid-column:1/-1}
+.ms-vendor .ms-list{margin-top:12px}
+.ms-vendor .ms-row{box-shadow:none;border:1px solid var(--line)}
+/* touch: 44px hit areas without growing the visual (same pattern as .card [data-quick]::before) */
+.ms-quick button{min-height:40px}
+.ntf-tabs button{min-height:40px}
+.pd-ask,.ms-back{position:relative}
+.pd-ask::before,.ms-back::before{content:"";position:absolute;inset:-11px -6px}
+.ntf-bell{width:44px;height:44px;margin-left:-2px}
+@media (max-width:980px){
+  .ms-row,.ntf-row{grid-template-columns:44px minmax(0,1fr);padding:14px}
+  .ms-row time,.ntf-row time{grid-column:2;justify-self:start;margin-top:-6px}
+  .ms-row .ms-un{grid-column:2;justify-self:start}
+  .ntf-row{position:relative}
+  .ntf-row .ntf-dot{position:absolute;top:14px;right:14px;margin:0}
+  .ntf-row .ntf-ico{align-self:start;margin-top:2px}
+  .ntf-top{flex-wrap:wrap}
+  .ntf-tabs{max-width:100%;overflow-x:auto;scrollbar-width:none;flex:1 1 100%;gap:2px;padding:3px}
+  .ntf-tabs button{padding:9px 11px;font-size:11px}
+  .ntf-tabs::-webkit-scrollbar{display:none}
+  .ntf-top .btn.sm{margin-left:auto}
+  .ms-bub{max-width:90%}
+  .ms-bar{bottom:60px;padding:8px 10px 10px}
+  .ms-body{padding-bottom:120px}
+  .ms-head{padding:14px}
+}
 body:not(.gt-has-tab) #gt-tabbar{display:none}
 @media (max-width:980px){
   #s-home .hero::after{content:"";display:block;position:absolute;left:0;right:0;top:0;height:170px;z-index:0;background:linear-gradient(180deg,rgba(31,42,36,.62),rgba(31,42,36,.22) 55%,rgba(31,42,36,0));pointer-events:none}
@@ -1710,6 +1815,8 @@ footer.shop .ft-store small{color:rgba(255,255,255,.82)!important;font-size:10px
       <a href="#" data-ac="returns"><svg viewBox="0 0 24 24"><path d="M4 9h12a4 4 0 0 1 0 8H8M4 9l4-4M4 9l4 4"/></svg><span data-i18n="ac_returns"></span><i class="acct-n" id="ac-n-returns">0</i></a>
       <a href="#" data-ac="addresses"><svg viewBox="0 0 24 24"><path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11zM12 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg><span data-i18n="ac_addresses"></span></a>
       <a href="#" data-ac="wishlist"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg><span data-i18n="ac_wishlist"></span><i class="acct-n" id="ac-n-wish">4</i></a>
+      <a href="#" data-go="messages" data-noact="1"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg><span data-i18n="ac_messages"></span><i class="acct-n" id="ac-n-msg">0</i></a>
+      <a href="#" data-go="notifications" data-noact="1"><svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0-6 6v4l-2 4h16l-2-4V9a6 6 0 0 0-6-6zM10 21a2 2 0 0 0 4 0"/></svg><span data-i18n="ac_notif"></span></a>
       <a href="#" class="acct-out" data-go="home"><svg viewBox="0 0 24 24"><path d="M10 4H5v16h5M14 8l4 4-4 4M18 12H9"/></svg><span data-i18n="ac_logout"></span></a>
     </nav>
   </aside>
@@ -1776,6 +1883,31 @@ footer.shop .ft-store small{color:rgba(255,255,255,.82)!important;font-size:10px
 </div></div>
 </section>
 
+<section class="screen" id="s-messages" data-title="Berichten">
+<div class="wrap">
+  <a class="ms-back" href="#" id="ms-back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span id="ms-back-label" data-i18n="ms_back_acc"></span></a>
+  <div id="ms-inbox">
+    <div class="cat-head" style="margin-top:16px"><h1 data-i18n="ms_t"></h1><p class="small" data-i18n="ms_s"></p></div>
+    <div class="ms-list" id="ms-list"></div>
+    <div class="empty" id="ms-empty" hidden><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/></svg><h3 data-i18n="ms_empty_t"></h3><p data-i18n="ms_empty_s"></p><a class="btn" href="#" data-go="catalog" data-i18n="ms_empty_c"></a></div>
+  </div>
+  <div id="ms-thread" hidden>
+    <div class="ms-head" id="ms-thread-head"></div>
+    <div class="ms-prod" id="ms-prod"></div>
+    <div class="ms-body" id="ms-body"></div>
+    <div class="ms-bar" id="ms-bar"><div class="ms-quick" id="ms-quick"><button type="button" data-ms-quick="ms_q1"></button><button type="button" data-ms-quick="ms_q2"></button><button type="button" data-ms-quick="ms_q3"></button></div>
+    <form class="ms-comp" id="ms-form"><textarea id="ms-ta" rows="1" data-i18n-ph="ms_ph" aria-label="Bericht"></textarea><button class="ms-send" type="submit" aria-label="Verzenden"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg></button></form></div>
+  </div>
+</div>
+</section>
+<section class="screen" id="s-notifications" data-title="Meldingen">
+<div class="wrap">
+  <div class="cat-head"><h1 data-i18n="nt_t"></h1></div>
+  <div class="ntf-top"><div class="ntf-tabs" role="tablist"><button type="button" class="on" data-ntf-tab="all" data-i18n="nt_tab_all"></button><button type="button" data-ntf-tab="order" data-i18n="nt_tab_order"></button><button type="button" data-ntf-tab="message" data-i18n="nt_tab_msg"></button><button type="button" data-ntf-tab="payout" data-i18n="nt_tab_pay"></button></div><button type="button" class="btn sm o" data-ntf-all data-i18n="nt_mark_all"></button></div>
+  <div class="ntf-list" id="ntf-list"></div>
+  <div class="empty" id="ntf-empty" hidden><svg viewBox="0 0 24 24"><path d="M12 3v3M5 21h14l-2-4V11a5 5 0 0 0-10 0v6zM10 21a2 2 0 0 0 4 0"/></svg><h3 data-i18n="nt_empty_t"></h3><p data-i18n="nt_empty_s"></p></div>
+</div>
+</section>
 <section class="screen" id="s-emails" data-title="E-mails">
 <div class="wrap"><div class="cat-head"><p class="eyebrow" data-i18n="em_k"></p><h1 data-i18n="em_t"></h1><p class="small" data-i18n="em_s"></p></div>
 <div class="phones" id="emails"></div>
@@ -1926,6 +2058,7 @@ footer.shop .ft-store small{color:rgba(255,255,255,.82)!important;font-size:10px
         <p class="small" data-i18n="vh_hold_s"></p></div>
       <a class="btn o sm" href="#" data-go="vendor-payouts" data-i18n="vh_payouts"></a>
     </div>
+    <div class="fieldset ms-vendor"><h3 data-i18n="vh_msg"></h3><span class="small"><b id="vh-n-msg">1</b> <span data-i18n="vh_msg_n"></span></span><div class="ms-list" id="ms-vendor-list"></div></div>
   </div>
 </main>
 </section>
@@ -2530,7 +2663,80 @@ const I18N = {
     "ft_ios_b": "App Store",
     "ft_android": "Available on",
     "ft_android_b": "Google Play",
-    "ft_tag": "Natuurlijke vezels, gedragen zoals bedoeld."
+    "ft_tag": "Natuurlijke vezels, gedragen zoals bedoeld.",
+    "ms_t": "Berichten",
+    "ms_s": "Vragen aan merken, hier bij elkaar. Reageren meestal binnen een werkdag.",
+    "ms_back_acc": "Mijn account",
+    "ms_back_inbox": "Alle berichten",
+    "ms_open_brand": "Hoe kunnen we je helpen? Vraag naar de maat, het materiaal of de verzending, we reageren dezelfde dag.",
+    "ms_react": "Reageert meestal binnen een dag",
+    "ms_view_brand": "Bekijk merk",
+    "ms_view_prod": "Bekijk product",
+    "ms_today": "Vandaag",
+    "ms_yesterday": "Gisteren",
+    "ms_about_prod": "Vraag over",
+    "ms_view_order": "Bekijk bestelling",
+    "ms_ph_brand": "Antwoord aan de shopper...",
+    "ms_sent": "Antwoord verzonden",
+    "ms_back_vendor": "Terug naar dashboard",
+    "ms_you": "Jij",
+    "ms_you_shop": "Shopper",
+    "ms_you_short": "Jij",
+    "ms_n1": "Hallo! Ik twijfel tussen maat M en L voor het Overhemd Duin. Ik draag meestal M, maar bij linnen vind ik dat soms ruim vallen. Wat adviseer je?",
+    "ms_n2": "Dank je! Ik draag M bij gewone overhemden en ben 1,78 m. Dan neem ik de M.",
+    "ms_n3": "Bij 1,78 m past de M goed. Het linnen valt op de schouder ruim maar trekt na het wassen niet samen. Je kunt het binnen 14 dagen retourneren als het toch niet goed zit.",
+    "ms_d1": "Willen jullie ook naar België verzenden? Ik zie België niet bij de verzendopties in de checkout.",
+    "ms_d2": "Ja, we verzenden naar België met DPD, EUR 5,95 per zending. Boven de EUR 75 is verzending gratis. Het wordt in de checkout automatisch berekend.",
+    "ms_r1": "Dank voor je bericht! We kijken er vandaag nog naar en sturen je voor 17:00 een antwoord met de exacte maten.",
+    "ms_r2": "Goede vraag. Het maatoverzicht staat op de productpagina onder Pasvorm. Twijfel je toch, dan de M is te ruim, dan dan ruilen we binnen 14 dagen gratis.",
+    "ms_r3": "We hebben het overhemd in Ecru en Zand op voorraad in M. Mos is eind deze week weer binnen.",
+    "ms_r4": "Ja, naar België verzenden we met DPD. Je ziet de verzendkosten in de checkout vóór je betaalt.",
+    "ms_r5": "Dat klopt, we pakken de bestelling vandaag nog in. Je krijgt vanavond een Track & Trace-code per e-mail.",
+    "ms_r6": "Dank je voor je bericht! We reageren vandaag nog met een antwoord. Je ziet het antwoord hier en krijgt een melding.",
+    "ms_r7": "We hebben je vraag doorgegeven aan het merk. Je krijgt hier antwoord, meestal binnen één werkdag.",
+    "ms_q1": "Is dit wasbaar op 30 graden?",
+    "ms_q2": "Hebben jullie maat L op voorraad?",
+    "ms_q3": "Verzenden jullie naar België?",
+    "ms_ph": "Schrijf een bericht aan het merk...",
+    "ms_replied": "Het merk heeft gereageerd",
+    "ms_empty_t": "Nog geen berichten",
+    "ms_empty_s": "Stel een vraag bij een product, dan het gesprek verschijnt hier.",
+    "ms_empty_c": "Ontdek de collectie",
+    "ms_sending": "Verzenden",
+    "nt_t": "Meldingen",
+    "nt_tab_all": "Alles",
+    "nt_tab_order": "Bestellingen",
+    "nt_tab_msg": "Berichten",
+    "nt_tab_pay": "Uitbetalingen",
+    "nt_mark_all": "Alles gelezen",
+    "nt_all_read": "Alle meldingen gemarkeerd als gelezen",
+    "nt_empty_t": "Geen meldingen",
+    "nt_empty_s": "Hier verschijnen bestellingen, berichten en uitbetalingen.",
+    "nt_1_t": "Bestelling ZZ-2027-0412 is verzonden",
+    "nt_1_p": "Noordvlas heeft je bestelling met DPD verstuurd. Track & Trace volgt per e-mail.",
+    "nt_1_at": "09:14",
+    "nt_2_t": "Noordvlas heeft gereageerd",
+    "nt_2_p": "Antwoord op je vraag over de maat van het Overhemd Duin.",
+    "nt_2_at": "11:15",
+    "nt_3_t": "Uitbetaling van EUR 252,45 staat gepland",
+    "nt_3_p": "3 bestellingen, bruto EUR 297,00, 15% commissie. Vrijdag 14 mei 2027.",
+    "nt_3_at": "08:02",
+    "nt_4_t": "Bestelling ZZ-2027-0410 geleverd",
+    "nt_4_p": "Afgeleverd in Amsterdam, 14 dagen retour mogelijk.",
+    "nt_4_at": "16:40",
+    "nt_5_t": "Duinzicht heeft gereageerd",
+    "nt_5_p": "Antwoord op je vraag over verzenden naar België.",
+    "nt_5_at": "13:22",
+    "nt_6_t": "Product ter beoordeling: Zijdevrouw zijden blouse",
+    "nt_6_p": "60% lyocell valt onder de vezelregels, wacht op een beslissing.",
+    "nt_6_at": "10:05",
+    "ac_messages": "Berichten",
+    "ac_notif": "Meldingen",
+    "pd_ask": "Stel een vraag aan dit merk",
+    "v_messages": "Berichten",
+    "vh_msg": "Ongelezen berichten",
+    "hd_notif": "Meldingen",
+    "vh_msg_n": "ongelezen, van shoppers",
   },
   en: {
     demo:'Demo data',
@@ -3010,7 +3216,80 @@ const I18N = {
     "ft_ios_b": "App Store",
     "ft_android": "Available on",
     "ft_android_b": "Google Play",
-    "ft_tag": "Natural fibres, worn as intended."
+    "ft_tag": "Natural fibres, worn as intended.",
+    "ms_t": "Messages",
+    "ms_s": "Questions to brands, kept together here. They usually reply within one working day.",
+    "ms_back_acc": "My account",
+    "ms_back_inbox": "All messages",
+    "ms_open_brand": "How can we help? Ask about the size, the material or the shipping, we reply the same day.",
+    "ms_react": "Usually replies within a day",
+    "ms_view_brand": "View brand",
+    "ms_view_prod": "View product",
+    "ms_today": "Today",
+    "ms_yesterday": "Yesterday",
+    "ms_about_prod": "Question about",
+    "ms_view_order": "View order",
+    "ms_ph_brand": "Reply to the shopper...",
+    "ms_sent": "Reply sent",
+    "ms_back_vendor": "Back to dashboard",
+    "ms_you": "You",
+    "ms_you_shop": "Shopper",
+    "ms_you_short": "You",
+    "ms_n1": "Hi! I am hesitating between size M and L for the Overhemd Duin. I usually wear M, but with linen I sometimes find it falls loose. What do you advise?",
+    "ms_n2": "Thanks! I wear M in regular shirts and I am 1.78 m. I will take the M then.",
+    "ms_n3": "At 1.78 m the M fits well. The linen is roomy on the shoulder but does not shrink after washing. You can return it within 14 days if it still does not fit.",
+    "ms_d1": "Do you also ship to Belgium? I do not see Belgium among the shipping options in the checkout.",
+    "ms_d2": "Yes, we ship to Belgium with DPD, EUR 5.95 per shipment. Above EUR 75 shipping is free. It is calculated automatically in the checkout.",
+    "ms_r1": "Thanks for your message! We will look into it today and send you an answer before 17:00 with the exact sizes.",
+    "ms_r2": "Good question. The size chart is on the product page under Pasvorm. If you are still unsure, and the M is too loose, and we exchange it free of charge within 14 days.",
+    "ms_r3": "We have the shirt in Ecru and Zand in stock in M. Mos will be back in stock at the end of this week.",
+    "ms_r4": "Yes, we ship to Belgium with DPD. You will see the shipping costs in the checkout before you pay.",
+    "ms_r5": "That is right, we will pack the order today. You will receive a Track & Trace code by e-mail tonight.",
+    "ms_r6": "Thank you for your message! We will reply today with an answer. You will see the reply here and get a notification.",
+    "ms_r7": "We have passed your question on to the brand. You will get an answer here, usually within one working day.",
+    "ms_q1": "Is this washable at 30 degrees?",
+    "ms_q2": "Do you have size L in stock?",
+    "ms_q3": "Do you ship to Belgium?",
+    "ms_ph": "Write a message to the brand...",
+    "ms_replied": "The brand has replied",
+    "ms_empty_t": "No messages yet",
+    "ms_empty_s": "Ask a question on a product and the conversation will appear here.",
+    "ms_empty_c": "Discover the collection",
+    "ms_sending": "Send",
+    "nt_t": "Notifications",
+    "nt_tab_all": "All",
+    "nt_tab_order": "Orders",
+    "nt_tab_msg": "Messages",
+    "nt_tab_pay": "Payouts",
+    "nt_mark_all": "Mark all as read",
+    "nt_all_read": "All notifications marked as read",
+    "nt_empty_t": "No notifications",
+    "nt_empty_s": "Orders, messages and payouts will appear here.",
+    "nt_1_t": "Order ZZ-2027-0412 has been shipped",
+    "nt_1_p": "Noordvlas has shipped your order with DPD. Track & Trace follows by e-mail.",
+    "nt_1_at": "09:14",
+    "nt_2_t": "Noordvlas has replied",
+    "nt_2_p": "Answer to your question about the size of the Overhemd Duin.",
+    "nt_2_at": "11:15",
+    "nt_3_t": "Payout of EUR 252,45 is scheduled",
+    "nt_3_p": "3 orders, gross EUR 297,00, 15% commission. Friday 14 May 2027.",
+    "nt_3_at": "08:02",
+    "nt_4_t": "Order ZZ-2027-0410 delivered",
+    "nt_4_p": "Delivered in Amsterdam, 14 days return possible.",
+    "nt_4_at": "16:40",
+    "nt_5_t": "Duinzicht has replied",
+    "nt_5_p": "Answer to your question about shipping to Belgium.",
+    "nt_5_at": "13:22",
+    "nt_6_t": "Product awaiting review: Zijdevrouw silk blouse",
+    "nt_6_p": "60% lyocell falls under the fibre rules, waiting for a decision.",
+    "nt_6_at": "10:05",
+    "ac_messages": "Messages",
+    "ac_notif": "Notifications",
+    "pd_ask": "Ask this brand a question",
+    "v_messages": "Messages",
+    "vh_msg": "Unread messages",
+    "hd_notif": "Notifications",
+    "vh_msg_n": "unread, from shoppers",
   }
 };
 let LANG = 'nl';
@@ -3032,7 +3311,7 @@ function setLang(l, save){
   document.querySelectorAll('[data-i18n-ph]').forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
   document.querySelectorAll('[data-i18n-title]').forEach(el => { el.title = t(el.dataset.i18nTitle); });
   document.querySelectorAll('.lang button, .dlang button').forEach(b => b.classList.toggle('on', b.dataset.lang === l));
-  buildSteps(); renderShopChrome(); renderPass2(); renderProduct(); renderCatalog(); renderHomeRail(); renderBasket(); renderCheckout(); renderAccount(); renderConfirm(); renderVendor(); renderComp(); renderGate(); renderPolicy(); labelTableCells(); tagReveal();
+  buildSteps(); renderShopChrome(); renderPass2(); renderProduct(); renderCatalog(); renderHomeRail(); renderBasket(); renderCheckout(); renderAccount(); renderConfirm(); renderVendor(); renderComp(); renderGate(); renderPolicy(); labelTableCells(); tagReveal(); renderMessages(); renderNotifications();
 }
 document.addEventListener('click', e => {
   const lb = e.target.closest('[data-lang]'); if(lb){ setLang(lb.dataset.lang, true); return; }
@@ -3045,7 +3324,7 @@ document.addEventListener('keydown', e => {
 
 /* =============== screens =============== */
 const STEPS = [
-  {grp:() => 'Shopper', ids:['home','catalog','search','product','brand','basket','checkout','confirm','account','orders','return','emails']},
+  {grp:() => 'Shopper', ids:['home','catalog','search','product','brand','basket','checkout','confirm','account','orders','return','messages','notifications','emails']},
   {grp:() => LANG === 'nl' ? 'Merk (dashboard)' : 'Brand (dashboard)', ids:['vendor-apply','vendor-home','vendor-products','vendor-product-new','vendor-orders','vendor-payouts']},
   {grp:() => LANG === 'nl' ? 'Beheer (admin)' : 'Admin', ids:['admin-home','admin-fibre','admin-products','admin-brands','admin-orders','admin-payouts','admin-content']},
 ];
@@ -3063,6 +3342,8 @@ function show(id){
   const cs = document.getElementById('consent'); if(cs) cs.classList.toggle('on', id === 'home' && !consentGiven);
   renderBasket(); renderCheckout(); renderGate(); renderPolicy(); renderPass2(); labelTableCells(); tagReveal(document.getElementById('s-' + id)); if(id === 'product') renderProduct();
   if(id === 'brand') renderBrand();
+  if(id === 'messages') renderMessages();
+  if(id === 'notifications') renderNotifications();
 }
 function buildSteps(){
   const who = LANG === 'nl';
@@ -3098,6 +3379,7 @@ function renderShopChrome(){
     '<div class="tools"><div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input data-i18n-ph="n_search_s" data-go="search" data-go-on="enter"></div>' +
     '<a class="account-link" href="#" data-go="account" data-i18n-title="n_account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg><span data-i18n="n_account"></span></a>' +
     '<div class="lang"><button data-lang="nl">NL</button><button data-lang="en">EN</button></div>' +
+    '<a href="#" data-go="notifications" class="ntf-bell" data-i18n-title="hd_notif" aria-label="' + t('hd_notif') + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0-6 6v4l-2 4h16l-2-4V9a6 6 0 0 0-6-6zM10 21a2 2 0 0 0 4 0"/></svg><span class="ntf-n"></span></a>' +
     '<a href="#" data-go="basket" class="basket-link" aria-label="' + t('hd_basket', {n: count}) + '" title="' + t('hd_basket', {n: count}) + '">' +
     '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="badge">' + count + '</span></a></div></div></header>';
   const PAY = [
@@ -3168,7 +3450,7 @@ function renderShopChrome(){
     '<div class="dsec dlang-sec"><b>' + t('hd_lang') + '</b><div class="dlang"><button data-lang="nl"' + (LANG === 'nl' ? ' class="on"' : '') + '>NL</button><button data-lang="en"' + (LANG === 'en' ? ' class="on"' : '') + '>EN</button></div></div></div>';
   dr.setAttribute('aria-hidden', 'true');
   const side = (who, items) => '<div class="who">' + who + '</div>' + items.map(([go, key]) => '<a href="#" data-go="' + go + '" data-i18n="' + key + '"></a>').join('');
-  document.querySelectorAll('aside[data-side="vendor"]').forEach(a => a.innerHTML = side('Noordvlas', [['vendor-products','v_products'],['vendor-orders','v_orders'],['vendor-payouts','v_payouts']]));
+  document.querySelectorAll('aside[data-side="vendor"]').forEach(a => a.innerHTML = side('Noordvlas', [['vendor-products','v_products'],['vendor-orders','v_orders'],['vendor-payouts','v_payouts'],['messages','v_messages']]));
   document.querySelectorAll('aside[data-side="admin"]').forEach(a => a.innerHTML = side(t('a_who'), [['admin-home','a_home'],['admin-fibre','a_fibre'],['admin-products','apd_t'],['admin-brands','a_brands'],['admin-orders','a_orders'],['admin-payouts','a_payouts'],['admin-content','a_content']]));
   // re-apply i18n to the freshly injected nodes
   document.querySelectorAll('[data-i18n]').forEach(el => { el.innerHTML = t(el.dataset.i18n); });
@@ -3300,6 +3582,7 @@ function renderProduct(){
     '<p class="small gt-stock">' + stockTxt + '</p>' +
     '<div class="pd-cta"><button class="btn gt-buy" data-add="' + p.id + '" data-i18n="pd_add"></button><button class="btn o gt-wishbtn" aria-label="' + t('pd_wish') + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.6-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.4-9.5 9-9.5 9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></button></div>' +
     '<div class="gt-shipline">' + icoTruck() + '<span>' + t('pd_ship_by', {b: p.brand}) + '</span></div>' +
+    '<button type="button" class="pd-ask" data-ms-ask data-brand="' + p.brand + '" data-pid="' + p.id + '" id="pd-ask"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg><span data-i18n="pd_ask"></span></button>' +
     (p.id === 'p1' ? '<p class="small gt-desc" data-i18n="pd_s"></p>' : '') +
     '<div class="mat"><h3 data-i18n="pd_m"></h3><table><tr><td data-i18n="pd_m1"></td><td class="pct mono">' + p.fibre + '</td></tr><tr><td data-i18n="pd_m2"></td><td class="mono">220 g/m²</td></tr><tr><td data-i18n="pd_m3"></td><td data-i18n="pd_m3v"></td></tr><tr><td data-i18n="pd_m4"></td><td data-i18n="pd_m4v"></td></tr></table><div class="certs"><span class="cert">GOTS</span><span class="cert">OEKO-TEX</span></div></div>' +
     '<div class="fit"><div class="head"><b data-i18n="pd_fit_t"></b><span class="stars">' + stars(p.rating) + '<span>' + dec(p.rating) + ' ' + t('pd_of') + ' 5 · ' + p.reviews + ' reviews</span></span></div><div class="fitrows"><div class="frow"><span class="fl" data-i18n="pd_fit_s"></span><span class="fb"><i style="width:25%"></i></span><b>25%</b></div><div class="frow main"><span class="fl" data-i18n="pd_fit_m"></span><span class="fb"><i style="width:50%"></i></span><b>50%</b></div><div class="frow"><span class="fl" data-i18n="pd_fit_l"></span><span class="fb"><i style="width:25%"></i></span><b>25%</b></div></div><p class="fitv"><b data-i18n="pd_fit_v"></b> <span data-i18n="pd_fit_q"></span></p></div>';
@@ -3785,7 +4068,7 @@ function renderVendorPayouts(){
 function renderAdminHome(){
   const el = document.getElementById('ah-chart'); if(!el) return;
   const bars = [42, 58, 51, 66, 74, 61, 95];  // demo data: orders per day, last 7 days
-  el.innerHTML = bars.map((v, i) => '<div style="height:' + v + '%" class="' + (i === 6 ? 'hot' : '') + '"><span>' + fmtDate('2027-05-' + (4 + i), {weekday:'short'}) + '</span></div>').join('');
+  el.innerHTML = bars.map((v, i) => '<div style="height:' + v + '%" class="' + (i === 6 ? 'hot' : '') + '"><span>' + fmtDate('2027-05-' + String(4 + i).padStart(2, '0'), {weekday:'short'}) + '</span></div>').join('');
 }
 function renderAdminBrands(){
   const el = document.getElementById('ab-table'); if(!el) return;
@@ -3825,11 +4108,154 @@ function renderAdminProducts(){
 }
 function renderPass2(){ renderVendorApply(); renderAdminProducts(); renderSearch(); renderBrand(); renderAccount(); renderOrders(); renderReturn(); renderEmails(); renderAdminBanners(); renderVendorHome(); renderVendorOrders(); renderVendorPayouts(); renderAdminHome(); renderAdminBrands(); renderAdminOrders(); renderAdminPayouts(); renderAdminContent(); }
 
-setLang(resolveLang(), false);
-const params = new URLSearchParams(location.search);
-if(params.get('test') === '1') runTests(); else show(params.get('s') || 'home');
 
 /* =============== self-test =============== */
+
+/* =============== v8.6: messaging (shopper <-> brand) + notifications =============== */
+/* Demo data. Thread state lives in localStorage zz_msg like the basket, so a visitor who sends a message sees it again after a reload. */
+const MS_THREADS = [
+  {id:'noordvlas', brand:'Noordvlas', shopper:'Sanne de Vries', pid:'p1', unread:1, msgs:[
+    {who:'them', at:'10:42', key:'ms_n1'},
+    {who:'me',   at:'10:58', key:'ms_n2'},
+    {who:'them', at:'11:15', key:'ms_n3', unread:true},
+  ]},
+  {id:'duinzicht', brand:'Duinzicht', shopper:'Sanne de Vries', pid:'p6', unread:0, msgs:[
+    {who:'me',   at:'gisteren', key:'ms_d1'},
+    {who:'them', at:'gisteren', key:'ms_d2'},
+  ]},
+];
+const MS_REPLIES = {
+  noordvlas:  ['ms_r1','ms_r2','ms_r3'],
+  duinzicht: ['ms_r4','ms_r5'],
+  default:   ['ms_r6','ms_r7'],
+};
+const NTF_SEED = [
+  {id:'n3', type:'payout',  go:'vendor-payouts', read:false, day:'today',   key:'nt_3'},
+  {id:'n1', type:'order',   go:'orders',       read:false, day:'today',     key:'nt_1'},
+  {id:'n2', type:'message', go:'messages',     read:false, day:'today',     key:'nt_2'},
+  {id:'n4', type:'order',   go:'orders',       read:true,  day:'yesterday', key:'nt_4'},
+  {id:'n5', type:'message', go:'messages',     read:true,  day:'yesterday', key:'nt_5'},
+  {id:'n6', type:'review',  go:'admin-products', read:true, day:'yesterday', key:'nt_6'},
+];
+const MS_STORE = (() => { try { const s = JSON.parse(localStorage.getItem('zz_msg')); if (s && s.threads && s.ntf) return s; } catch (e) {} return null; })();
+let MS = MS_STORE ? MS_STORE : { threads: MS_THREADS, ntf: NTF_SEED, open: null, sent: 0 };
+function msSave(){ try { localStorage.setItem('zz_msg', JSON.stringify(MS)); } catch (e) {} }
+function msUnread(){ return MS.threads.reduce((s, t) => s + t.msgs.filter(m => m.who === 'them' && m.unread).length, 0); }
+function ntfUnread(){ return MS.ntf.filter(n => !n.read).length; }
+function msProduct(pid){ return CATALOG.find(c => c.id === pid) || CATALOG[0]; }
+function msThread(id){ return MS.threads.find(t => t.id === id) || null; }
+const MS_ICO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg>';
+const NTF_ICO = {
+  order:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v13H4zM4 7l2-3h12l2 3M10 11h4"/></svg>',
+  message:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg>',
+  payout:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v10H4zM4 10h16M7 14h3"/></svg>',
+  review:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.3.9-4.5 4.4 1 6.1L12 17.2 6.5 20l1-6.1L3 9.5l6.3-.9z"/></svg>',
+};
+function msBrandIco(brand){ return '<span class="ms-ico brand" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5L18.5 21 12 16.8 5.5 21l2-7.5L2 9h7z" fill="#C9A46A" stroke="none"/></svg></span>'; }
+
+/* inbox: conversation list */
+function renderMessages(){
+  const list = document.getElementById('ms-list'); if(!list) return;
+  const open = msThread(MS.open);
+  const head = document.getElementById('ms-thread-head'), body = document.getElementById('ms-body'), back = document.getElementById('ms-back');
+  const inbox = document.getElementById('ms-inbox');
+  if(open){
+    inbox.hidden = true; document.getElementById('ms-thread').hidden = false;
+    const p = msProduct(open.pid);
+    const asB = !!MS.asBrand; const p2 = p;
+    head.innerHTML = (asB ? '<span class="ms-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></span>' : msBrandIco(open.brand)) + '<div><h2>' + (asB ? (open.shopper || 'Sanne de Vries') : open.brand) + '</h2><p class="small">' + (asB ? t('ms_about_prod') + ' ' + t(p2.id + '_t') : t('ms_react')) + '</p></div>' +
+      (asB ? '<a class="btn sm o" href="#" data-go="vendor-orders">' + t('ms_view_order') + '</a>' : '<a class="ntf-bell" href="#" data-go="brand" data-brand="' + open.brand.replace(/"/g,'') + '" data-i18n-title="ms_view_brand" aria-label="' + t('ms_view_brand') + '"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></a>');
+    const prod = document.getElementById('ms-prod');
+    prod.innerHTML = '<img src="img/' + p.img + '" alt=""><div><b>' + t(p.id + '_t') + '</b><span>' + p.brand + ' · ' + eur(p.price) + '</span></div><a class="btn sm o" href="#" data-go="product" data-pid="' + p.id + '">' + t('ms_view_prod') + '</a>';
+    body.innerHTML = '<div class="ms-day">' + t('ms_today') + '</div>' + open.msgs.map(m =>
+      '<div class="ms-bub ' + ((m.who === 'me') !== asB ? 'me' : 'them') + '">' + (m.text || t(m.key)) + '<time>' + m.at + '</time></div>').join('') +
+      '<div class="ms-bub them ms-typing" id="ms-typing" hidden><span></span><span></span><span></span></div>';
+    back.onclick = (ev) => { ev.preventDefault(); MS.open = null; msSave(); if(MS.asBrand){ MS.asBrand = false; renderMessages(); show('vendor-home'); } else renderMessages(); };
+    document.getElementById('ms-back-label').textContent = t(MS.asBrand ? 'ms_back_vendor' : 'ms_back_inbox');
+    document.getElementById('ms-quick').hidden = asB;
+    const ta = document.getElementById('ms-ta'); if(ta && !ta.dataset.typed) ta.value = ''; ta.placeholder = t(asB ? 'ms_ph_brand' : 'ms_ph');
+    open.msgs.forEach(m => { m.unread = false; }); msSave(); renderNotificationBells();
+    msSyncBadge();
+    return;
+  }
+  document.getElementById('ms-thread').hidden = true; inbox.hidden = false;
+  back.onclick = (ev) => { ev.preventDefault(); show('account'); };
+  document.getElementById('ms-back-label').textContent = t('ms_back_acc');
+  list.innerHTML = MS.threads.map(th => {
+    const p = msProduct(th.pid); const last = th.msgs[th.msgs.length - 1];
+    const un = th.msgs.filter(m => m.who === 'them' && m.unread).length;
+    return '<a class="ms-row' + (un ? ' unread' : '') + '" href="#" data-ms-open="' + th.id + '">' + msBrandIco(th.brand) +
+      '<div><b>' + th.brand + ' <i>' + t(p.id + '_t') + '</i></b><p>' + (last.who === 'me' ? t('ms_you') + ': ' : '') + t(last.key) + '</p></div>' +
+      '<div style="display:grid;justify-items:end;gap:6px">' + (un ? '<span class="ms-un">' + un + '</span>' : '<span></span>') + '<time>' + t(last.at === 'gisteren' ? 'ms_yesterday' : 'ms_today') + '</time></div></a>';
+  }).join('');
+  const emp = document.getElementById('ms-empty'); if(emp) emp.hidden = MS.threads.length > 0;
+  msSyncBadge();
+}
+function msSyncBadge(){
+  const n = msUnread();
+  const vl = document.getElementById('ms-vendor-list');
+  if(vl){ const rows = MS.threads.filter(th => th.brand === 'Noordvlas');
+    vl.innerHTML = rows.map(th => { const p = msProduct(th.pid); const last = th.msgs[th.msgs.length - 1]; const un = th.msgs.filter(m => m.who === 'me' && !m.answered).length;
+      return '<a class="ms-row' + (un ? ' unread' : '') + '" href="#" data-ms-open="' + th.id + '"><span class="ms-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></span><div><b>' + (th.shopper || 'Sanne de Vries') + ' <i>' + t(p.id + '_t') + '</i></b><p>' + (last && last.who === 'me' ? t('ms_you_shop') + ': ' : '') + (last ? t(last.key || 'ms_open_brand') : '') + '</p></div><div style="display:grid;justify-items:end;gap:6px">' + (un ? '<span class="ms-un">' + un + '</span>' : '<span></span>') + '<time>' + t('ms_today') + '</time></div></a>'; }).join('');
+    const vc = document.getElementById('vh-n-msg'); if(vc) vc.textContent = String(rows.reduce((s, th) => s + th.msgs.filter(m => m.who === 'me' && !m.answered).length, 0)); }
+
+  document.querySelectorAll('[data-ms-unread]').forEach(el => { el.textContent = n ? String(n) : ''; el.hidden = !n; });
+  const acc = document.getElementById('ac-n-msg'); if(acc){ acc.textContent = n ? String(n) : '0'; acc.classList.toggle('ms-hot', n > 0); }
+}
+/* open a thread from inbox, PDP, order card, notifications */
+document.addEventListener('click', e => {
+  const o = e.target.closest('[data-ms-open]'); if(o){ e.preventDefault(); MS.open = o.dataset.msOpen; MS.asBrand = !!o.closest('.dash'); msSave(); show('messages'); renderMessages(); const b = document.getElementById('ms-body'); if(b) b.lastElementChild && b.lastElementChild.scrollIntoView({block:'end'}); return; }
+  const s = e.target.closest('[data-ms-ask]'); if(s){ e.preventDefault(); MS.asBrand = false; const th = MS.threads.find(x => x.brand === s.dataset.brand); MS.open = th ? th.id : null; if(!th){ const nt = {id:'b' + MS.threads.length, brand:s.dataset.brand, shopper:'Sanne de Vries', pid:s.dataset.pid || 'p1', msgs:[{who:'them', at:'10:00', key:'ms_open_brand'}]}; MS.threads.unshift(nt); MS.open = nt.id; } msSave(); show('messages'); renderMessages(); return; }
+  const q = e.target.closest('[data-ms-quick]'); if(q){ e.preventDefault(); const ta = document.getElementById('ms-ta'); if(ta){ ta.value = t(q.dataset.msQuick); ta.dataset.typed = '1'; ta.focus(); } return; }
+});
+/* composer: send -> bubble -> contextual brand reply after a short delay -> unread badge + vendor counter */
+function msSend(text){
+  const th = msThread(MS.open); if(!th || !text.trim()) return;
+  const now = new Date(); const hh = String(now.getHours()).padStart(2,'0') + ':' + String(now.getMinutes()).padStart(2,'0');
+  const asB = !!MS.asBrand;
+  th.msgs.push({who: asB ? 'them' : 'me', at:hh, text:text.trim()}); if(asB) th.msgs.forEach(m => { if(m.who === 'me') m.answered = true; }); MS.sent++; msSave(); renderMessages();
+  if(asB){ toast(t('ms_sent')); return; }
+  const ty = document.getElementById('ms-typing'); if(ty) ty.hidden = false;
+  const ta = document.getElementById('ms-ta'); if(ta){ ta.value = ''; delete ta.dataset.typed; }
+  const body = document.getElementById('ms-body'); if(body) body.scrollIntoView({block:'end'});
+  clearTimeout(window.__msTimer);
+  window.__msTimer = setTimeout(() => {
+    const set = MS_REPLIES[th.id] || MS_REPLIES.default; const key = set[(MS.sent - 1) % set.length];
+    th.msgs.forEach(m => { if(m.who === 'me') m.answered = true; });
+    th.msgs.push({who:'them', at:hh, key, unread: document.querySelector('.screen.on') === null || document.getElementById('s-messages').classList.contains('on') === false});
+    msSave(); renderMessages(); renderNotificationBells(); toast(t('ms_replied'));
+  }, 1300);
+}
+document.addEventListener('input', e => { if(e.target.id === 'ms-ta'){ e.target.style.height = '48px'; e.target.style.height = Math.min(140, e.target.scrollHeight) + 'px'; } });
+document.addEventListener('submit', e => { if(e.target.id === 'ms-form'){ e.preventDefault(); msSend(document.getElementById('ms-ta').value); } });
+document.querySelectorAll('[data-ms-quick]').forEach(b => { b.textContent = t(b.dataset.msQuick); });
+/* notifications */
+function renderNotifications(){
+  const list = document.getElementById('ntf-list'); if(!list) return;
+  const tab = window.__ntfTab || 'all';
+  document.querySelectorAll('.ntf-tabs button').forEach(b => b.classList.toggle('on', b.dataset.ntfTab === tab));
+  const rows = MS.ntf.filter(n => tab === 'all' || n.type === tab);
+  list.innerHTML = rows.map(n =>
+    '<a class="ntf-row' + (n.read ? '' : ' unread') + '" href="#" data-ntf-open="' + n.id + '"><span class="ntf-ico ' + n.type + '">' + (NTF_ICO[n.type] || NTF_ICO.order) + '</span>' +
+    '<div><b>' + t(n.key + '_t') + '</b><p>' + t(n.key + '_p') + '</p><time>' + t(n.day === 'today' ? 'ms_today' : 'ms_yesterday') + ' · ' + t(n.key + '_at') + '</time></div><span class="ntf-dot"></span></a>').join('');
+  const emp = document.getElementById('ntf-empty'); if(emp) emp.hidden = rows.length > 0;
+  renderNotificationBells();
+}
+function renderNotificationBells(){
+  const n = ntfUnread();
+  document.querySelectorAll('.ntf-bell .ntf-n').forEach(el => { el.textContent = n ? String(n) : ''; });
+  const v = document.getElementById('ms-vendor-unread'); if(v) v.textContent = ntfUnread() ? String(ntfUnread()) : '';
+  const vn = document.getElementById('vh-n-msg'); if(vn){ vn.textContent = msUnread() ? String(msUnread()) : '0'; }
+}
+function ntfMarkAll(){ MS.ntf.forEach(n => n.read = true); msSave(); renderNotifications(); toast(t('ntf_all_read')); }
+document.addEventListener('click', e => {
+  const tb = e.target.closest('[data-ntf-tab]'); if(tb){ e.preventDefault(); window.__ntfTab = tb.dataset.ntfTab; renderNotifications(); return; }
+  const ma = e.target.closest('[data-ntf-all]'); if(ma){ e.preventDefault(); ntfMarkAll(); return; }
+  const op = e.target.closest('[data-ntf-open]'); if(op){ e.preventDefault(); const n = MS.ntf.find(x => x.id === op.dataset.ntfOpen); if(!n) return; n.read = true; msSave();
+    if(n.type === 'message'){ MS.asBrand = false; const th = MS.threads.find(x => x.brand === 'Noordvlas') || MS.threads[0]; MS.open = th.id; }
+    renderNotificationBells(); show(n.go); if(n.go === 'messages') renderMessages(); return; }
+});
+
 function runTests(){
   const results = []; const ok = (name, cond) => results.push([name, !!cond]);
   ok('gate 100% linen passes', gate([['linnen', 100]], POLICY).status === 'pass');
@@ -3872,11 +4298,27 @@ function runTests(){
     show('checkout'); ok('cart: checkout refuses an empty basket', document.getElementById('ck-empty').hidden === false && document.getElementById('ck-body').hidden === true); show('home');
     cartAdd('p5', 'L'); ok('cart: add again after clear works', cartCount() === 1 && document.getElementById('basket-empty').hidden === true);
     CART.items = JSON.parse(keepCart); cartSave(); renderBasket(); renderCheckout(); ok('cart: demo basket restored (3 items)', cartCount() === 3); }
+  { const keepMsg = JSON.stringify(MS);
+    MS.threads.forEach(th => th.msgs.forEach(m => { m.unread = false; })); MS.ntf.forEach(n => n.read = true); msSave(); renderMessages(); renderNotifications();
+    ok('msg: inbox renders one row per thread', document.getElementById('ms-list').querySelectorAll('.ms-row').length === MS.threads.length);
+    ok('notif: zero unread -> bell badge empty', ntfUnread() === 0 && document.querySelector('header.shop .ntf-bell .ntf-n').textContent === '');
+    MS.open = 'noordvlas'; renderMessages(); ok('msg: thread shows product card + bubbles', document.getElementById('ms-prod').querySelector('img') !== null && document.getElementById('ms-body').querySelectorAll('.ms-bub').length >= 3);
+    const before = msThread('noordvlas').msgs.length; msSend('Testvraag'); ok('msg: send appends my bubble', msThread('noordvlas').msgs.length === before + 1 && document.getElementById('ms-body').lastElementChild.previousElementSibling.classList.contains('me'));
+    MS.ntf[0].read = false; msSave(); renderNotifications(); ok('notif: one unread -> bell shows 1', ntfUnread() === 1 && document.querySelector('header.shop .ntf-bell .ntf-n').textContent === '1');
+    show('notifications'); const nf = document.getElementById('ntf-list').querySelectorAll('.ntf-row').length; document.querySelector('[data-ntf-tab="order"]').click(); ok('notif: tab filter keeps only orders', document.getElementById('ntf-list').querySelectorAll('.ntf-row').length < nf);
+    document.querySelector('[data-ntf-tab="all"]').click(); ntfMarkAll(); ok('notif: mark all clears unread', ntfUnread() === 0);
+    show('admin-home'); ok('admin chart: 7 weekday labels, no Invalid Date', document.querySelectorAll('#ah-chart span').length === 7 && ![...document.querySelectorAll('#ah-chart span')].some(s => /Invalid/.test(s.textContent)));
+    MS = JSON.parse(keepMsg); msSave(); MS.open = null; renderMessages(); renderNotifications(); clearTimeout(window.__msTimer); }
   const passed = results.filter(r => r[1]).length;
   document.title = 'SELFTEST ' + passed + '/' + results.length;
   console.log(results.map(r => (r[1] ? 'PASS ' : 'FAIL ') + r[0]).join('\n'));
   show('home');
 }
+
+/* boot (kept after all declarations so no const is in TDZ) */
+setLang(resolveLang(), false);
+const params = new URLSearchParams(location.search);
+if(params.get('test') === '1') runTests(); else show(params.get('s') || 'home');
 function holdDates(paidISO, days){ const d = new Date(paidISO + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + days); return d.toISOString().slice(0, 10); }
 function withdrawalDaysLeft(deliveryISO, todayISO, window){ const d = new Date(deliveryISO + 'T00:00:00Z'), n = new Date(todayISO + 'T00:00:00Z'); return (window || 14) - Math.round((n - d) / 864e5); }
 </script>
