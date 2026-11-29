@@ -1257,6 +1257,24 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible, summary:focus-v
   .dash table.data tr{border-radius:var(--r-md,14px)}
 }
 
+
+/* v8.5: e-mails flow strip + 5 phones, admin banners card */
+.em-flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0 0 28px}
+.em-flow > div{background:var(--card,#FDFCF9);border-radius:var(--r-md,14px);padding:18px 20px;box-shadow:6px 6px 16px rgba(31,42,36,.05),-4px -4px 12px rgba(255,255,255,.9)}
+.em-flow b{display:block;font:500 22px/1 var(--serif);color:var(--gold);margin-bottom:10px}
+.em-flow h4{margin:0 0 6px;font:500 17px/1.2 var(--serif);color:var(--forest)}
+.em-flow p{margin:0;font-size:13px;line-height:1.5;color:var(--ink-60)}
+#emails.phones{grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:24px}
+.phone .p-body h4{font:500 16px/1.25 var(--serif);color:var(--forest)}
+.phone .p-body .p-btn{border-radius:var(--r-sm,8px);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.phone .em-kv{display:grid;grid-template-columns:1fr auto;gap:6px 12px;margin:10px 0;padding:10px 12px;background:#F4F0E8;border-radius:var(--r-sm,8px);font-size:12px}
+.phone .em-kv span{color:var(--ink-60)}
+.phone .em-list{margin:10px 0;padding-left:18px;font-size:12px;line-height:1.6}
+.acn-bh{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.acn-bh h3{margin:0}
+.dash main table.data{margin-top:0}
+@media (max-width:980px){.em-flow{grid-template-columns:1fr;gap:12px;margin-bottom:20px}}
+
 body:not(.gt-has-tab) #gt-tabbar{display:none}
 @media (max-width:980px){
   #s-home .hero::after{content:"";display:block;position:absolute;left:0;right:0;top:0;height:170px;z-index:0;background:linear-gradient(180deg,rgba(31,42,36,.62),rgba(31,42,36,.22) 55%,rgba(31,42,36,0));pointer-events:none}
@@ -2022,6 +2040,7 @@ footer.shop .ft-store small{color:rgba(255,255,255,.82)!important;font-size:10px
           <tbody><tr><td>LANCERING10</td><td class="mono">10%</td><td class="mono">0 / 500</td><td><span class="pill ok" data-i18n="v_live"></span></td></tr>
           <tr><td>LINNEN5</td><td class="mono">5%</td><td class="mono">0 / 200</td><td><span class="pill warn" data-i18n="acn_sched"></span></td></tr></tbody></table>
       </div>
+      <div class="fieldset"><div class="acn-bh"><h3 data-i18n="acn_banners"></h3><button class="btn sm o" data-i18n="acn_badd"></button></div><table class="data" id="cn-banners"></table></div>
     </div>
   </div>
 </main>
@@ -2176,6 +2195,15 @@ const I18N = {
     em_3: "Uw retour is bevestigd",
     em_3b: "Retour {no} is geregistreerd. Het retourlabel vindt u als bijlage.",
     em_3c: "Uiterlijk {days} dagen na ontvangst door het merk wordt het bedrag teruggestort.",
+    em_f1: "Trigger", em_f1s: "Bestelling betaald, pakket verzonden, retour aangevraagd of uitbetaling gepland.",
+    em_f2: "Sjabloon", em_f2s: "Eén huisstijl, automatisch gevuld met order-, merk- en trackinggegevens.",
+    em_f3: "Verzending", em_f3s: "Binnen enkele minuten, vanaf het eigen adres van Zand & Zon.",
+    em_4: "Uw uitbetaling staat gepland", em_4b: "{brand}, op {date} stort Zand & Zon {amt} naar uw rekening.",
+    em_4k1: "Bestellingen deze periode", em_4k2: "Bruto verkoop", em_4k3: "Commissie (15%)", em_4c: "Naar uitbetalingen",
+    em_5: "Welkom bij Zand & Zon", em_5b: "{brand}, uw contract is getekend. Binnen {days} werkdagen is uw dashboard actief.",
+    em_5l1: "Upload uw eerste producten", em_5l2: "Controleer uw verzendinstellingen", em_5l3: "Uw certificaat is goedgekeurd", em_5c: "Naar uw dashboard",
+    acn_banners: "Banners op de homepage", acn_badd: "Banner toevoegen", acn_bname: "Naam", acn_bpos: "Positie", acn_bper: "Periode",
+    acn_pos_hero: "Hero", acn_pos_mid: "Midden op de pagina",
     shipped_by: "verzonden door",
     tracking: "Tracking",
     placed: "Geplaatst",
@@ -2649,6 +2677,15 @@ const I18N = {
     em_3: "Your return is confirmed",
     em_3b: "Return {no} is registered. The return label is attached.",
     em_3c: "The amount is refunded within {days} days after the brand receives the item.",
+    em_f1: "Trigger", em_f1s: "Order paid, parcel dispatched, return requested or payout scheduled.",
+    em_f2: "Template", em_f2s: "One house style, filled automatically with order, brand and tracking data.",
+    em_f3: "Sending", em_f3s: "Within minutes, from the Zand & Zon address.",
+    em_4: "Your payout is scheduled", em_4b: "{brand}, on {date} Zand & Zon transfers {amt} to your account.",
+    em_4k1: "Orders this period", em_4k2: "Gross sales", em_4k3: "Commission (15%)", em_4c: "Go to payouts",
+    em_5: "Welcome to Zand & Zon", em_5b: "{brand}, your contract is signed. Within {days} working days your dashboard is active.",
+    em_5l1: "Upload your first products", em_5l2: "Check your shipping settings", em_5l3: "Your certificate is approved", em_5c: "Go to your dashboard",
+    acn_banners: "Homepage banners", acn_badd: "Add banner", acn_bname: "Name", acn_bpos: "Position", acn_bper: "Period",
+    acn_pos_hero: "Hero", acn_pos_mid: "Mid-page",
     shipped_by: "shipped by",
     tracking: "Tracking",
     placed: "Placed",
@@ -3703,10 +3740,22 @@ function renderEmails(){
     {k:'em_1', body: t('em_1b', {no:o.no, total:eur(s.total)}) + '<img src="img/p-duin-shirt.webp" alt=""><p>' + t('em_1c', {n:s.groups.length}) + '</p><div class="p-btn">' + t('em_view') + '</div>'},
     {k:'em_2', body: t('em_2b', {brand:'Noordvlas', trk:TRACK[o.no].Noordvlas}) + '<img src="img/p-duin-shirt.webp" alt=""><p>' + t('em_2c') + '</p><div class="p-btn">' + t('em_track') + '</div>'},
     {k:'em_3', body: t('em_3b', {no:'RTN-2027-00318'}) + '<p>' + t('em_3c', {days:7}) + '</p><div class="p-btn">' + t('em_rlabel') + '</div>'},
+    {k:'em_4', body: t('em_4b', {brand:'Noordvlas', amt:'EUR 252,45', date:'14 mei 2027'}) + '<div class="em-kv"><span>' + t('em_4k1') + '</span><b class="mono">3</b><span>' + t('em_4k2') + '</span><b class="mono">EUR 297,00</b><span>' + t('em_4k3') + '</span><b class="mono">- EUR 44,55</b></div><div class="p-btn">' + t('em_4c') + '</div>'},
+    {k:'em_5', body: t('em_5b', {brand:'Noordvlas', days:2}) + '<ul class="em-list"><li>' + t('em_5l1') + '</li><li>' + t('em_5l2') + '</li><li>' + t('em_5l3') + '</li></ul><div class="p-btn">' + t('em_5c') + '</div>'},
   ];
-  el.innerHTML = mails.map(m => '<div class="phone"><div class="p-top"><span>' + t('em_from') + '</span><span>09:12</span></div><div class="p-body"><h4>' + t(m.k) + '</h4>' + m.body + '</div></div>').join('');
+  el.innerHTML = '<div class="em-flow">' + ['em_f1','em_f2','em_f3'].map((k,i) => '<div><b>0' + (i+1) + '</b><h4>' + t(k) + '</h4><p>' + t(k + 's') + '</p></div>').join('') + '</div>' +
+    '<div class="phones">' + mails.map(m => '<div class="phone"><div class="p-top"><span>' + t('em_from') + '</span><span>09:12</span></div><div class="p-body"><h4>' + t(m.k) + '</h4>' + m.body + '</div></div>').join('') + '</div>';
 }
-
+function renderAdminBanners(){
+  const el = document.getElementById('cn-banners'); if(!el) return;
+  const rows = [
+    {n:'Lente drop', pos:'acn_pos_hero', from:'2027-03-01', until:'2027-03-31', st:'v_live', cls:'ok'},
+    {n:'Moederdag', pos:'acn_pos_hero', from:'2027-05-01', until:'2027-05-09', st:'acn_sched', cls:'warn'},
+    {n:'Meet the brands', pos:'acn_pos_mid', from:'2027-05-07', until:'2027-12-31', st:'v_live', cls:'ok'},
+  ];
+  el.innerHTML = '<thead><tr><th>' + t('acn_bname') + '</th><th>' + t('acn_bpos') + '</th><th>' + t('acn_bper') + '</th><th>' + t('v_status') + '</th></tr></thead>' + '<tbody>' +
+    rows.map(r => '<tr><td>' + r.n + '</td><td>' + t(r.pos) + '</td><td class="mono">' + fmtDate(r.from, {day:'numeric', month:'short', year:'numeric'}) + ' – ' + fmtDate(r.until, {day:'numeric', month:'short', year:'numeric'}) + '</td><td><span class="pill ' + r.cls + '">' + t(r.st) + '</span></td></tr>').join('') + '</tbody>';
+}
 /* =============== pass 2: dashboards =============== */
 function renderVendorHome(){
   const el = document.getElementById('vh-orders'); if(!el) return;
@@ -3774,7 +3823,7 @@ function renderAdminProducts(){
   ];
   el.innerHTML = rows.map(r => '<tr' + (r.res === 'blocked' ? ' class="blocked"' : '') + '><td>' + t(r.id + '_t') + '</td><td>' + r.brand + '</td><td>' + r.f + '</td><td><span class="pill ' + (r.res === 'pass' ? 'ok' : r.res === 'blocked' ? 'bad' : 'warn') + '">' + t(r.res === 'pass' ? 'v_pass' : 'v_' + r.res) + '</span>' + (r.fb ? '<div class="small">' + r.fb + '</div>' : '') + '</td><td>' + (r.res === 'blocked' ? '<span class="small">' + t(r.act) + '</span>' : '<button class="btn sm">' + t(r.act) + '</button>' + (r.act2 ? ' <button class="btn sm o" onclick="show(\'admin-fibre\')">' + t(r.act2) + '</button>' : '')) + '</td></tr>').join('');
 }
-function renderPass2(){ renderVendorApply(); renderAdminProducts(); renderSearch(); renderBrand(); renderAccount(); renderOrders(); renderReturn(); renderEmails(); renderVendorHome(); renderVendorOrders(); renderVendorPayouts(); renderAdminHome(); renderAdminBrands(); renderAdminOrders(); renderAdminPayouts(); renderAdminContent(); }
+function renderPass2(){ renderVendorApply(); renderAdminProducts(); renderSearch(); renderBrand(); renderAccount(); renderOrders(); renderReturn(); renderEmails(); renderAdminBanners(); renderVendorHome(); renderVendorOrders(); renderVendorPayouts(); renderAdminHome(); renderAdminBrands(); renderAdminOrders(); renderAdminPayouts(); renderAdminContent(); }
 
 setLang(resolveLang(), false);
 const params = new URLSearchParams(location.search);
