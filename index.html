@@ -677,6 +677,50 @@ header.shop .lockup img.wordmark{height:15px}
 .fit .verdict{grid-column:1/-1;font-size:13px;color:var(--ink-60);margin-top:6px}
 .fit .verdict b{color:var(--forest);font-weight:600}
 
+/* ===== v5: fuller marketplace home (promo bar, trust row, new-in rail, fibre tiles, reviews) ===== */
+.promo{background:var(--forest);color:var(--linen);font:500 12px/1 var(--sans);letter-spacing:.06em;text-align:center;padding:11px 16px}
+.promo b{color:var(--gold);font-weight:600}
+.promo span{display:inline-block;margin:0 14px;white-space:nowrap}
+.promo span + span::before{content:"·";margin-right:26px;color:var(--gold)}
+@media (max-width:700px){.promo span{display:none}.promo span:first-child{display:inline-block}.promo span + span::before{content:none}}
+.trow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:22px 0 0}
+.trow > div{display:flex;align-items:center;gap:12px;font-size:13px;color:var(--ink-60);line-height:1.35;min-width:0}.trow > div > div{display:block;min-width:0}.trow > div span{display:block;margin-top:2px}
+.trow svg{width:22px;height:22px;flex:none;stroke:var(--forest);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.trow b{display:block;color:var(--forest);font-weight:600;font-size:13px}
+@media (max-width:980px){.trow{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}}
+.hsec{padding-top:56px}
+.hsec:first-child{padding-top:0}
+.shead{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:22px}
+.shead h2{margin:0}
+.shead a{font-size:13px;color:var(--forest);text-decoration:none;border-bottom:1px solid var(--gold);padding-bottom:2px;white-space:nowrap}
+.rail{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.rail .card .rate{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--ink-60);margin-top:6px}
+.rail .card .rate svg{width:62px;height:11px;display:block}
+@media (max-width:980px){.rail{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.hsec{padding-top:40px}}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.tile{position:relative;display:block;aspect-ratio:4/5;overflow:hidden;background:var(--sand);text-decoration:none}
+.tile img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.tile:hover img{transform:scale(1.05)}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(31,42,36,.72) 0%,rgba(31,42,36,0) 55%)}
+.tile .lb{position:absolute;left:18px;right:18px;bottom:16px;z-index:1;color:var(--linen)}
+.tile .lb b{display:block;font-family:var(--serif);font-weight:500;font-size:24px;line-height:1.1}
+.tile .lb span{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:rgba(244,240,232,.8)}
+@media (max-width:980px){.tiles{display:flex;overflow-x:auto;gap:12px;margin:0 -24px;padding:0 24px 6px;scroll-snap-type:x mandatory;scrollbar-width:none}.tiles::-webkit-scrollbar{display:none}.tile{flex:0 0 62%;scroll-snap-align:start}}
+.tiles .tile{aspect-ratio:4/5}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;text-align:center;padding:22px 0 0;border-top:1px solid var(--line)}
+.stats div b{display:block;font-family:var(--serif);font-weight:500;font-size:30px;line-height:1;color:var(--forest)}
+.stats div span{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-60)}
+@media (max-width:700px){.stats{grid-template-columns:1fr 1fr;gap:18px 12px}}
+.revs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.rev{background:#fff;border:1px solid var(--line);padding:22px 22px 20px;display:flex;flex-direction:column;gap:12px}
+.rev svg{width:74px;height:13px;display:block}
+.rev p{margin:0;font-size:14px;line-height:1.55;color:var(--forest)}
+.rev .who{display:flex;align-items:center;gap:10px;margin-top:auto;font-size:12px;color:var(--ink-60)}
+.rev .who i{width:32px;height:32px;border-radius:50%;background:var(--sand);color:var(--forest);font:500 13px/32px var(--serif);text-align:center;font-style:normal}
+.rev .who b{display:block;color:var(--forest);font-weight:600;font-size:13px}
+@media (max-width:980px){.revs{grid-template-columns:1fr;gap:14px}}
+.brand small{display:block;margin-top:4px;font-size:12px;color:var(--ink-60)}
+
 </style>
 </head>
 <body>
@@ -694,7 +738,7 @@ header.shop .lockup img.wordmark{height:15px}
 </div>
 <!-- ============ SHOPPER SCREENS (header/footer are rendered by JS from one template) ============ -->
 <section class="screen" id="s-home" data-title="Home">
-<div class="hero">
+<div class="promo"><span data-i18n="hn_promo1"></span><span data-i18n="hn_promo2"></span><span data-i18n="hn_promo3"></span></div><div class="hero">
   <img src="img/hero-dunes.webp" alt="">
   <div class="wrap">
     <p class="eyebrow" style="color:rgba(244,240,232,.8)" data-i18n="h_k"></p>
@@ -703,25 +747,30 @@ header.shop .lockup img.wordmark{height:15px}
     <div class="hero-cta"><a class="btn" href="#" data-go="catalog" data-i18n="h_cta"></a><a class="btn o" href="#" data-go="catalog" data-i18n="h_cta_men"></a></div>
   </div>
 </div>
+<div class="wrap"><div class="trow"><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v10H3zM14 10h4l3 3v4h-7zM7.5 17a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zM17.5 17a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"/></svg><div><b data-i18n="hn_tr1"></b><span data-i18n="hn_tr1s"></span></div></div><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 0 1 14-5M20 14a8 8 0 0 1-14 5M18 3v4h-4M6 21v-4h4"/></svg><div><b data-i18n="hn_tr2"></b><span data-i18n="hn_tr2s"></span></div></div><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c-5-4-8-7.5-8-11a8 8 0 0 1 16 0c0 3.5-3 7-8 11zM12 21V9M12 13l3-3M12 15l-3-3"/></svg><div><b data-i18n="hn_tr3"></b><span data-i18n="hn_tr3s"></span></div></div><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11h14v9H5zM8 11V7a4 4 0 0 1 8 0v4M12 14v3"/></svg><div><b data-i18n="hn_tr4"></b><span data-i18n="hn_tr4s"></span></div></div></div></div>
 <div class="wrap">
   <div class="cats">
     <a class="cat" href="#" data-go="catalog"><img src="img/cat-women.webp" alt=""><p class="sub" data-i18n="c_s1w"></p><h3 data-i18n="n_dames"></h3></a>
     <a class="cat" href="#" data-go="catalog"><img src="img/cat-men.webp" alt=""><p class="sub" data-i18n="c_s1m"></p><h3 data-i18n="n_heren"></h3></a>
   </div>
 </div>
+<div class="wrap hsec"><div class="shead"><h2 data-i18n="hn_new"></h2><a href="#" data-go="catalog" data-i18n="hn_all"></a></div><div class="rail" id="home-rail"></div></div>
+<div class="wrap hsec"><div class="shead"><h2 data-i18n="hn_shop"></h2></div><div class="tiles"><a class="tile" href="#" data-go="catalog"><img src="img/p-duin-shirt.webp" alt="" loading="lazy"><div class="lb"><b data-i18n="hn_t1"></b><span data-i18n="hn_t1s"></span></div></a><a class="tile" href="#" data-go="catalog"><img src="img/p-bas-tshirt.webp" alt="" loading="lazy"><div class="lb"><b data-i18n="hn_t2"></b><span data-i18n="hn_t2s"></span></div></a><a class="tile" href="#" data-go="catalog"><img src="img/p-heide-sweater.webp" alt="" loading="lazy"><div class="lb"><b data-i18n="hn_t3"></b><span data-i18n="hn_t3s"></span></div></a><a class="tile" href="#" data-go="catalog"><img src="img/p-heide-scarf.webp" alt="" loading="lazy"><div class="lb"><b data-i18n="hn_t4"></b><span data-i18n="hn_t4s"></span></div></a></div></div>
 <section class="tint"><div class="wrap">
   <p class="eyebrow" data-i18n="h_bk"></p>
   <div class="brands">
-    <div class="brand"><b>Noordvlas</b><span class="small" data-i18n="b1"></span></div>
-    <div class="brand"><b>Terre de Lin</b><span class="small" data-i18n="b2"></span></div>
-    <div class="brand"><b>Wolveld</b><span class="small" data-i18n="b3"></span></div>
-    <div class="brand"><b>Katoen &amp; Co</b><span class="small" data-i18n="b4"></span></div>
-    <div class="brand"><b>Zijdevrouw</b><span class="small" data-i18n="b5"></span></div>
+    <div class="brand"><b>Noordvlas</b><span class="small" data-i18n="b1"></span><small data-i18n="hn_b1"></small></div>
+    <div class="brand"><b>Terre de Lin</b><span class="small" data-i18n="b2"></span><small data-i18n="hn_b2"></small></div>
+    <div class="brand"><b>Wolveld</b><span class="small" data-i18n="b3"></span><small data-i18n="hn_b3"></small></div>
+    <div class="brand"><b>Katoen &amp; Co</b><span class="small" data-i18n="b4"></span><small data-i18n="hn_b4"></small></div>
+    <div class="brand"><b>Zijdevrouw</b><span class="small" data-i18n="b5"></span><small data-i18n="hn_b5"></small></div>
   </div>
   <p class="eyebrow" style="margin-top:56px" data-i18n="h_fk"></p>
   <div class="fibres"><span data-go="catalog">Linnen</span><span data-go="catalog">Biologisch katoen</span><span data-go="catalog">Wol</span><span data-go="catalog">Hennep</span><span data-go="catalog">Zijde</span></div>
   <p class="small" style="margin-top:16px" data-i18n="h_f"></p>
 </div></section>
+<div class="wrap hsec"><div class="stats"><div><b class="mono" data-i18n="hn_s1"></b><span data-i18n="hn_s1s"></span></div><div><b class="mono" data-i18n="hn_s2"></b><span data-i18n="hn_s2s"></span></div><div><b class="mono" data-i18n="hn_s3"></b><span data-i18n="hn_s3s"></span></div><div><b class="mono" data-i18n="hn_s4"></b><span data-i18n="hn_s4s"></span></div></div></div>
+<div class="wrap hsec"><div class="shead"><h2 data-i18n="hn_rev"></h2></div><div class="revs"><div class="rev"><svg viewBox="0 0 74 13" aria-hidden="true"><path transform="translate(0,0)" d="M6.5.6l1.7 3.7 4 .5-3 2.8.8 4-3.5-2-3.5 2 .8-4-3-2.8 4-.5z" fill="#C9A46A"/><path transform="translate(15,0)" d="M6.5.6l1.7 3.7 4 .5-3 2.8.8 4-3.5-2-3.5 2 .8-4-3-2.8 4-.5z" fill="#C9A46A"/><path transform="translate(30,0)" d="M6.5.6l1.7 3.7 4 .5-3 2.8.8 4-3.5-2-3.5 2 .8-4-3-2.8 4-.5z" fill="#C9A46A"/><path transform="translate(45,0)" d="M6.5.6l1.7 3.7 4 .5-3 2.8.8 4-3.5-2-3.5 2 .8-4-3-2.8 4-.5z" fill="#C9A46A"/><path transform="translate(60,0)" d="M6.5.6l1.7 3.7 4 .5-3 2.8.8 4-3.5-2-3.5 2 .8-4-3-2.8 4-.5z" fill="#C9A46A"/></svg><p data-i18n="hn_r1"></p><div class="who"><i>M</i><div><b data-i18n="hn_r1n"></b><span data-i18n="hn_r1c"></span> · <span data-i18n="hn_verify"></span></div></div></div><div class="rev"><svg viewBox="0 0 74 13" aria-hidden="true"><path transform="translate(0,0)" d="M6.5.6l1.7 3.7 4 .5-3 2.8.8 4-3.5-2-3.5 2 .8-4-3-2.8 4-.5z" fill="#C9A46A"/><path transform="translate(15,0)" d="M6.5.6l1.7 3.7 4 .5-3 2.8.8 4-3.5-2-3.5 2 .8-4-3-2.8 4-.5z" fill="#C9A46A"/><path transform="translate(30,0)" d="M6.5.6l1.7 3.7 4 .5-3 2.8.8 4-3.5-2-3.5 2 .8-4-3-2.8 4-.5z" fill="#C9A46A"/><path transform="translate(45,0)" d="M6.5.6l1.7 3.7 4 .5-3 2.8.8 4-3.5-2-3.5 2 .8-4-3-2.8 4-.5z" fill="#C9A46A"/><path transform="translate(60,0)" d="M6.5.6l1.7 3.7 4 .5-3 2.8.8 4-3.5-2-3.5 2 .8-4-3-2.8 4-.5z" fill="#C9A46A"/></svg><p data-i18n="hn_r2"></p><div class="who"><i>J</i><div><b data-i18n="hn_r2n"></b><span data-i18n="hn_r2c"></span> · <span data-i18n="hn_verify"></span></div></div></div><div class="rev"><svg viewBox="0 0 74 13" aria-hidden="true"><path transform="translate(0,0)" d="M6.5.6l1.7 3.7 4 .5-3 2.8.8 4-3.5-2-3.5 2 .8-4-3-2.8 4-.5z" fill="#C9A46A"/><path transform="translate(15,0)" d="M6.5.6l1.7 3.7 4 .5-3 2.8.8 4-3.5-2-3.5 2 .8-4-3-2.8 4-.5z" fill="#C9A46A"/><path transform="translate(30,0)" d="M6.5.6l1.7 3.7 4 .5-3 2.8.8 4-3.5-2-3.5 2 .8-4-3-2.8 4-.5z" fill="#C9A46A"/><path transform="translate(45,0)" d="M6.5.6l1.7 3.7 4 .5-3 2.8.8 4-3.5-2-3.5 2 .8-4-3-2.8 4-.5z" fill="#C9A46A"/><path transform="translate(60,0)" d="M6.5.6l1.7 3.7 4 .5-3 2.8.8 4-3.5-2-3.5 2 .8-4-3-2.8 4-.5z" fill="#E6DFD0"/></svg><p data-i18n="hn_r3"></p><div class="who"><i>E</i><div><b data-i18n="hn_r3n"></b><span data-i18n="hn_r3c"></span> · <span data-i18n="hn_verify"></span></div></div></div></div></div>
 <section><div class="wrap offer">
   <div>
     <p class="eyebrow" data-i18n="h_ok"></p>
@@ -1235,7 +1284,7 @@ const I18N = {
     h_bk:'Vijf merken bij de lancering', h_fk:'Alleen natuurlijke vezels',
     h_f:'Elk product vermeldt de volledige vezelsamenstelling. Producten met synthetische vezels worden niet gepubliceerd op Zand & Zon.',
     h_ok:'Lanceeractie', h_ot:'Maak kennis met de vijf merken.',
-    h_ol:'Gratis verzending op bestellingen boven EUR 100 deze maand. Een mandje over alle merken heen, verzonden door elk merk.', h_cta2:'Shop de lancering',
+    h_ol:'Gratis verzending op bestellingen boven € 75. Een mandje over alle merken heen, verzonden door elk merk.', h_cta2:'Shop de lancering',
     h_rk:'Hoe bestellingen werken', h_r:'Een betaling. Elk merk pakt en verzendt zijn eigen pakket. Je ziet per pakket een track & trace-code.',
     f_t:'Curated marketplace voor kleding van natuurlijke vezels. Nederland en België.', f_s:'Shop', f_a:'Account', f_ret:'14 dagen retourrecht', f_l:'Juridisch',
     c_k:'Dames', c_t:'Linnen, katoen, wol en zijde', c_n:'38 producten', c_sort:'Sorteren', c_s1:'Aanbevolen', c_s2:'Prijs laag naar hoog', c_s3:'Prijs hoog naar laag',
@@ -1499,7 +1548,55 @@ const I18N = {
 "pd_fit1": "Valt klein · 25%",
 "pd_fit2": "Valt naar maat · 50%",
 "pd_fit3": "Valt groot · 25%",
-"pd_fitv": "De meerderheid zegt: <b>valt naar maat</b>. Twijfel je? Bestel je eigen maat."
+"pd_fitv": "De meerderheid zegt: <b>valt naar maat</b>. Twijfel je? Bestel je eigen maat.",
+    "hn_dec": "{n}",
+    "hn_promo1": "<b>Gratis verzending</b> vanaf € 75",
+    "hn_promo2": "14 dagen retourrecht",
+    "hn_promo3": "Verzonden vanuit Nederland",
+    "hn_tr1": "Gratis verzending",
+    "hn_tr1s": "vanaf € 75, in NL en BE",
+    "hn_tr2": "14 dagen retour",
+    "hn_tr2s": "gratis en zelf te regelen",
+    "hn_tr3": "Natuurlijke vezels",
+    "hn_tr3s": "samenstelling per product vermeld",
+    "hn_tr4": "Veilig betalen",
+    "hn_tr4s": "iDEAL, Bancontact, Klarna en meer",
+    "hn_new": "Nieuw binnen",
+    "hn_all": "Bekijk alles (38)",
+    "hn_shop": "Shop per vezel",
+    "hn_rev": "Wat klanten zeggen",
+    "hn_verify": "Geverifieerde aankoop",
+    "hn_t1": "Linnen",
+    "hn_t1s": "14 producten",
+    "hn_t2": "Katoen",
+    "hn_t2s": "11 producten",
+    "hn_t3": "Wol",
+    "hn_t3s": "8 producten",
+    "hn_t4": "Zijde",
+    "hn_t4s": "5 producten",
+    "hn_s1": "38",
+    "hn_s1s": "Producten",
+    "hn_s2": "5",
+    "hn_s2s": "Merken",
+    "hn_s3": "4,8",
+    "hn_s3s": "Gemiddelde beoordeling",
+    "hn_s4": "14",
+    "hn_s4s": "Dagen retourrecht",
+    "hn_r1n": "Maritte",
+    "hn_r1c": "Utrecht",
+    "hn_r1": "Het linnen overhemd van Noordvlas zit heerlijk en de vezelsamenstelling staat er gewoon bij. Geen gedoe, gewoon weten wat je koopt.",
+    "hn_r2n": "Joris",
+    "hn_r2c": "Gent",
+    "hn_r2": "Twee merken in één mandje, twee pakketten, elk met eigen track & trace. Werkt precies zoals beloofd.",
+    "hn_r3n": "Els",
+    "hn_r3c": "Den Haag",
+    "hn_r3": "De merino sjaal is mijn derde bestelling. Retour van een te grote trui was binnen een dag geregeld.",
+    "hn_b1": "2 producten",
+    "hn_b2": "1 collectie",
+    "hn_b3": "2 producten",
+    "hn_b4": "1 collectie",
+    "hn_b5": "1 collectie",
+    "hn_dec": "{n}"
   },
   en: {
     demo:'Demo data',
@@ -1512,7 +1609,7 @@ const I18N = {
     h_bk:'Five brands at launch', h_fk:'Natural fibres only',
     h_f:'Every product states its full fibre composition. Products with synthetic fibres cannot go live on Zand & Zon.',
     h_ok:'Launch offer', h_ot:'Meet the five brands.',
-    h_ol:'Free shipping on orders over EUR 100 this month. One basket across all brands, shipped by each brand.', h_cta2:'Shop the launch',
+    h_ol:'Free shipping on orders over € 75. One basket across all brands, shipped by each brand.', h_cta2:'Shop the launch',
     h_rk:'How orders work', h_r:'One payment. Each brand packs and ships its own parcel. Each parcel has its own tracking code.',
     f_t:'Curated marketplace for natural-fibre clothing. Netherlands and Belgium.', f_s:'Shop', f_a:'Account', f_ret:'14-day returns', f_l:'Legal',
     c_k:'Women', c_t:'Linen, cotton, wool and silk', c_n:'38 products', c_sort:'Sort', c_s1:'Recommended', c_s2:'Price low to high', c_s3:'Price high to low',
@@ -1776,7 +1873,53 @@ const I18N = {
 "pd_fit1": "Runs small · 25%",
 "pd_fit2": "True to size · 50%",
 "pd_fit3": "Runs large · 25%",
-"pd_fitv": "Most say: <b>true to size</b>. In doubt? Order your own size."
+"pd_fitv": "Most say: <b>true to size</b>. In doubt? Order your own size.",
+    "hn_promo1": "<b>Free shipping</b> from € 75",
+    "hn_promo2": "14-day returns",
+    "hn_promo3": "Shipped from the Netherlands",
+    "hn_tr1": "Free shipping",
+    "hn_tr1s": "from € 75, in NL and BE",
+    "hn_tr2": "14-day returns",
+    "hn_tr2s": "free and self-service",
+    "hn_tr3": "Natural fibres",
+    "hn_tr3s": "composition stated per product",
+    "hn_tr4": "Secure payment",
+    "hn_tr4s": "iDEAL, Bancontact, Klarna and more",
+    "hn_new": "New in",
+    "hn_all": "View all (38)",
+    "hn_shop": "Shop by fibre",
+    "hn_rev": "What customers say",
+    "hn_verify": "Verified purchase",
+    "hn_t1": "Linen",
+    "hn_t1s": "14 products",
+    "hn_t2": "Cotton",
+    "hn_t2s": "11 products",
+    "hn_t3": "Wool",
+    "hn_t3s": "8 products",
+    "hn_t4": "Silk",
+    "hn_t4s": "5 products",
+    "hn_s1": "38",
+    "hn_s1s": "Products",
+    "hn_s2": "5",
+    "hn_s2s": "Brands",
+    "hn_s3": "4.8",
+    "hn_s3s": "Average rating",
+    "hn_s4": "14",
+    "hn_s4s": "Days to return",
+    "hn_r1n": "Maritte",
+    "hn_r1c": "Utrecht",
+    "hn_r1": "The linen shirt from Noordvlas feels great and the fibre composition is simply stated. No fuss, you know what you buy.",
+    "hn_r2n": "Joris",
+    "hn_r2c": "Ghent",
+    "hn_r2": "Two brands in one basket, two parcels, each with its own tracking. Works exactly as promised.",
+    "hn_r3n": "Els",
+    "hn_r3c": "The Hague",
+    "hn_r3": "The merino scarf is my third order. Returning a sweater that was too big was sorted within a day.",
+    "hn_b1": "2 products",
+    "hn_b2": "1 collection",
+    "hn_b3": "2 products",
+    "hn_b4": "1 collection",
+    "hn_b5": "1 collection"
   }
 };
 let LANG = 'nl';
@@ -1798,7 +1941,7 @@ function setLang(l, save){
   document.querySelectorAll('[data-i18n-ph]').forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
   document.querySelectorAll('[data-i18n-title]').forEach(el => { el.title = t(el.dataset.i18nTitle); });
   document.querySelectorAll('.lang button, .dlang button').forEach(b => b.classList.toggle('on', b.dataset.lang === l));
-  buildSteps(); renderShopChrome(); renderPass2(); renderCatalog(); renderBasket(); renderCheckout(); renderConfirm(); renderVendor(); renderComp(); renderGate(); renderPolicy(); labelTableCells(); tagReveal();
+  buildSteps(); renderShopChrome(); renderPass2(); renderCatalog(); renderHomeRail(); renderBasket(); renderCheckout(); renderConfirm(); renderVendor(); renderComp(); renderGate(); renderPolicy(); labelTableCells(); tagReveal();
 }
 document.addEventListener('click', e => {
   const lb = e.target.closest('[data-lang]'); if(lb){ setLang(lb.dataset.lang, true); return; }
@@ -1923,11 +2066,21 @@ function renderShopChrome(){
 
 /* =============== data =============== */
 const IMG = { p1:'p-duin-shirt.webp', p2:'p-trousers.webp', p3:'p-heide-sweater.webp', p4:'p-bas-tshirt.webp', p5:'p-heide-scarf.webp' };
+const RATING = { p1:4.6, p3:4.8, p4:4.9, p5:4.6 }, REVIEWS = { p1:42, p3:31, p4:15, p5:18 };
 const CATALOG = [
   {id:'p1', brand:'Noordvlas', price:89, fibre:'100% linnen', g:false}, {id:'p2', brand:'Noordvlas', price:119, fibre:'100% linnen', g:false},
   {id:'p3', brand:'Wolveld', price:129, fibre:'100% merino', g:true}, {id:'p4', brand:'Katoen & Co', price:39, fibre:'100% katoen', g:false},
   {id:'p5', brand:'Wolveld', price:59, fibre:'100% merino', g:true},
 ];
+function renderHomeRail(){
+  const g = document.getElementById('home-rail'); if(!g) return;
+  g.innerHTML = ['p1','p3','p4','p5'].map(id => { const p = CATALOG.find(x => x.id === id); return '<a class="card" href="#" data-go="product">' + ((id === 'p4' || id === 'p5') ? '<span class="tag-new">' + t('c_new') + '</span>' : '') + '<div class="ph"><img src="img/' + IMG[id] + '" alt="' + t(id + '_t') + '" loading="lazy"></div><div class="b">' + p.brand + '</div><div class="t">' + t(id + '_t') + '</div><div class="p mono">' + eur(p.price) + '</div><div class="rate">' + stars(RATING[id]) + '<span>' + t('hn_dec', {n: RATING[id].toFixed(1).replace('.', LANG === 'nl' ? ',' : '.')}) + ' · ' + REVIEWS[id] + '</span></div></a>'; }).join('');
+}
+function stars(rating){
+  const full = Math.floor(rating), half = rating - full >= 0.25 && rating - full < 0.75, gid = 'hg' + Math.round(rating * 10);
+  const fill = i => i < full ? '#C9A46A' : (i === full && half ? 'url(#' + gid + ')' : '#E6DFD0');
+  return '<svg viewBox="0 0 74 13" aria-hidden="true">' + (half ? '<defs><linearGradient id="' + gid + '"><stop offset="50%" stop-color="#C9A46A"/><stop offset="50%" stop-color="#E6DFD0"/></linearGradient></defs>' : '') + Array.from({length: 5}, (_, i) => '<path transform="translate(' + (i * 15) + ',0)" d="M6.5.6l1.7 3.7 4 .5-3 2.8.8 4-3.5-2-3.5 2 .8-4-3-2.8 4-.5z" fill="' + fill(i) + '"/>').join('') + '</svg>';
+}
 function renderCatalog(){
   const g = document.getElementById('catalog-grid'); if(!g) return;
   g.innerHTML = CATALOG.map(p => '<a class="card" href="#" data-go="product">' + (p.id === 'p5' || p.id === 'p4' ? '<span class="tag-new">' + t('c_new') + '</span>' : '') + '<div class="ph"><img src="img/' + (IMG[p.id] || IMG.p1) + '" alt="' + t(p.id + '_t') + '" loading="lazy"></div><div class="b">' + p.brand + '</div><div class="t">' + t(p.id + '_t') + '</div><div class="p mono">' + eur(p.price) + '</div><span class="fibre' + (p.g ? ' g' : '') + '">' + p.fibre + '</span></a>').join('');
@@ -1956,7 +2109,7 @@ function renderCatalog(){
 const RVIO = ('IntersectionObserver' in window) ? new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { e.target.classList.add('in'); RVIO.unobserve(e.target); } }, { threshold: .12, rootMargin: '0px 0px -6% 0px' }) : null;
 function tagReveal(root){
   const sc = (root && root.classList && root.classList.contains('screen')) ? root : document.querySelector('.screen.on'); if(!sc) return;
-  sc.querySelectorAll('.card, .cat, .brand, .kpi, .order-card, .chart, .fieldset, .two > *, .search-cols > *').forEach(el => {
+  sc.querySelectorAll('.card, .cat, .brand, .kpi, .order-card, .chart, .fieldset, .two > *, .search-cols > *, .tile, .rev, .trow > *, .stats > *').forEach(el => {
     if (el.dataset.rv) return; el.dataset.rv = '1'; el.classList.add('rv');
     if (RVIO) RVIO.observe(el); else el.classList.add('in');
   });
