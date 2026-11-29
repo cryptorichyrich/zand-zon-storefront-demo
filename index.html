@@ -599,7 +599,7 @@ const I18N = {
     f_t:'Curated marketplace voor kleding van natuurlijke vezels. Nederland en België.', f_s:'Shop', f_a:'Account', f_ret:'14 dagen retourrecht', f_l:'Juridisch',
     c_k:'Dames', c_t:'Linnen, katoen, wol en zijde', c_n:'38 producten', c_sort:'Sorteren', c_s1:'Aanbevolen', c_s2:'Prijs laag naar hoog', c_s3:'Prijs hoog naar laag',
     f_fibre:'Vezel', f_brand:'Merk', f_size:'Maat', f_colour:'Kleur', f_price:'Prijs', f_cert:'Certificaat',
-    p1_t:'Overhemd Duin', p2_t:'Broek Duin', p3_t:'Sweater Heide', p4_t:'T-shirt Bas', p5_t:'Blouse Zij', p6_t:'Jurk Terre', p7_t:'Broek Zoom', p8_t:'Rok Lucht',
+    p1_t:'Overhemd Duin', p2_t:'Broek Duin', p3_t:'Sweater Heide', p4_t:'T-shirt Bas', p5_t:'Sjaal Heide', p6_t:'Jurk Terre', p7_t:'Broek Zoom', p8_t:'Rok Lucht',
     pd_t:'Overhemd Duin', pd_s:'Relaxed fit, lange mouw, natuurlijke onbehandelde kleur', pd_sz:'Maat', pd_stock:'M: nog 4 stuks. XL: uitverkocht.', pd_add:'In mandje', pd_wish:'Verlanglijst',
     pd_m:'Materiaal', pd_m1:'Linnen (vlas)', pd_m2:'Gewicht', pd_m3:'Geweven in', pd_m3v:'Friesland, Nederland', pd_m4:'Verzorging', pd_m4v:'Wassen op 30 graden, aan de lucht droog',
     pd_fit:'Valt groot', pd_fitn:'42 reviews (fase 2)', pd_ship:'Verzonden door Noordvlas. Bezorgd in 2 tot 3 dagen in Nederland en België.',
@@ -656,7 +656,7 @@ const I18N = {
     f_t:'Curated marketplace for natural-fibre clothing. Netherlands and Belgium.', f_s:'Shop', f_a:'Account', f_ret:'14-day returns', f_l:'Legal',
     c_k:'Women', c_t:'Linen, cotton, wool and silk', c_n:'38 products', c_sort:'Sort', c_s1:'Recommended', c_s2:'Price low to high', c_s3:'Price high to low',
     f_fibre:'Fibre', f_brand:'Brand', f_size:'Size', f_colour:'Colour', f_price:'Price', f_cert:'Certificate',
-    p1_t:'Duin shirt', p2_t:'Duin trousers', p3_t:'Heide sweater', p4_t:'Bas t-shirt', p5_t:'Zij blouse', p6_t:'Terre dress', p7_t:'Zoom trousers', p8_t:'Lucht skirt',
+    p1_t:'Duin shirt', p2_t:'Duin trousers', p3_t:'Heide sweater', p4_t:'Bas t-shirt', p5_t:'Heide scarf', p6_t:'Terre dress', p7_t:'Zoom trousers', p8_t:'Lucht skirt',
     pd_t:'Duin shirt', pd_s:'Relaxed fit, long sleeve, natural undyed colour', pd_sz:'Size', pd_stock:'M: 4 left. XL: sold out.', pd_add:'Add to basket', pd_wish:'Wishlist',
     pd_m:'Material', pd_m1:'Linen (flax)', pd_m2:'Weight', pd_m3:'Woven in', pd_m3v:'Friesland, Netherlands', pd_m4:'Care', pd_m4v:'Wash at 30 degrees, line dry',
     pd_fit:'Runs large', pd_fitn:'42 reviews (phase 2)', pd_ship:'Shipped by Noordvlas. Delivered in 2 to 3 days in the Netherlands and Belgium.',
@@ -789,11 +789,11 @@ function renderShopChrome(){
 }
 
 /* =============== data =============== */
-const IMG = { p1:'p-duin-shirt.webp', p2:'p-trousers.webp', p3:'p-heide-sweater.webp', p4:'p-bas-tshirt.webp', p5:'p-silk-blouse.webp' };
+const IMG = { p1:'p-duin-shirt.webp', p2:'p-trousers.webp', p3:'p-heide-sweater.webp', p4:'p-bas-tshirt.webp', p5:'p-heide-scarf.webp' };
 const CATALOG = [
   {id:'p1', brand:'Noordvlas', price:89, fibre:'100% linnen', g:false}, {id:'p2', brand:'Noordvlas', price:119, fibre:'100% linnen', g:false},
   {id:'p3', brand:'Wolveld', price:129, fibre:'100% merino', g:true}, {id:'p4', brand:'Katoen & Co', price:39, fibre:'100% katoen', g:false},
-  {id:'p5', brand:'Zijdevrouw', price:159, fibre:'100% zijde', g:true}, {id:'p6', brand:'Terre de Lin', price:149, fibre:'55% hennep 45% katoen', g:false},
+  {id:'p5', brand:'Wolveld', price:59, fibre:'100% merino', g:true},
 ];
 function renderCatalog(){
   const g = document.getElementById('catalog-grid'); if(!g) return;
@@ -985,8 +985,10 @@ function runTests(){
   ok('withdrawal 0 on last day', withdrawalDaysLeft('2027-05-04', '2027-05-18') === 0);
   const ids = STEPS.flatMap(g => g.ids);
   ids.forEach(id => { show(id); ok('screen ' + id + ' reachable, one on', document.querySelectorAll('.screen.on').length === 1 && document.getElementById('s-' + id).classList.contains('on')); });
+  const keep = LANG;
   setLang('en', false); ok('EN switch: pay button translated', document.getElementById('ck-pay').textContent.indexOf('Pay') === 0);
   setLang('nl', false); ok('NL switch back', document.getElementById('ck-pay').textContent.indexOf('Betaal') === 0);
+  setLang(keep, false);
   const passed = results.filter(r => r[1]).length;
   document.title = 'SELFTEST ' + passed + '/' + results.length;
   console.log(results.map(r => (r[1] ? 'PASS ' : 'FAIL ') + r[0]).join('\n'));
