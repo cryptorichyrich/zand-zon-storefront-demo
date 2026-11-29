@@ -1056,6 +1056,55 @@ footer.shop .gt-watermark{position:absolute;left:0;right:0;bottom:-.22em;font:70
 @media (max-width:980px){#s-home .promo{display:none}}
 .gt-strip span{display:block;font-size:12px;color:var(--ink-60);line-height:1.35}
 .gt-tabbar a{position:relative}
+
+/* v8.2 neumorphic field standard (all screens) */
+:root{--nf-bg:linear-gradient(145deg,#F6F3EC,#FDFCF9);--nf-in:inset 2px 2px 5px rgba(31,42,36,.07), inset -2px -2px 5px rgba(255,255,255,.95);--nf-focus:inset 1px 1px 3px rgba(31,42,36,.05), 0 0 0 3px rgba(201,164,106,.28), 0 6px 18px rgba(31,42,36,.06)}
+.screen input:where(:not([type=hidden],[type=checkbox],[type=radio],[type=range],[type=file],[type=submit],[type=button])),
+.screen select,.screen textarea{
+  -webkit-appearance:none;appearance:none;width:100%;height:48px;padding:0 16px;margin:0;
+  font:400 15px/1.3 var(--sans);color:var(--forest);letter-spacing:.005em;
+  background:var(--nf-bg);border:1px solid rgba(31,42,36,.05);border-radius:14px;
+  box-shadow:var(--nf-in);outline:none;transition:box-shadow .22s ease,border-color .22s ease,background .22s ease;
+  box-sizing:border-box}
+.screen textarea{height:auto;min-height:112px;padding:14px 16px;line-height:1.55;resize:vertical}
+.screen select{padding-right:40px;cursor:pointer;
+  background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231F2A24' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 14px center;background-size:16px}
+.screen select::-ms-expand{display:none}
+.screen input::placeholder,.screen textarea::placeholder{color:var(--ink-40)}
+.screen input:hover:not(:disabled):not(:focus),.screen select:hover:not(:disabled):not(:focus),.screen textarea:hover:not(:focus){border-color:rgba(201,164,106,.35)}
+.screen input:where(:not([type=checkbox],[type=radio],[type=range])):focus,.screen select:focus,.screen textarea:focus{border-color:rgba(201,164,106,.7);box-shadow:var(--nf-focus);background:var(--card)}
+.screen input:disabled,.screen select:disabled,.screen textarea:disabled{color:var(--ink-60);box-shadow:var(--nf-in);opacity:.85;cursor:not-allowed}
+.screen input[type=number]{text-align:right;font-variant-numeric:tabular-nums}
+.screen input:focus-visible::placeholder,.screen textarea:focus-visible::placeholder{color:rgba(31,42,36,.28)}
+/* labels + spacing */
+.screen .f{display:grid;gap:8px;margin-bottom:18px}
+.screen .f > label,.screen .comp-row > label,.screen form > label{display:block;font:600 11px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-60);margin:0 0 2px}
+.screen .f input + small,.screen .f small{font-size:12px;color:var(--ink-40);margin-top:2px}
+.screen .comp-row input{height:44px}
+.screen .fieldset > label{display:block;font:600 11px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-60);margin:0 0 10px}
+/* composition + drop zones inherit the same softness */
+.screen .compo{grid-template-columns:minmax(0,1fr) 96px;gap:12px}
+.screen .compo input{height:44px;padding:0 12px}
+.screen .drop{border:1.5px dashed rgba(201,164,106,.55);border-radius:14px;padding:14px;background:var(--nf-bg);box-shadow:var(--nf-in)}
+.screen .drop .file{border-radius:10px;padding:11px 13px;background:var(--card);border:1px solid rgba(31,42,36,.06)}
+.screen .drop .file.add{background:transparent;border-style:dashed;color:var(--ink-60)}
+.screen .chk{gap:12px;padding:4px 0}
+.screen .chk input{width:18px;height:18px}
+.screen .toolbar select{height:42px;padding:0 36px 0 12px;font-size:14px;border-radius:12px}
+/* keep header search minimal (it sits on the glass bar) */
+header.shop .tools .search input{height:auto;padding:1px 2px;border-radius:0;background:transparent;border:0;box-shadow:none;font-size:14px}
+header.shop .tools .search input:focus{box-shadow:none;border:0}
+header.shop .tools .search input::placeholder{color:var(--ink-40)}
+/* mobile */
+@media (max-width:980px){
+  .screen input:where(:not([type=hidden],[type=checkbox],[type=radio],[type=range],[type=file])),.screen select{height:46px;padding-left:14px;padding-right:14px}
+  .screen select{padding-right:38px}
+  .screen textarea{padding:12px 14px}
+  .screen .f{margin-bottom:16px;gap:7px}
+  .screen .compo{grid-template-columns:minmax(0,1fr)84px}
+}
+
 body:not(.gt-has-tab) #gt-tabbar{display:none}
 @media (max-width:980px){
   #s-home .hero::after{content:"";display:block;position:absolute;left:0;right:0;top:0;height:170px;z-index:0;background:linear-gradient(180deg,rgba(31,42,36,.62),rgba(31,42,36,.22) 55%,rgba(31,42,36,0));pointer-events:none}
@@ -1542,7 +1591,7 @@ footer.shop .ft-store small{color:rgba(255,255,255,.82)!important;font-size:10px
       <div id="return-items"></div>
     </div>
     <div class="fieldset"><h3 data-i18n="rt_reason"></h3>
-      <div class="f"><select id="return-reason"><option data-i18n="rt_r1"></option><option data-i18n="rt_r2"></option><option data-i18n="rt_r3"></option><option data-i18n="rt_r4"></option></select></div>
+      <div class="f"><select id="return-reason" aria-label="Reden van retour"><option data-i18n="rt_r1"></option><option data-i18n="rt_r2"></option><option data-i18n="rt_r3"></option><option data-i18n="rt_r4"></option></select></div>
       <div class="f" style="margin-top:12px"><label data-i18n="rt_note"></label><textarea rows="3" id="return-note"></textarea></div>
     </div>
   </div>
