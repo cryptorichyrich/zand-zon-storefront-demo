@@ -3442,7 +3442,7 @@ function labelTableCells(scope){
 // ==== chrome v2 head: header with hamburger + global drawer + real-shop footer ====
 function renderShopChrome(){
   const count = ORDER.items.reduce((s, i) => s + i.qty, 0);
-  const ico = (d, extra) => d.charAt(0) === '<' ? '<svg viewBox="0 0 24 24" aria-hidden="true"' + (extra || '') + '>' + d + '</svg>' : '<svg class="lucide" aria-hidden="true"' + (extra || '') + '><use href="#i-' + d + '"/></svg>';
+  const ico = (d, extra) => d.charAt(0) === '<' ? '<svg viewBox="0 0 24 24" aria-hidden="true"' + (extra || '') + '>' + d + '</svg>' : '<svg class="lucide' + (extra && extra.indexOf('class="') > -1 ? ' ' + extra.slice(extra.indexOf('class="') + 7, extra.lastIndexOf('"')) : '') + '" aria-hidden="true"' + (extra ? extra.replace(/ class="[^"]*"/, '') : '') + '><use href="#i-' + d + '"/></svg>';
   const BARS = ico('menu', ' class="bars"');
   const XMARK = ico('x', ' class="x"');
   const navLinks = '<a href="#" data-go="catalog" data-i18n="n_dames"></a><a href="#" data-go="catalog" data-noact="1" data-i18n="n_heren"></a><a href="#" class="later" data-i18n="n_kids" data-i18n-title="n_kids_s" aria-disabled="true"></a><a href="#" data-go="brand" data-i18n="n_brands"></a><a href="#" data-go="search" data-i18n="se_k"></a><a href="#" data-go="vendor-apply" data-i18n="va_t"></a>';
