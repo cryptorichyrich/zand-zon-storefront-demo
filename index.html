@@ -617,7 +617,7 @@ footer.shop .pays .lbl{margin-bottom:4px}
 /* drawer: generous header, X well clear of the wordmark, segmented language switch */
 .drawer .panel{padding:22px 22px 28px 24px}
 .drawer .top{margin:0 0 22px;padding-bottom:18px;border-bottom:1px solid var(--line)}
-.drawer .top img{height:22px;width:auto;max-width:170px;object-fit:contain;object-position:left;margin-left:2px}
+.drawer .top .lockup img{margin:0}
 .drawer .top .burger{margin:0 -6px 0 18px;width:44px;height:44px;border-radius:50%;background:rgba(31,42,36,.06)}
 .drawer .top .burger:hover{background:rgba(31,42,36,.12)}
 .drawer .dlang.lang, .drawer .dlang{display:inline-flex;gap:0;border:1px solid var(--line);border-radius:999px;padding:3px;background:rgba(31,42,36,.04)}
@@ -647,6 +647,36 @@ footer.shop form.nl input:focus{box-shadow:0 0 0 3px rgba(201,164,106,.22)}
 .card{position:relative}
 
 .toolbar > .small:first-child{white-space:nowrap;flex:none}
+/* ===== v4: arch mark in header + drawer lockup, final-state product fit block ===== */
+.lockup{display:inline-flex;align-items:center;gap:9px;text-decoration:none;color:var(--forest)}
+.lockup img.mark{height:30px;width:auto;display:block}
+.lockup img.wordmark{height:16px;width:auto;max-width:none;display:block}
+header.shop .lockup img.mark{height:32px}
+header.shop .lockup img.wordmark{height:15px}
+.drawer .top .lockup{margin-left:2px}
+.drawer .top .lockup img.mark{height:30px}
+.drawer .top .lockup img.wordmark{height:15px}
+@media (max-width:980px){
+  header.shop .lockup img.mark{height:28px}
+  header.shop .lockup img.wordmark{height:12px;width:138px;object-fit:contain;object-position:left center}
+  header.shop .lockup{gap:7px}
+  header.shop .wrap{gap:20px}
+  .drawer .top .lockup img.mark{height:30px}
+  .drawer .top .lockup img.wordmark{height:15px}
+}
+/* product: fit + reviews block that reads as a shipped feature */
+.fit{border:1px solid var(--line);border-radius:4px;padding:16px 18px;margin:20px 0;display:grid;grid-template-columns:minmax(0,1fr);gap:8px;background:#fff}
+.fit .head{grid-column:1/-1;display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.fit .head b{font-family:var(--serif);font-size:17px;font-weight:500;color:var(--forest)}
+.fit .stars{display:inline-flex;align-items:center;gap:6px;color:var(--ink-60);font-size:13px}
+.fit .stars svg{width:74px;height:13px;display:block}
+.fit .fitbar{display:flex;height:8px;background:var(--sand);border-radius:4px;overflow:hidden;margin:0}
+.fit .fitbar i{display:block;height:100%}
+.fit .fitbar i + i{box-shadow:inset 1px 0 0 #fff}
+.fit .fitlbl{grid-column:1/-1;display:flex;justify-content:space-between;font-size:12px;color:var(--ink-60);margin-top:-2px}
+.fit .verdict{grid-column:1/-1;font-size:13px;color:var(--ink-60);margin-top:6px}
+.fit .verdict b{color:var(--forest);font-weight:600}
+
 </style>
 </head>
 <body>
@@ -769,7 +799,7 @@ footer.shop form.nl input:focus{box-shadow:0 0 0 3px rgba(201,164,106,.22)}
       </table>
       <div class="certs"><span class="cert">GOTS</span><span class="cert">OEKO-TEX</span></div>
     </div>
-    <div class="fit"><div style="flex:1"><b class="small" data-i18n="pd_fit"></b><div class="fitbar"><i style="width:25%;background:var(--gold)"></i><i style="width:50%;background:var(--forest)"></i><i style="width:25%;background:var(--gold)"></i></div><span class="small" data-i18n="pd_fitn"></span></div></div>
+    <div class="fit"><div class="head"><b data-i18n="pd_fit_t"></b><span class="stars"><svg viewBox="0 0 74 13" aria-hidden="true"><path transform="translate(0,0)" d="M6.5.6l1.7 3.7 4 .5-3 2.8.8 4-3.5-2-3.5 2 .8-4-3-2.8 4-.5z" fill="#C9A46A"/><path transform="translate(15,0)" d="M6.5.6l1.7 3.7 4 .5-3 2.8.8 4-3.5-2-3.5 2 .8-4-3-2.8 4-.5z" fill="#C9A46A"/><path transform="translate(30,0)" d="M6.5.6l1.7 3.7 4 .5-3 2.8.8 4-3.5-2-3.5 2 .8-4-3-2.8 4-.5z" fill="#C9A46A"/><path transform="translate(45,0)" d="M6.5.6l1.7 3.7 4 .5-3 2.8.8 4-3.5-2-3.5 2 .8-4-3-2.8 4-.5z" fill="#C9A46A"/><path transform="translate(60,0)" d="M6.5.6l1.7 3.7 4 .5-3 2.8.8 4-3.5-2-3.5 2 .8-4-3-2.8 4-.5z" fill="#E6DFD0"/></svg><span data-i18n="pd_fitn"></span></span></div><div class="fitbar"><i style="width:25%;background:var(--gold)"></i><i style="width:50%;background:var(--forest)"></i><i style="width:25%;background:var(--gold)"></i></div><div class="fitlbl"><span data-i18n="pd_fit1"></span><span data-i18n="pd_fit2"></span><span data-i18n="pd_fit3"></span></div><div class="verdict" data-i18n="pd_fitv"></div></div>
     <div class="ship" data-i18n="pd_ship"></div>
   </div>
 </div></div>
@@ -1213,11 +1243,11 @@ const I18N = {
     p1_t:'Overhemd Duin', p2_t:'Broek Duin', p3_t:'Sweater Heide', p4_t:'T-shirt Bas', p5_t:'Sjaal Heide', p6_t:'Jurk Terre', p7_t:'Broek Zoom', p8_t:'Rok Lucht',
     pd_t:'Overhemd Duin', pd_s:'Relaxed fit, lange mouw, natuurlijke onbehandelde kleur', pd_sz:'Maat', pd_stock:'M: nog 4 stuks. XL: uitverkocht.', pd_add:'In mandje', pd_wish:'Verlanglijst',
     pd_m:'Materiaal', pd_m1:'Linnen (vlas)', pd_m2:'Gewicht', pd_m3:'Geweven in', pd_m3v:'Friesland, Nederland', pd_m4:'Verzorging', pd_m4v:'Wassen op 30 graden, aan de lucht droog',
-    pd_fit:'Valt groot', pd_fitn:'42 reviews (fase 2)', pd_ship:'Verzonden door Noordvlas. Bezorgd in 2 tot 3 dagen in Nederland en België.',
+    pd_fit:'Valt groot', pd_fitn:"4,6 uit 5 · 42 reviews", pd_ship:'Verzonden door Noordvlas. Bezorgd in 2 tot 3 dagen in Nederland en België.',
     bk_t:'Jouw mandje', bk_by:'Verzonden door', bk_sum:'Overzicht', bk_sub:'Subtotaal', bk_ship_p:'Verzending ({n} pakketten)', bk_cta:'Afrekenen',
     bk_note:'14 dagen retourrecht. Je betaalt een keer, elk merk verzendt zijn eigen pakket.',
     ck_t:'Afrekenen', ck_s:'Een betaling, drie pakketten. Alleen Nederland en België op dit moment.', ck_c:'Contact', ck_e:'E-mail', ck_a:'Bezorgadres', ck_fn:'Voornaam', ck_ln:'Achternaam',
-    ck_st:'Straat en nummer', ck_pc:'Postcode', ck_city:'Plaats', ck_ct:'Land', ck_only:'Alleen NL en BE op dit moment. Andere EU-landen volgen in fase 3.',
+    ck_st:'Straat en nummer', ck_pc:'Postcode', ck_city:'Plaats', ck_ct:'Land', ck_only:"We leveren in Nederland en België.",
     ck_sh:'Verzending', ck_shp:'Elk merk verzendt zijn eigen pakket. Je ziet per pakket een track & trace-code zodra het is verzonden.', ck_items:'{n} item(s)',
     ck_p:'Betaalwijze', ck_id:'Direct online bankieren', ck_free:'Gratis', ck_bc:'Belgische debetkaart', ck_cards:'Kaart', ck_kl:'Achteraf betalen of in 3 termijnen', ck_klf:'EUR 0,29',
     ck_cta:'Betaal {t}', ck_note:'Je gaat nu naar de betaalomgeving. We slaan geen kaartgegevens op.',
@@ -1464,7 +1494,12 @@ const I18N = {
     "hd_close": "Sluiten",
     "hd_lang": "Taal",
     "ft_ret": "14 dagen retourrecht, gratis",
-"c_new": "Nieuw"
+"c_new": "Nieuw",
+"pd_fit_t": "Pasvorm volgens klanten",
+"pd_fit1": "Valt klein · 25%",
+"pd_fit2": "Valt naar maat · 50%",
+"pd_fit3": "Valt groot · 25%",
+"pd_fitv": "De meerderheid zegt: <b>valt naar maat</b>. Twijfel je? Bestel je eigen maat."
   },
   en: {
     demo:'Demo data',
@@ -1485,11 +1520,11 @@ const I18N = {
     p1_t:'Duin shirt', p2_t:'Duin trousers', p3_t:'Heide sweater', p4_t:'Bas t-shirt', p5_t:'Heide scarf', p6_t:'Terre dress', p7_t:'Zoom trousers', p8_t:'Lucht skirt',
     pd_t:'Duin shirt', pd_s:'Relaxed fit, long sleeve, natural undyed colour', pd_sz:'Size', pd_stock:'M: 4 left. XL: sold out.', pd_add:'Add to basket', pd_wish:'Wishlist',
     pd_m:'Material', pd_m1:'Linen (flax)', pd_m2:'Weight', pd_m3:'Woven in', pd_m3v:'Friesland, Netherlands', pd_m4:'Care', pd_m4v:'Wash at 30 degrees, line dry',
-    pd_fit:'Runs large', pd_fitn:'42 reviews (phase 2)', pd_ship:'Shipped by Noordvlas. Delivered in 2 to 3 days in the Netherlands and Belgium.',
+    pd_fit:'Runs large', pd_fitn:"4.6 out of 5 · 42 reviews", pd_ship:'Shipped by Noordvlas. Delivered in 2 to 3 days in the Netherlands and Belgium.',
     bk_t:'Your basket', bk_by:'Shipped by', bk_sum:'Summary', bk_sub:'Subtotal', bk_ship_p:'Shipping ({n} parcels)', bk_cta:'Checkout',
     bk_note:'14-day returns. You pay once, each brand ships its own parcel.',
     ck_t:'Checkout', ck_s:'One payment, three parcels. Netherlands and Belgium only at the moment.', ck_c:'Contact', ck_e:'Email', ck_a:'Delivery address', ck_fn:'First name', ck_ln:'Last name',
-    ck_st:'Street and number', ck_pc:'Postcode', ck_city:'City', ck_ct:'Country', ck_only:'NL and BE only at the moment. Other EU countries follow in phase 3.',
+    ck_st:'Street and number', ck_pc:'Postcode', ck_city:'City', ck_ct:'Country', ck_only:"We deliver in the Netherlands and Belgium.",
     ck_sh:'Shipping', ck_shp:'Each brand ships its own parcel. You see a tracking code per parcel once dispatched.', ck_items:'{n} item(s)',
     ck_p:'Payment', ck_id:'Direct online banking', ck_free:'Free', ck_bc:'Belgian debit card', ck_cards:'Card', ck_kl:'Pay later or in 3 instalments', ck_klf:'EUR 0.29',
     ck_cta:'Pay {t}', ck_note:'You will now be taken to the payment environment. We do not store card details.',
@@ -1736,7 +1771,12 @@ const I18N = {
     "hd_close": "Close",
     "hd_lang": "Language",
     "ft_ret": "14-day returns, free of charge",
-"c_new": "New"
+"c_new": "New",
+"pd_fit_t": "Fit according to customers",
+"pd_fit1": "Runs small · 25%",
+"pd_fit2": "True to size · 50%",
+"pd_fit3": "Runs large · 25%",
+"pd_fitv": "Most say: <b>true to size</b>. In doubt? Order your own size."
   }
 };
 let LANG = 'nl';
@@ -1814,7 +1854,7 @@ function renderShopChrome(){
   const navLinks = '<a href="#" data-go="catalog" data-i18n="n_dames"></a><a href="#" data-go="catalog" data-noact="1" data-i18n="n_heren"></a><a href="#" class="later" data-i18n="n_kids" data-i18n-title="n_kids_s" aria-disabled="true"></a><a href="#" data-go="brand" data-i18n="n_brands"></a><a href="#" data-go="search" data-i18n="se_k"></a><a href="#" data-go="vendor-apply" data-i18n="va_t"></a>';
   const burger = '<button class="burger" type="button" data-nav-toggle aria-label="' + t('hd_menu') + '" aria-expanded="false" aria-controls="drawer">' + BARS + XMARK + '</button>';
   const header = '<header class="shop"><div class="wrap">' + burger +
-    '<img class="wordmark" src="img/zz-wordmark-forest.png" alt="Zand &amp; Zon" width="600" height="46">' +
+    '<a class="lockup" href="#" data-go="home" aria-label="Zand &amp; Zon"><img class="mark" src="img/zz-mark-linen.png" alt="" width="174" height="244"><img class="wordmark" src="img/zz-wordmark-forest.png" alt="" width="600" height="46"></a>' +
     '<nav class="main">' + navLinks + '</nav>' +
     '<div class="tools"><div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input data-i18n-ph="n_search_s" data-go="search" data-go-on="enter"></div>' +
     '<a class="account-link" href="#" data-go="account" data-i18n-title="n_account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg><span data-i18n="n_account"></span></a>' +
@@ -1866,7 +1906,7 @@ function renderShopChrome(){
   let dr = document.getElementById('drawer');
   if (!dr) { dr = document.createElement('div'); dr.id = 'drawer'; dr.className = 'drawer'; document.body.appendChild(dr); }
   dr.innerHTML = '<div class="scrim" data-nav-close></div><div class="panel" role="dialog" aria-label="' + t('hd_menu') + '">' +
-    '<div class="top"><img src="img/zz-wordmark-forest.png" alt="Zand &amp; Zon" width="600" height="46"><button class="burger" type="button" data-nav-close aria-label="' + t('hd_close') + '">' + XMARK + '</button></div>' +
+    '<div class="top"><a class="lockup" href="#" data-go="home" data-nav-close aria-label="Zand &amp; Zon"><img class="mark" src="img/zz-mark-linen.png" alt="" width="174" height="244"><img class="wordmark" src="img/zz-wordmark-forest.png" alt="" width="600" height="46"></a><button class="burger" type="button" data-nav-close aria-label="' + t('hd_close') + '">' + XMARK + '</button></div>' +
     '<nav>' + navLinks + '</nav>' +
     '<div class="dsec"><b>' + t('ft_account') + '</b><div class="dlinks"><a href="#" data-go="account" data-i18n="ac_t"></a><a href="#" data-go="orders" data-i18n="ac_orders"></a><a href="#" data-go="return" data-i18n="ac_returns"></a><a href="#" data-go="basket" data-i18n="n_basket"></a></div></div>' +
     '<div class="dsec dlang-sec"><b>' + t('hd_lang') + '</b><div class="dlang"><button data-lang="nl"' + (LANG === 'nl' ? ' class="on"' : '') + '>NL</button><button data-lang="en"' + (LANG === 'en' ? ' class="on"' : '') + '>EN</button></div></div></div>';
