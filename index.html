@@ -42,7 +42,7 @@ h3{font-size:22px}
 #demo{position:fixed;left:12px;bottom:12px;z-index:60;background:var(--forest);color:var(--gold);font:11px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;padding:7px 10px;border-radius:2px;pointer-events:none}
 
 /* screens */
-.screen{display:none;min-height:100vh;padding-top:40px}
+.screen{display:none;min-height:100vh;padding-top:var(--steps-h,40px)}
 .screen.on{display:block}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gutter)}
 
@@ -887,7 +887,7 @@ body.gt-has-tab{padding-bottom:var(--gt-tab-h)}
 /* mobile header: transparent over the hero on home, cream elsewhere */
 @media (max-width:980px){
   body.gt-has-tab #demo-badge{bottom:calc(var(--gt-tab-h) + 10px)}
-  #s-home header.shop{position:absolute;top:var(--gt-steps-h);left:0;right:0;background:transparent;border-bottom:0;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none}
+  #s-home header.shop{position:absolute;top:var(--steps-h);left:0;right:0;background:transparent;border-bottom:0;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none}
   #s-home header.shop .wrap{height:56px}
   #s-home header.shop img.wordmark{filter:brightness(0) invert(1) drop-shadow(0 1px 6px rgba(0,0,0,.35))}
   #s-home header.shop img.mark{filter:brightness(0) invert(1) drop-shadow(0 1px 6px rgba(0,0,0,.35))}
@@ -1140,6 +1140,89 @@ body:not(.gt-has-tab) #gt-tabbar{display:none}
   #gt-buybar .gt-bb-info .gt-was{font-size:12px;margin-left:6px}
   #gt-buybar .gt-buy{flex:none;width:auto;height:46px;padding:0 22px}
 }
+/* v8.1 brand page */
+#s-brand .wrap{padding-top:24px}
+.gb-back{display:inline-flex;align-items:center;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-60);text-decoration:none;margin:4px 0 18px}
+.gb-back:hover{color:var(--forest)}
+.gb-hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:center;margin-bottom:32px}
+.gb-photo{position:relative}
+.gb-photo img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:16px;box-shadow:var(--soft);outline:1px solid rgba(201,164,106,.45);outline-offset:-1px}
+.gb-since{position:absolute;left:14px;bottom:14px;background:rgba(251,250,247,.92);backdrop-filter:blur(8px);color:var(--forest);font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:7px 12px;border-radius:999px;border:1px solid rgba(201,164,106,.5)}
+.gb-kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-60);margin:0 0 10px}
+.gb-intro h1{font-size:clamp(40px,4.6vw,64px);line-height:1.02;margin:0 0 14px}
+.gb-story{font-size:17px;line-height:1.6;color:var(--ink);max-width:52ch;margin:0 0 20px;text-wrap:pretty}
+.gb-meta{display:grid;gap:8px;margin:0 0 18px}
+.gb-meta > div{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--ink)}
+.gb-meta svg{width:18px;height:18px;color:var(--gold);flex:none}
+.gb-certs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}
+.gb-chip{display:inline-flex;align-items:center;gap:6px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--forest);border:1px solid rgba(201,164,106,.6);border-radius:999px;padding:6px 12px;background:rgba(201,164,106,.08)}
+.gb-chip svg{width:14px;height:14px}
+.gb-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.gb-actions .btn{height:48px;padding:0 22px;border-radius:999px}
+.gb-follow{display:inline-flex;align-items:center;gap:6px}
+.gb-follow.on{background:var(--forest);color:#fff;border-color:var(--forest)}
+.gb-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:0 0 40px}
+.gb-fact{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid rgba(31,42,36,.06);border-radius:12px;padding:16px 18px;box-shadow:var(--soft-sm)}
+.gb-fact > svg{width:20px;height:20px;color:var(--gold);flex:none;margin-top:2px}
+.gb-fact small{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-60);margin:0 0 4px}
+.gb-fact b{display:block;font:500 15px/1.35 var(--sans);color:var(--forest)}
+.gb-shead{display:flex;align-items:baseline;gap:14px;margin:0 0 18px;padding-top:8px;border-top:1px solid var(--line)}
+.gb-shead h2{font-size:28px;margin:0;flex:1}
+.gb-shead a{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--forest);text-decoration:none;border-bottom:1px solid var(--gold);padding-bottom:2px;white-space:nowrap}
+#brand-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+/* v8.1 apply as brand */
+.va-head{padding-bottom:32px}
+.va-sub{max-width:60ch}
+.va-benefits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:22px 0 0}
+.va-benefits > div{background:var(--card);border:1px solid rgba(31,42,36,.06);border-left:3px solid var(--gold);border-radius:0 12px 12px 0;padding:14px 16px;box-shadow:var(--soft-sm)}
+.va-benefits b{display:block;font:500 15px/1.3 var(--sans);color:var(--forest);margin:0 0 4px}
+.va-benefits span{display:block;font-size:13px;color:var(--ink-60)}
+.va-grid{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:28px;align-items:start;padding:0 0 80px}
+.va-step{position:relative;border-radius:14px;padding:26px 26px 22px}
+.va-step h3{display:flex;align-items:center;gap:12px;font:500 20px/1.2 var(--serif);margin:0 0 16px}
+.va-n{position:absolute;top:22px;right:22px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:600 12px/1 var(--sans);color:var(--forest);background:rgba(201,164,106,.22);border:1px solid rgba(201,164,106,.7)}
+.va-step .drop{border-radius:10px}
+.va-step .drop .file{border-radius:8px;padding:10px 12px}
+.va-side{position:sticky;top:calc(var(--steps-h) + 92px);background:var(--card);border:1px solid rgba(201,164,106,.35);border-radius:16px;padding:24px 24px 22px;box-shadow:var(--soft)}
+.va-side h3{font:500 20px/1.2 var(--serif);margin:0 0 16px}
+.va-tl{list-style:none;margin:0 0 22px;padding:0;display:grid;gap:14px}
+.va-tl li{position:relative;padding-left:30px;display:grid;gap:2px}
+.va-tl li::before{content:"";position:absolute;left:6px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(201,164,106,.2)}
+.va-tl li:not(:last-child)::after{content:"";position:absolute;left:10px;top:22px;bottom:-14px;width:1px;background:var(--line)}
+.va-tl b{font:500 15px/1.3 var(--sans);color:var(--forest)}
+.va-tl span{font-size:13px;color:var(--ink-60);line-height:1.45}
+.va-submit{width:100%;height:50px;border-radius:999px}
+.va-done{margin-top:14px;padding:12px 14px;border-radius:10px;background:rgba(31,42,36,.05);display:grid;gap:2px}
+.va-done b{font:500 14px/1.3 var(--sans);color:var(--forest)}
+.va-done span{font-size:12px;color:var(--ink-60)}
+.va-done[hidden]{display:none}
+@media (max-width:980px){
+  #s-brand .wrap{padding-top:12px}
+  .gb-back{margin:2px 0 10px}
+  .gb-hero{grid-template-columns:1fr;gap:22px}
+  .gb-photo{margin:0 -20px}
+  .gb-photo img{aspect-ratio:4/3;border-radius:0}
+  .gb-since{left:20px;bottom:14px}
+  .gb-intro h1{font-size:40px}
+  .gb-story{font-size:15px}
+  .gb-meta{grid-template-columns:1fr;gap:6px}
+  .gb-actions .btn{flex:1 1 100%;justify-content:center}
+  .gb-facts{grid-template-columns:1fr 1fr;gap:10px;margin-bottom:28px}
+  .gb-fact{padding:12px 14px;gap:10px}
+  #brand-grid{grid-template-columns:1fr 1fr}
+  .va-benefits{grid-template-columns:1fr}
+  .va-grid{grid-template-columns:1fr;padding-bottom:64px}
+  .va-side{position:static}
+}
+
+/* v8.1 footer store badges */
+.ft-stores{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.ft-store{display:inline-flex;align-items:center;gap:9px;height:40px;padding:0 14px 0 12px;border-radius:9px;background:#000;color:#fff;border:1px solid rgba(255,255,255,.28);text-decoration:none;min-width:150px}
+.ft-store svg{width:22px;height:22px;flex:none}
+.ft-store span{display:grid;line-height:1.05}
+.ft-store small{font-size:9px;letter-spacing:.02em;color:rgba(255,255,255,.8)}
+.ft-store b{font:500 14px/1.1 var(--sans);color:#fff}
+.ft-store:hover{border-color:#fff}
 </style>
 </head>
 <body>
@@ -1180,11 +1263,11 @@ body:not(.gt-has-tab) #gt-tabbar{display:none}
 <section class="tint"><div class="wrap">
   <p class="eyebrow" data-i18n="h_bk"></p>
   <div class="brands">
-    <div class="brand"><b>Noordvlas</b><span class="small" data-i18n="b1"></span><small data-i18n="hn_b1"></small></div>
-    <div class="brand"><b>Terre de Lin</b><span class="small" data-i18n="b2"></span><small data-i18n="hn_b2"></small></div>
-    <div class="brand"><b>Wolveld</b><span class="small" data-i18n="b3"></span><small data-i18n="hn_b3"></small></div>
-    <div class="brand"><b>Katoen &amp; Co</b><span class="small" data-i18n="b4"></span><small data-i18n="hn_b4"></small></div>
-    <div class="brand"><b>Zijdevrouw</b><span class="small" data-i18n="b5"></span><small data-i18n="hn_b5"></small></div>
+    <a class="brand" href="#" data-go="brand" data-brand="Noordvlas"><b>Noordvlas</b><span class="small" data-i18n="b1"></span><small data-i18n="hn_b1"></small></a>
+    <a class="brand" href="#" data-go="brand" data-brand="Terre de Lin"><b>Terre de Lin</b><span class="small" data-i18n="b2"></span><small data-i18n="hn_b2"></small></a>
+    <a class="brand" href="#" data-go="brand" data-brand="Wolveld"><b>Wolveld</b><span class="small" data-i18n="b3"></span><small data-i18n="hn_b3"></small></a>
+    <a class="brand" href="#" data-go="brand" data-brand="Katoen & Co"><b>Katoen &amp; Co</b><span class="small" data-i18n="b4"></span><small data-i18n="hn_b4"></small></a>
+    <a class="brand" href="#" data-go="brand" data-brand="Zijdevrouw"><b>Zijdevrouw</b><span class="small" data-i18n="b5"></span><small data-i18n="hn_b5"></small></a>
   </div>
   <p class="eyebrow" style="margin-top:56px" data-i18n="h_fk"></p>
   <div class="fibres"><span data-go="catalog">Linnen</span><span data-go="catalog">Biologisch katoen</span><span data-go="catalog">Wol</span><span data-go="catalog">Hennep</span><span data-go="catalog">Zijde</span></div>
@@ -1254,7 +1337,7 @@ body:not(.gt-has-tab) #gt-tabbar{display:none}
 <div class="wrap"><div class="pdp">
   <div class="gt-gcol"><div class="gal"><div class="ph"><img src="img/p-duin-shirt.webp" alt="Overhemd Duin, naturel"></div><div class="ph"><img src="img/p-trousers.webp" alt="Detail"></div><div class="ph"><img src="img/p-duin-shirt.webp" alt="Gedragen"></div></div></div>
   <div>
-    <a class="brandline" href="#" data-go="brand">Noordvlas</a>
+    <a class="brandline" href="#" data-go="brand" data-brand="Noordvlas">Noordvlas</a>
     <h1 data-i18n="pd_t"></h1>
     <p class="small" data-i18n="pd_s"></p>
     <div class="price mono">EUR 89,00</div>
@@ -1370,22 +1453,26 @@ body:not(.gt-has-tab) #gt-tabbar{display:none}
 
 <section class="screen" id="s-brand" data-title="Merk">
 <div class="wrap">
-  <div class="brand-hero">
-    <img src="img/cat-women.webp" alt="">
-    <div>
-      <p class="eyebrow" data-i18n="br_k"></p>
-      <h1>Noordvlas</h1>
-      <p class="lead" style="color:var(--ink)" data-i18n="br_story"></p>
-      <div class="cert-row"><span class="pill ok">GOTS</span><span class="pill ok">OEKO-TEX</span><span class="pill ok">EU Flax</span></div>
+  <a class="gb-back" href="#" data-go="home"><span>← Merken</span></a>
+  <div class="gb-hero">
+    <div class="gb-photo"><img id="gb-img" src="img/p-duin-shirt.webp" alt="Noordvlas"><span class="gb-since" id="gb-eyebrow">Merk · Sinds 2019</span></div>
+    <div class="gb-intro">
+      <p class="gb-kicker">Zand &amp; Zon · <span data-i18n="n_brands"></span></p>
+      <h1 id="gb-name">Noordvlas</h1>
+      <p class="gb-story" id="gb-story"></p>
+      <div class="gb-meta">
+        <div id="gb-loc"></div>
+        <div id="gb-ship"></div>
+      </div>
+      <div class="gb-certs" id="gb-certs"></div>
+      <div class="gb-actions">
+        <a class="btn gb-cta" href="#" data-go="catalog"><span id="gb-count"></span></a>
+        <button type="button" class="btn o gb-follow" id="gb-follow">☆ Volgen</button>
+      </div>
     </div>
   </div>
-  <div class="kpis brand-facts">
-    <div><b data-i18n="br_f1k"></b><span data-i18n="br_f1"></span></div>
-    <div><b data-i18n="br_f2k"></b><span data-i18n="br_f2"></span></div>
-    <div><b data-i18n="br_f3k"></b><span data-i18n="br_f3"></span></div>
-    <div><b data-i18n="br_f4k"></b><span data-i18n="br_f4"></span></div>
-  </div>
-  <h2 class="h-sm" data-i18n="br_col"></h2>
+  <div class="gb-facts" id="gb-facts"></div>
+  <div class="gb-shead"><h2 data-i18n="br_col"></h2><a href="#" id="gb-all" data-go="catalog"></a></div>
   <div class="grid" id="brand-grid"></div>
 </div>
 </section>
@@ -1476,39 +1563,53 @@ body:not(.gt-has-tab) #gt-tabbar{display:none}
 
 <!-- ============ PASS 2b: vendor-apply + admin-products ============ -->
 <section class="screen" id="s-vendor-apply" data-title="Aanmelden als merk">
-<div class="wrap"><div class="cat-head">
-  <p class="eyebrow" data-i18n="va_k"></p>
-  <h1 data-i18n="va_t"></h1>
-  <p class="small" data-i18n="va_s"></p>
+<div class="wrap">
+  <div class="cat-head va-head">
+    <p class="eyebrow" data-i18n="va_k"></p>
+    <h1 data-i18n="va_t"></h1>
+    <p class="small va-sub" data-i18n="va_s"></p>
+    <div class="va-benefits">
+      <div><b data-i18n="va_b1"></b><span data-i18n="va_b1s"></span></div>
+      <div><b data-i18n="va_b2"></b><span data-i18n="va_b2s"></span></div>
+      <div><b data-i18n="va_b3"></b><span data-i18n="va_b3s"></span></div>
+    </div>
+  </div>
+  <div class="composer va-grid">
+    <div class="va-steps">
+      <div class="fieldset va-step"><span class="va-n">1</span><h3 data-i18n="va_s1"></h3>
+        <div class="f"><label data-i18n="va_name"></label><input value="Noordvlas"></div>
+        <div class="f"><label data-i18n="va_desc"></label><textarea rows="3" data-i18n-val="va_desc_v"></textarea></div>
+        <div class="f"><label data-i18n="va_made"></label><input value="Drachten, Nederland"></div>
+      </div>
+      <div class="fieldset va-step"><span class="va-n">2</span><h3 data-i18n="va_s2"></h3>
+        <div class="drop" id="va-drop">
+          <div class="file"><span class="pill ok">GOTS</span> noordvlas-gots-2027.pdf <span class="small">· 1,2 MB</span></div>
+          <div class="file"><span class="pill ok">OEKO-TEX</span> noordvlas-oeko-2027.pdf <span class="small">· 0,8 MB</span></div>
+          <div class="file add" data-i18n="va_drop"></div>
+        </div>
+        <p class="small" data-i18n="va_certs_s"></p>
+      </div>
+      <div class="fieldset va-step"><span class="va-n">3</span><h3 data-i18n="va_s3"></h3>
+        <div class="f"><label data-i18n="vn_n"></label><input value="Overhemd Duin"></div>
+        <div class="f"><label data-i18n="vn_c"></label>
+          <div class="comp-row"><select disabled><option>Linnen (vlas)</option></select><input value="100" class="pct" disabled><span class="small">100% linnen</span></div>
+        </div>
+        <div class="gate ok" data-i18n="va_gate_ok"></div>
+        <p class="small" data-i18n="va_gate_s"></p>
+      </div>
+    </div>
+    <aside class="va-side">
+      <h3 data-i18n="va_side_t"></h3>
+      <ol class="va-tl">
+        <li><b data-i18n="va_side_1"></b><span data-i18n="va_side_1s"></span></li>
+        <li><b data-i18n="va_side_2"></b><span data-i18n="va_side_2s"></span></li>
+        <li><b data-i18n="va_side_3"></b><span data-i18n="va_side_3s"></span></li>
+      </ol>
+      <button class="btn va-submit" id="va-submit" data-i18n="va_submit"></button>
+      <div class="va-done" id="va-done" hidden><b data-i18n="va_done_t"></b><span data-i18n="va_done_s"></span></div>
+    </aside>
+  </div>
 </div>
-<div class="composer">
-  <div>
-    <div class="fieldset"><h3 data-i18n="va_story"></h3>
-      <div class="f"><label data-i18n="va_name"></label><input value="Noordvlas"></div>
-      <div class="f"><label data-i18n="va_desc"></label><textarea rows="3" data-i18n-val="va_desc_v"></textarea></div>
-      <div class="f"><label data-i18n="va_made"></label><input value="Drachten, Nederland"></div>
-    </div>
-    <div class="fieldset"><h3 data-i18n="va_certs"></h3>
-      <div class="drop" id="va-drop">
-        <div class="file"><span class="pill ok">GOTS</span> noordvlas-gots-2027.pdf <span class="small">· 1,2 MB</span></div>
-        <div class="file"><span class="pill ok">OEKO-TEX</span> noordvlas-oeko-2027.pdf <span class="small">· 0,8 MB</span></div>
-        <div class="file add" data-i18n="va_drop"></div>
-      </div>
-      <p class="small" data-i18n="va_certs_s"></p>
-    </div>
-  </div>
-  <div>
-    <div class="fieldset"><h3 data-i18n="va_first"></h3>
-      <div class="f"><label data-i18n="vn_n"></label><input value="Overhemd Duin"></div>
-      <div class="f"><label data-i18n="vn_c"></label>
-        <div class="comp-row"><select disabled><option>Linnen (vlas)</option></select><input value="100" class="pct" disabled><span class="small">100% linnen</span></div>
-      </div>
-      <div class="gate ok" data-i18n="va_gate_ok"></div>
-      <p class="small" data-i18n="va_gate_s"></p>
-    </div>
-    <div style="display:flex;gap:12px;margin-top:20px"><button class="btn" id="va-submit" data-i18n="va_submit"></button><span class="small" id="va-done"></span></div>
-  </div>
-</div></div>
 </section>
 
 
@@ -2159,6 +2260,44 @@ const I18N = {
     "gd_hdr_shop": "Winkel",
     "gd_hdr_acct": "Account",
     "gd_hdr_cart": "Mandje",
+    "gb_back": "Merken",
+    "gb_eyebrow": "Merk",
+    "gb_since": "Sinds",
+    "gb_story2": "Elk kledingstuk wordt op bestelling genaaid, zonder overproductie. De volledige vezelsamenstelling staat op elk product.",
+    "gb_ship": "Verzonden door {b} · 2 tot 3 dagen",
+    "gb_ship_short": "2 tot 3 dagen, NL en BE",
+    "gb_cert_t": "Gecontroleerd door Zand & Zon, vervaldatum zichtbaar in het merkendashboard",
+    "gb_count": "{n} producten",
+    "gb_follow": "Volgen",
+    "gb_following": "Je volgt dit merk",
+    "gb_f_made": "Gemaakt in",
+    "gb_f_since": "Sinds",
+    "gb_f_certs": "Certificering",
+    "gb_f_ship": "Levering",
+    "gb_all": "Alles bekijken",
+    "gb_follow_toast": "Je volgt nu {b}",
+    "va_b1": "Geen abonnement",
+    "va_b1s": "Maandelijks opzegbaar, geen setupfee",
+    "va_b2": "15% per verkoop",
+    "va_b2s": "Alleen bij een daadwerkelijke bestelling",
+    "va_b3": "Jij verzendt zelf",
+    "va_b3s": "Vanaf je eigen adres, met je eigen dragers",
+    "va_s1": "Jouw merk",
+    "va_s2": "Certificering",
+    "va_s3": "Eerste product",
+    "va_side_t": "Wat gebeurt er na aanmelden",
+    "va_side_1": "Vezelcontrole",
+    "va_side_1s": "Binnen 2 werkdagen beoordelen we je eerste product",
+    "va_side_2": "Contract",
+    "va_side_2s": "Digitale overeenkomst, 15% per bestelling",
+    "va_side_3": "Dashboard",
+    "va_side_3s": "Producten, bestellingen en uitbetalingen op één plek",
+    "va_done_t": "Aanmelding ontvangen",
+    "va_done_s": "We bekijken je merk en reageren binnen 2 werkdagen.",
+    "ft_ios": "Available on the",
+    "ft_ios_b": "App Store",
+    "ft_android": "Available on",
+    "ft_android_b": "Google Play",
     "ft_tag": "Natuurlijke vezels, gedragen zoals bedoeld."
   },
   en: {
@@ -2592,6 +2731,44 @@ const I18N = {
     "gd_hdr_shop": "Shop",
     "gd_hdr_acct": "Account",
     "gd_hdr_cart": "Basket",
+    "gb_back": "Brands",
+    "gb_eyebrow": "Brand",
+    "gb_since": "Since",
+    "gb_story2": "Every piece is made to order, with no overproduction. The full fibre composition is shown on each product.",
+    "gb_ship": "Shipped by {b} · 2 to 3 days",
+    "gb_ship_short": "2 to 3 days, NL and BE",
+    "gb_cert_t": "Verified by Zand & Zon, expiry date visible in the brand dashboard",
+    "gb_count": "{n} products",
+    "gb_follow": "Follow",
+    "gb_following": "You follow this brand",
+    "gb_f_made": "Made in",
+    "gb_f_since": "Sinds",
+    "gb_f_certs": "Certification",
+    "gb_f_ship": "Delivery",
+    "gb_all": "View all",
+    "gb_follow_toast": "You now follow {b}",
+    "va_b1": "No subscription",
+    "va_b1s": "Monthly cancellation, no setup fee",
+    "va_b2": "15% per sale",
+    "va_b2s": "Only on an actual order",
+    "va_b3": "You ship yourself",
+    "va_b3s": "From your own address, with your own carriers",
+    "va_s1": "Your brand",
+    "va_s2": "Certificering",
+    "va_s3": "Eerste product",
+    "va_side_t": "What happens after you apply",
+    "va_side_1": "Fibre check",
+    "va_side_1s": "We review your first product within 2 working days",
+    "va_side_2": "Contract",
+    "va_side_2s": "Digital agreement, 15% per order",
+    "va_side_3": "Dashboard",
+    "va_side_3s": "Products, orders and payouts in one place",
+    "va_done_t": "Application received",
+    "va_done_s": "We review your brand and reply within 2 working days.",
+    "ft_ios": "Available on the",
+    "ft_ios_b": "App Store",
+    "ft_android": "Available on",
+    "ft_android_b": "Google Play",
     "ft_tag": "Natural fibres, worn as intended."
   }
 };
@@ -2618,7 +2795,7 @@ function setLang(l, save){
 }
 document.addEventListener('click', e => {
   const lb = e.target.closest('[data-lang]'); if(lb){ setLang(lb.dataset.lang, true); return; }
-  const go = e.target.closest('[data-go]'); if(go && !e.target.closest('[data-quick],[data-wish],[data-fbtn],[data-sbtn],[data-pid] .gt-plus')){ e.preventDefault(); if(go.dataset.go === 'product' && go.dataset.pid) PD_PID = go.dataset.pid; show(go.dataset.go); return; }
+  const go = e.target.closest('[data-go]'); if(go && !e.target.closest('[data-quick],[data-wish],[data-fbtn],[data-sbtn],[data-pid] .gt-plus')){ e.preventDefault(); if(go.dataset.go === 'product' && go.dataset.pid) PD_PID = go.dataset.pid; if(go.dataset.go === 'brand' && go.dataset.brand) BRAND_PID = go.dataset.brand; show(go.dataset.go); return; }
   const cons = e.target.closest('[data-consent]'); if(cons){ consentGiven = true; document.getElementById('consent').classList.remove('on'); }
 });
 document.addEventListener('keydown', e => {
@@ -2644,6 +2821,7 @@ function show(id){
   window.scrollTo(0, 0);
   const cs = document.getElementById('consent'); if(cs) cs.classList.toggle('on', id === 'home' && !consentGiven);
   renderBasket(); renderCheckout(); renderGate(); renderPolicy(); renderPass2(); labelTableCells(); tagReveal(document.getElementById('s-' + id)); if(id === 'product') renderProduct();
+  if(id === 'brand') renderBrand();
 }
 function buildSteps(){
   const who = LANG === 'nl';
@@ -2655,6 +2833,7 @@ function buildSteps(){
   const bar = document.getElementById('steps');
   bar.innerHTML = STEPS.map(g => '<span class="grp">' + g.grp() + '</span>' + g.ids.map(id => '<button data-id="' + id + '"><span class="n">' + (STEPS.flatMap(x => x.ids).indexOf(id) + 1) + '.</span>' + document.getElementById('s-' + id).dataset.title + '</button>').join('')).join('');
   bar.querySelectorAll('button[data-id]').forEach(b => b.onclick = () => show(b.dataset.id));
+  if(window.__syncSteps) window.__syncSteps();
 }
 
 /* =============== shared chrome: header, footer, sidebar (one template each) =============== */
@@ -2705,7 +2884,11 @@ function renderShopChrome(){
       '<div class="fbrand"><img class="wordmark" src="img/zz-logo-forest.png" alt="Zand &amp; Zon" width="600" height="349"><p data-i18n="ft_about"></p><div class="trust">' +
         '<span>' + ico('<path d="M20 6L9 17l-5-5"/>') + t('ft_trust1') + '</span>' +
         '<span>' + ico('<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a4 4 0 0 1 8 0v2"/>') + t('ft_trust2') + '</span>' +
-        '<span>' + ico('<path d="M3 12h13"/><path d="M11 6l6 6-6 6"/>') + t('ft_trust3') + '</span></div></div>' +
+        '<span>' + ico('<path d="M3 12h13"/><path d="M11 6l6 6-6 6"/>') + t('ft_trust3') + '</span></div>' +
+        '<div class="ft-stores">' +
+        '<a class="ft-store" href="#" data-noact="1" aria-label="' + t('ft_ios') + ' ' + t('ft_ios_b') + '">' + ico('<path d="M16.4 12.7c0-2.2 1.8-3.3 1.9-3.3-1-1.5-2.6-1.7-3.2-1.7-1.4-.1-2.7.8-3.4.8-.7 0-1.8-.8-2.9-.8-1.5 0-2.9.9-3.7 2.2-1.6 2.7-.4 6.8 1.1 9 .8 1.1 1.7 2.3 2.8 2.3 1.1 0 1.6-.7 2.9-.7 1.3 0 1.7.7 2.9.7 1.2 0 2-1.1 2.7-2.2.9-1.3 1.2-2.5 1.2-2.6-.1 0-2.3-.9-2.3-3.7z"/><path d="M14.5 5.9c.6-.8 1-1.8.9-2.9-.9 0-2 .6-2.6 1.4-.6.7-1.1 1.8-.9 2.8 1 .1 2-.5 2.6-1.3z"/>') + '<span><small>' + t('ft_ios') + '</small><b>' + t('ft_ios_b') + '</b></span></a>' +
+        '<a class="ft-store" href="#" data-noact="1" aria-label="' + t('ft_android') + ' ' + t('ft_android_b') + '">' + ico('<path d="M4 3.5v17l9-8.5z"/><path d="M4 3.5l11.5 6.5-2.5 2z"/><path d="M4 20.5l11.5-6.5-2.5-2z"/><path d="M15.5 10l3 1.7c.7.4.7 1.3 0 1.7l-3 1.7-2.5-2.6z"/>') + '<span><small>' + t('ft_android') + '</small><b>' + t('ft_android_b') + '</b></span></a>' +
+        '</div></div>' +
       '<div class="fcol"><b>' + t('ft_shop') + '</b><a href="#" data-go="catalog" data-i18n="n_dames"></a><a href="#" data-go="catalog" data-noact="1" data-i18n="n_heren"></a><a href="#" data-go="brand" data-i18n="n_brands"></a><a href="#" data-go="search" data-i18n="se_k"></a><a href="#" data-go="vendor-apply" data-i18n="va_t"></a></div>' +
       '<div class="fcol"><b>' + t('ft_service') + '</b><a href="#" data-go="account" data-i18n="ac_t"></a><a href="#" data-go="orders" data-i18n="ac_orders"></a><a href="#" data-go="return" data-i18n="ac_returns"></a><a href="#" data-go="emails" data-i18n="em_k"></a><span class="small" data-i18n="ft_ret"></span></div>' +
       '<div class="fcol"><b>' + t('ft_contact') + '</b>' +
@@ -2825,6 +3008,7 @@ function renderHomeRail(){
 
 (function(){ const bar = document.getElementById('steps'); if(!bar) return;
   const sync = () => document.documentElement.style.setProperty('--steps-h', bar.offsetHeight + 'px');
+  window.__syncSteps = sync;
   sync(); if (window.ResizeObserver) new ResizeObserver(sync).observe(bar); else window.addEventListener('resize', sync);
 })();
 
@@ -2862,7 +3046,7 @@ function renderProduct(){
   const stockTxt = p.sizes.slice(0, p.sizes.length > 3 ? p.sizes.length - 1 : p.sizes.length).map(s => t('pd_stock_dyn', {s: s, n: 1 + (s.charCodeAt(0) % 5)})).join('. ') + (p.sizes.length > 3 ? '. ' + last + ': ' + t('pd_oos') : '') + '.';
   const info = gcol.nextElementSibling;
   info.innerHTML =
-    '<div class="gt-eyebrow"><a class="brandline" href="#" data-go="brand">' + p.brand + '</a><span class="gt-star">★</span><span>' + dec(p.rating) + ' (' + p.reviews + ')</span></div>' +
+    '<div class="gt-eyebrow"><a class="brandline" href="#" data-go="brand" data-brand="' + p.brand + '">' + p.brand + '</a><span class="gt-star">★</span><span>' + dec(p.rating) + ' (' + p.reviews + ')</span></div>' +
     '<h1>' + t(p.id + '_t') + '</h1>' +
     '<div class="price mono' + (sale ? ' gt-sale' : '') + '">' + eur(p.price) + was + '</div>' +
     '<div class="gt-clr"><span class="small">' + t('pd_col') + ': <b data-pdcol>' + p.colours[0] + '</b></span><span class="gt-sw">' + sw + '</span></div>' +
@@ -3206,12 +3390,49 @@ const RETURN_DEMO_TODAY = '2027-05-10';  // demo data: fixed so "days left" is s
 function renderSearch(){
   const g = document.getElementById('search-products'); if(!g) return;
   g.innerHTML = CATALOG.filter(p => p.fibre.indexOf('linnen') > -1).concat(CATALOG.filter(p => p.fibre.indexOf('linnen') === -1)).map(p => productCard(p)).join('');
-  document.getElementById('search-brands').innerHTML = BRANDS.filter(b => b.name === 'Noordvlas' || b.name === 'Terre de Lin').map(b => '<a class="brand" href="#" data-go="brand"><img src="img/cat-men.webp" alt=""><b>' + b.name + '</b><span>' + (LANG === 'nl' ? b.story : b.story) + '</span></a>').join('');
+  document.getElementById('search-brands').innerHTML = BRANDS.filter(b => b.name === 'Noordvlas' || b.name === 'Terre de Lin').map(b => '<a class="brand" href="#" data-go="brand" data-brand="' + b.name + '"><img src="img/' + (BRAND_IMG[b.name] || 'cat-men.webp') + '" alt=""><b>' + b.name + '</b><span>' + (LANG === 'nl' ? b.story : b.story) + '</span></a>').join('');
   document.getElementById('search-fibres').innerHTML = '<a class="fibre-tile" href="#" data-go="catalog"><b>Linnen / Linen</b><span>' + (LANG === 'nl' ? '6 producten' : '6 products') + '</span></a>';
 }
+/* =============== v8.1: brand page (dynamic) + apply-as-brand polish =============== */
+let BRAND_PID = 'Noordvlas';
+const BRAND_LOC = { 'Noordvlas': 'Drachten, Nederland', 'Terre de Lin': 'Kortrijk, België', 'Wolveld': 'Almelo, Nederland', 'Katoen & Co': 'Porto, Portugal', 'Zijdevrouw': 'Antwerpen, België' };
+const BRAND_IMG = { 'Noordvlas': 'p-duin-shirt.webp', 'Terre de Lin': 'p-overshirt-klei.webp', 'Wolveld': 'p-heide-sweater.webp', 'Katoen & Co': 'p-tee-ecru.webp', 'Zijdevrouw': 'p-blouse-zijde.webp' };
+function icoPin(){ return '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 21s-6-5.3-6-10.5A6 6 0 0 1 18 10.5C18 15.7 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.2"/></svg>'; }
+function icoShield(){ return '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3l7 3v5.5c0 4.4-3 8-7 9.5-4-1.5-7-5.1-7-9.5V6z"/><path d="M9 12l2 2 4-4"/></svg>'; }
+function icoBox(){ return '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 8l9-4 9 4-9 4z"/><path d="M3 8v8l9 4 9-4V8"/><path d="M12 12v8"/></svg>'; }
+function icoClock(){ return '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>'; }
+function brandProducts(name){ return CATALOG.filter(p => p.brand === name); }
 function renderBrand(){
-  const g = document.getElementById('brand-grid'); if(!g) return;
-  g.innerHTML = CATALOG.filter(p => p.brand === 'Noordvlas').concat(CATALOG.filter(p => p.brand !== 'Noordvlas').slice(0, 2)).map(p => productCard(p)).join('');
+  const sc = document.getElementById('s-brand'); if(!sc) return;
+  const b = BRANDS.find(x => x.name === BRAND_PID) || BRANDS[0];
+  const prods = brandProducts(b.name);
+  const set = (sel, html) => { const e = sc.querySelector(sel); if(e) e.innerHTML = html; };
+  const img = sc.querySelector('#gb-img'); if(img){ img.src = 'img/' + (BRAND_IMG[b.name] || 'cat-women.webp'); img.alt = b.name; }
+  set('.gb-back span', '← ' + t('gb_back'));
+  set('#gb-eyebrow', t('gb_eyebrow') + ' · ' + t('gb_since') + ' ' + b.since);
+  set('#gb-name', b.name);
+  set('#gb-story', b.story.replace(/[.!?]$/, '') + '. ' + t('gb_story2'));
+  set('#gb-loc', icoPin() + '<span>' + (BRAND_LOC[b.name] || '') + '</span>');
+  set('#gb-ship', icoTruck() + '<span>' + t('gb_ship', {b: b.name}) + '</span>');
+  set('#gb-certs', b.certs.map(c => '<span class="gb-chip" title="' + t('gb_cert_t') + '">' + icoShield() + c + '</span>').join(''));
+  set('#gb-count', t('gb_count', {n: prods.length}));
+  const fl = sc.querySelector('#gb-follow');
+  if(fl){
+    const on = fl.classList.contains('on');
+    fl.innerHTML = (on ? '★ ' : '☆ ') + t(on ? 'gb_following' : 'gb_follow');
+    if(!fl.onclick) fl.onclick = () => { fl.classList.toggle('on'); renderBrand(); toast(t(fl.classList.contains('on') ? 'gb_follow_toast' : 'gb_follow', {b: b.name})); };
+  }
+  const facts = [
+    [icoBox(), t('gb_f_made'), BRAND_LOC[b.name] || ''],
+    [icoClock(), t('gb_f_since'), String(b.since)],
+    [icoShield(), t('gb_f_certs'), b.certs.join(' · ')],
+    [icoTruck(), t('gb_f_ship'), t('gb_ship_short')]
+  ];
+  set('#gb-facts', facts.map(f => '<div class="gb-fact">' + f[0] + '<div><small>' + f[1] + '</small><b>' + f[2] + '</b></div></div>').join(''));
+  set('#gb-all', t('gb_all') + ' →');
+  const g = document.getElementById('brand-grid'); if(g) g.innerHTML = prods.map(p => productCard(p)).join('');
+  const h2 = sc.querySelector('.gb-shead h2'); if(h2) h2.textContent = t('br_col');
+  tagReveal(sc);
 }
 function statusPill(st){ const cls = st === 'delivered' ? 'ok' : st === 'shipped' ? 'ok' : 'warn'; return '<span class="pill ' + cls + '">' + t('st_' + st) + '</span>'; }
 function renderOrderCard(el, o, who){
@@ -3329,7 +3550,7 @@ function renderAdminContent(){
 function renderVendorApply(){
   const ta = document.querySelector('#s-vendor-apply textarea[data-i18n-val]'); if(ta && !ta.value) ta.value = t('va_desc_v');
   const d = document.getElementById('va-drop'); if(d && !d.onclick) d.onclick = e => { if(e.target.closest('.add')){ const f = document.createElement('div'); f.className = 'file'; f.innerHTML = '<span class="pill ok">RWS</span> noordvlas-rws-2027.pdf <span class="small">· 0,6 MB</span>'; d.querySelector('.add').before(f); } };
-  const s = document.getElementById('va-submit'); if(s && !s.onclick) s.onclick = () => { document.getElementById('va-done').textContent = t('va_done'); };
+  const s = document.getElementById('va-submit'); if(s && !s.onclick) s.onclick = () => { const dv = document.getElementById('va-done'); if(dv && dv.tagName === 'DIV'){ dv.hidden = false; } else if(dv){ dv.textContent = t('va_done'); } };
 }
 function renderAdminProducts(){
   const el = document.getElementById('apd-table'); if(!el) return;
