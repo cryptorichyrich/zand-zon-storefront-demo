@@ -327,6 +327,67 @@ footer.shop b{color:var(--forest);font-weight:500}
 @media(max-width:720px){#steps{font-size:11px;padding:4px 8px;flex-wrap:nowrap;overflow-x:auto}#steps .grp{display:none}#steps button{white-space:nowrap;padding:4px 8px}}
 /* demo data badge: visible on every screen (mockup rule) */
 #demo-badge{position:fixed;right:14px;bottom:14px;z-index:85;background:var(--gold);color:var(--forest);font:600 11px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;padding:7px 10px;border-radius:999px;pointer-events:none;box-shadow:0 2px 10px rgba(31,42,36,.2)}
+
+/* ============ pass 2: shopper extras + dashboards ============ */
+.h-sm{font-size:18px;margin:0 0 14px}
+.account-link{font-size:14px;font-weight:600;color:var(--forest);white-space:nowrap}
+.account-link svg{display:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;vertical-align:middle}
+@media (max-width:900px){.account-link{width:24px;height:24px;display:flex;align-items:center}.account-link span{display:none}.account-link svg{display:block}}
+.search-cols{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:36px}
+.chk{display:flex;align-items:center;gap:10px;font-size:14px;margin:6px 0;cursor:pointer}
+.chk input{width:16px;height:16px;accent-color:var(--forest)}
+.brand-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;align-items:center;margin-bottom:28px}
+.brand-hero img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px}
+.cert-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.brand-facts{margin-bottom:28px}
+.order-card{border:1px solid var(--line);border-radius:6px;padding:18px 20px;margin-bottom:16px;background:#fff}
+.order-card.muted{background:transparent}
+.order-card .oc-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline;margin-bottom:10px}
+.order-card .oc-head b{font-size:15px}
+.order-card .oc-items{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0 0}
+.order-card .oc-items img{width:56px;height:70px;object-fit:cover;border-radius:4px;background:var(--linen)}
+.order-card .oc-items span{font-size:13px;display:block}
+.tl{list-style:none;margin:0;padding:0 0 0 18px;border-left:2px solid var(--line)}
+.tl li{position:relative;padding:0 0 18px 14px;font-size:14px}
+.tl li::before{content:"";position:absolute;left:-25px;top:4px;width:12px;height:12px;border-radius:50%;background:var(--line)}
+.tl li.done::before{background:var(--forest)}
+.tl li.now::before{background:var(--gold);box-shadow:0 0 0 4px rgba(201,164,106,.35)}
+.tl li b{display:block}
+.tl li span{color:var(--muted)}
+.label-preview{display:flex;flex-direction:column;gap:4px;border:1px dashed var(--gold);border-radius:6px;padding:16px 18px;background:#fff;font-size:14px}
+.phones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;align-items:start}
+.phone{border:10px solid var(--forest);border-radius:28px;background:#fff;overflow:hidden;box-shadow:0 10px 30px rgba(31,42,36,.15)}
+.phone .p-top{font-size:11px;color:#fff;background:var(--forest);padding:6px 12px;display:flex;justify-content:space-between}
+.phone .p-body{padding:16px 14px 20px;font-size:13px;line-height:1.5}
+.phone .p-body h4{margin:0 0 6px;font-size:14px}
+.phone .p-body img{width:100%;border-radius:4px;margin:8px 0}
+.phone .p-body .p-btn{display:block;text-align:center;background:var(--forest);color:#fff;padding:10px;border-radius:4px;margin:12px 0 4px;font-weight:600}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:8px}
+.payout-box{display:grid;gap:8px;margin-bottom:14px}
+.payout-box div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:6px 0;font-size:14px}
+.alerts{list-style:none;margin:0;padding:0}
+.alerts li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.alerts li:last-child{border:0}
+.chart{display:flex;align-items:flex-end;gap:8px;height:160px;padding:10px 0;border-bottom:1px solid var(--line)}
+.chart div{flex:1;background:rgba(31,42,36,.14);border-top:3px solid var(--forest);position:relative;min-width:0}
+.chart div.hot{border-color:var(--gold);background:rgba(201,164,106,.35)}
+.chart div span{position:absolute;left:0;right:0;bottom:-22px;font-size:10px;text-align:center;color:var(--muted)}
+.chart-wrap{padding-bottom:26px}
+.dash .kpis{margin-bottom:20px}
+.dash main > table.data{margin-top:0}
+@media (max-width:900px){
+  .search-cols,.brand-hero,.two{grid-template-columns:1fr}
+  .phones{grid-template-columns:1fr}
+  .filters.aside-mobile-first{order:-1}
+}
+
+.drop{border:1px dashed var(--line);border-radius:6px;padding:12px;display:grid;gap:8px;background:#fff}
+.drop .file{display:flex;align-items:center;gap:10px;font-size:13px;padding:8px 10px;border:1px solid var(--line);border-radius:4px;background:var(--linen)}
+.drop .file.add{border-style:dashed;background:transparent;color:var(--muted);justify-content:center;cursor:pointer}
+.comp-row{display:grid;grid-template-columns:minmax(0,1fr) 80px minmax(0,1fr);gap:10px;align-items:center}
+.comp-row .pct{text-align:right}
+.gate.ok{border-color:var(--forest);background:#eef4ef}
+.flash{box-shadow:0 0 0 3px var(--gold);transition:box-shadow .3s}
 </style>
 </head>
 <body>
@@ -518,6 +579,148 @@ footer.shop b{color:var(--forest);font-weight:500}
 </section>
 
 <!-- ============ DASHBOARDS (sidebar rendered by JS) ============ -->
+<!-- ============ PASS 2: SHOPPER (search, brand, account, orders, return, emails) ============ -->
+<section class="screen" id="s-search" data-title="Zoeken">
+<div class="wrap"><div class="cat-head">
+  <p class="eyebrow" data-i18n="se_k"></p>
+  <h1 data-i18n="se_t"></h1>
+  <p class="small" data-i18n="se_s"></p>
+</div>
+<div class="search-cols">
+  <div>
+    <h2 class="h-sm" data-i18n="se_prod"></h2>
+    <div class="grid" id="search-products"></div>
+    <h2 class="h-sm" style="margin-top:40px" data-i18n="se_brands"></h2>
+    <div class="brands" id="search-brands"></div>
+    <h2 class="h-sm" style="margin-top:40px" data-i18n="se_fibres"></h2>
+    <div class="fibres" id="search-fibres"></div>
+  </div>
+  <aside class="filters">
+    <h3 data-i18n="f_fibre"></h3><label class="chk"><input type="checkbox" checked> Linnen</label><label class="chk"><input type="checkbox"> Katoen</label><label class="chk"><input type="checkbox"> Wol</label>
+    <h3 data-i18n="f_brand"></h3><label class="chk"><input type="checkbox" checked> Noordvlas</label><label class="chk"><input type="checkbox"> Terre de Lin</label>
+    <h3 data-i18n="f_price"></h3><div class="row"><input value="0" aria-label="min"><input value="200" aria-label="max"></div>
+  </aside>
+</div></div>
+</section>
+
+<section class="screen" id="s-brand" data-title="Merk">
+<div class="wrap">
+  <div class="brand-hero">
+    <img src="img/cat-women.webp" alt="">
+    <div>
+      <p class="eyebrow" data-i18n="br_k"></p>
+      <h1>Noordvlas</h1>
+      <p class="lead" style="color:var(--ink)" data-i18n="br_story"></p>
+      <div class="cert-row"><span class="pill ok">GOTS</span><span class="pill ok">OEKO-TEX</span><span class="pill ok">EU Flax</span></div>
+    </div>
+  </div>
+  <div class="kpis brand-facts">
+    <div><b data-i18n="br_f1k"></b><span data-i18n="br_f1"></span></div>
+    <div><b data-i18n="br_f2k"></b><span data-i18n="br_f2"></span></div>
+    <div><b data-i18n="br_f3k"></b><span data-i18n="br_f3"></span></div>
+    <div><b data-i18n="br_f4k"></b><span data-i18n="br_f4"></span></div>
+  </div>
+  <h2 class="h-sm" data-i18n="br_col"></h2>
+  <div class="grid" id="brand-grid"></div>
+</div>
+</section>
+
+<section class="screen" id="s-account" data-title="Account">
+<div class="wrap"><div class="cat-head"><h1 data-i18n="ac_t"></h1><p class="small">Sanne de Vries, sanne@example.nl</p></div>
+<div class="search-cols">
+  <aside class="filters">
+    <a class="act" href="#" data-go="account" data-i18n="ac_orders"></a>
+    <a href="#" data-go="return" data-i18n="ac_returns"></a>
+    <a href="#" data-go="account" data-i18n="ac_addresses"></a>
+    <a href="#" data-go="account" data-i18n="ac_wishlist"></a>
+  </aside>
+  <div>
+    <div class="order-card" id="ac-order-1"></div>
+    <div class="order-card muted" id="ac-order-2"></div>
+  </div>
+</div></div>
+</section>
+
+<section class="screen" id="s-orders" data-title="Bestelling">
+<div class="wrap"><div class="cat-head"><h1 data-i18n="or_t"></h1><p class="small" data-i18n="or_s"></p></div>
+<div class="crud">
+  <div id="orders-timeline"></div>
+  <div class="summary"><h3 data-i18n="bk_sum"></h3><table id="or-sum"></table>
+    <h3 class="pm-h" data-i18n="or_paid"></h3><p class="small">iDEAL, 30 april 2027</p>
+    <button class="btn o" style="width:100%;justify-content:center;margin-top:14px" data-i18n="or_invoice"></button>
+    <a class="btn" style="width:100%;justify-content:center;margin-top:10px" href="#" data-go="return" data-i18n="or_return"></a>
+  </div>
+</div></div>
+</section>
+
+<section class="screen" id="s-return" data-title="Retour">
+<div class="wrap"><div class="cat-head"><p class="eyebrow" data-i18n="rt_k"></p><h1 data-i18n="rt_t"></h1><p class="small" data-i18n="rt_s"></p></div>
+<div class="composer">
+  <div>
+    <div class="fieldset"><h3 data-i18n="rt_item"></h3>
+      <div id="return-items"></div>
+    </div>
+    <div class="fieldset"><h3 data-i18n="rt_reason"></h3>
+      <div class="f"><select id="return-reason"><option data-i18n="rt_r1"></option><option data-i18n="rt_r2"></option><option data-i18n="rt_r3"></option><option data-i18n="rt_r4"></option></select></div>
+      <div class="f" style="margin-top:12px"><label data-i18n="rt_note"></label><textarea rows="3" id="return-note"></textarea></div>
+    </div>
+  </div>
+  <div>
+    <div class="gate" id="return-gate"><b data-i18n="rt_window"></b><div id="return-gate-msg"></div></div>
+    <div class="impact" style="margin-top:24px"><h3 data-i18n="rt_label"></h3>
+      <div class="label-preview"><b>Zand &amp; Zon</b><span>Retour · ZZ-2027-0412</span><span>Noordvlas · 89,00</span><span class="mono">RTN-2027-00318</span></div>
+      <p class="small" data-i18n="rt_label_s"></p>
+    </div>
+    <div style="display:flex;gap:12px;margin-top:24px"><button class="btn" id="return-submit" data-i18n="rt_submit"></button><a class="btn o" href="#" data-go="account" data-i18n="rt_cancel"></a></div>
+  </div>
+</div></div>
+</section>
+
+<section class="screen" id="s-emails" data-title="E-mails">
+<div class="wrap"><div class="cat-head"><p class="eyebrow" data-i18n="em_k"></p><h1 data-i18n="em_t"></h1><p class="small" data-i18n="em_s"></p></div>
+<div class="phones" id="emails"></div>
+</div>
+</section>
+
+
+<!-- ============ PASS 2b: vendor-apply + admin-products ============ -->
+<section class="screen" id="s-vendor-apply" data-title="Aanmelden als merk">
+<div class="wrap"><div class="cat-head">
+  <p class="eyebrow" data-i18n="va_k"></p>
+  <h1 data-i18n="va_t"></h1>
+  <p class="small" data-i18n="va_s"></p>
+</div>
+<div class="composer">
+  <div>
+    <div class="fieldset"><h3 data-i18n="va_story"></h3>
+      <div class="f"><label data-i18n="va_name"></label><input value="Noordvlas"></div>
+      <div class="f"><label data-i18n="va_desc"></label><textarea rows="3" data-i18n-val="va_desc_v"></textarea></div>
+      <div class="f"><label data-i18n="va_made"></label><input value="Drachten, Nederland"></div>
+    </div>
+    <div class="fieldset"><h3 data-i18n="va_certs"></h3>
+      <div class="drop" id="va-drop">
+        <div class="file"><span class="pill ok">GOTS</span> noordvlas-gots-2027.pdf <span class="small">· 1,2 MB</span></div>
+        <div class="file"><span class="pill ok">OEKO-TEX</span> noordvlas-oeko-2027.pdf <span class="small">· 0,8 MB</span></div>
+        <div class="file add" data-i18n="va_drop"></div>
+      </div>
+      <p class="small" data-i18n="va_certs_s"></p>
+    </div>
+  </div>
+  <div>
+    <div class="fieldset"><h3 data-i18n="va_first"></h3>
+      <div class="f"><label data-i18n="vn_n"></label><input value="Overhemd Duin"></div>
+      <div class="f"><label data-i18n="vn_c"></label>
+        <div class="comp-row"><select disabled><option>Linnen (vlas)</option></select><input value="100" class="pct" disabled><span class="small">100% linnen</span></div>
+      </div>
+      <div class="gate ok" data-i18n="va_gate_ok"></div>
+      <p class="small" data-i18n="va_gate_s"></p>
+    </div>
+    <div style="display:flex;gap:12px;margin-top:20px"><button class="btn" id="va-submit" data-i18n="va_submit"></button><span class="small" id="va-done"></span></div>
+  </div>
+</div></div>
+</section>
+
+
 <section class="screen dash" id="s-vendor-products" data-title="Merk: producten">
 <aside data-side="vendor"></aside>
 <main>
@@ -538,7 +741,7 @@ footer.shop b{color:var(--forest);font-weight:500}
     <div>
       <div class="fieldset"><h3 data-i18n="vn_k"></h3>
         <div class="f"><label data-i18n="vn_n"></label><input id="np-name" value="Jurk Zomer"></div>
-        <div class="row"><div class="f"><label data-i18n="v_price"></label><input id="np-price" value="129"></div><div class="f"><label data-i18n="v_stock4"></label><input value="4/6/4/2"></div></div>
+        <div class="row"><div class="f"><label data-i18n="v_price"></label><input id="np-price" value="129"></div><div class="f"><label data-i18n="v_stock"></label><input value="4/6/4/2"></div></div>
       </div>
       <div class="fieldset"><h3 data-i18n="vn_c"></h3>
         <div id="comp"></div>
@@ -579,6 +782,155 @@ footer.shop b{color:var(--forest);font-weight:500}
   </div>
 </main>
 </section>
+<section class="screen dash" id="s-admin-products" data-title="Beheer: productbeoordeling">
+<aside data-side="admin"></aside>
+<main>
+  <h1 data-i18n="apd_t"></h1><p class="small" data-i18n="apd_s"></p>
+  <div class="seg" style="margin:14px 0 18px" id="apd-seg"><button class="on" data-i18n="apd_q"></button><button data-i18n="apd_blocked"></button><button data-i18n="apd_all"></button></div>
+  <table class="data"><thead><tr><th data-i18n="v_prod"></th><th data-i18n="ab_brand"></th><th data-i18n="vn_c"></th><th data-i18n="apd_check"></th><th data-i18n="apd_action"></th></tr></thead>
+    <tbody id="apd-table"></tbody></table>
+  <p class="small" style="margin-top:14px" data-i18n="apd_note"></p>
+</main>
+</section>
+
+<!-- ============ PASS 2: DASHBOARDS ============ -->
+<section class="screen dash" id="s-vendor-home" data-title="Merk: overzicht">
+<aside data-side="vendor"></aside>
+<main>
+  <h1 data-i18n="vh_t"></h1><p class="small" data-i18n="vh_s"></p>
+  <div class="kpis">
+    <div><span data-i18n="vh_k1"></span><b>3</b></div>
+    <div><span data-i18n="vh_k2"></span><b>2</b></div>
+    <div><span data-i18n="vh_k3"></span><b>1</b></div>
+    <div><span data-i18n="vh_k4"></span><b>EUR 252,45</b></div>
+  </div>
+  <div class="two">
+    <div class="fieldset"><h3 data-i18n="vh_open"></h3><table class="data" id="vh-orders"></table></div>
+    <div class="fieldset"><h3 data-i18n="vh_payout"></h3>
+      <div class="payout-box"><div><span data-i18n="vh_held"></span><b class="mono">EUR 252,45</b></div>
+        <div><span data-i18n="vh_release"></span><b>vrijdag 14 mei 2027</b></div>
+        <p class="small" data-i18n="vh_hold_s"></p></div>
+      <a class="btn o sm" href="#" data-go="vendor-payouts" data-i18n="vh_payouts"></a>
+    </div>
+  </div>
+</main>
+</section>
+
+<section class="screen dash" id="s-vendor-orders" data-title="Merk: bestellingen">
+<aside data-side="vendor"></aside>
+<main>
+  <h1 data-i18n="vo_t"></h1><p class="small" data-i18n="vo_s"></p>
+  <div style="display:flex;gap:12px;margin:16px 0 20px"><button class="btn sm o" data-i18n="v_exp"></button><span class="small" data-i18n="vo_only"></span></div>
+  <div class="order-card" id="vo-order-1"></div>
+  <div class="order-card muted" id="vo-order-2"></div>
+</main>
+</section>
+
+<section class="screen dash" id="s-vendor-payouts" data-title="Merk: uitbetalingen">
+<aside data-side="vendor"></aside>
+<main>
+  <h1 data-i18n="vp_t"></h1><p class="small" data-i18n="vp_s"></p>
+  <div class="kpis">
+    <div><span data-i18n="vp_avail"></span><b class="mono">EUR 0,00</b></div>
+    <div><span data-i18n="vp_held"></span><b class="mono">EUR 252,45</b></div>
+    <div><span data-i18n="vp_paid"></span><b class="mono">EUR 1.284,30</b></div>
+    <div><span data-i18n="vp_comm"></span><b>15%</b></div>
+  </div>
+  <table class="data"><thead><tr><th data-i18n="vp_order"></th><th data-i18n="vp_date"></th><th data-i18n="vp_gross"></th><th data-i18n="vp_fee"></th><th data-i18n="vp_net"></th><th data-i18n="vp_status"></th></tr></thead>
+    <tbody id="vp-table"></tbody></table>
+  <p class="small" style="margin-top:16px" data-i18n="vp_note"></p>
+</main>
+</section>
+
+<section class="screen dash" id="s-admin-home" data-title="Beheer: overzicht">
+<aside data-side="admin"></aside>
+<main>
+  <h1 data-i18n="ah_t"></h1><p class="small" data-i18n="ah_s"></p>
+  <div class="kpis">
+    <div><span data-i18n="ah_k1"></span><b>7</b></div>
+    <div><span data-i18n="ah_k2"></span><b class="mono">EUR 1.240,50</b></div>
+    <div><span data-i18n="ah_k3"></span><b>2</b></div>
+    <div><span data-i18n="ah_k4"></span><b>1</b></div>
+  </div>
+  <div class="two">
+    <div class="fieldset"><h3 data-i18n="ah_chart"></h3>
+      <div class="chart" id="ah-chart"></div>
+      <p class="small" data-i18n="ah_chart_s"></p>
+    </div>
+    <div class="fieldset"><h3 data-i18n="ah_alerts"></h3>
+      <ul class="alerts">
+        <li><span class="pill warn" data-i18n="ah_a1k"></span><span data-i18n="ah_a1"></span></li>
+        <li><span class="pill warn" data-i18n="ah_a2k"></span><span data-i18n="ah_a2"></span></li>
+        <li><span class="pill ok" data-i18n="ah_a3k"></span><span data-i18n="ah_a3"></span></li>
+      </ul>
+    </div>
+  </div>
+</main>
+</section>
+
+<section class="screen dash" id="s-admin-brands" data-title="Beheer: merken">
+<aside data-side="admin"></aside>
+<main>
+  <h1 data-i18n="ab_t"></h1><p class="small" data-i18n="ab_s"></p>
+  <table class="data"><thead><tr><th data-i18n="ab_brand"></th><th data-i18n="ab_prods"></th><th data-i18n="ab_comm"></th><th data-i18n="ab_certs"></th><th data-i18n="v_status"></th><th></th></tr></thead>
+    <tbody id="ab-table"></tbody></table>
+</main>
+</section>
+
+<section class="screen dash" id="s-admin-orders" data-title="Beheer: bestellingen">
+<aside data-side="admin"></aside>
+<main>
+  <h1 data-i18n="ao_t"></h1><p class="small" data-i18n="ao_s"></p>
+  <table class="data"><thead><tr><th data-i18n="ao_order"></th><th data-i18n="ao_brand"></th><th data-i18n="ao_items"></th><th data-i18n="vp_net"></th><th data-i18n="ao_status"></th><th data-i18n="ao_release"></th><th></th></tr></thead>
+    <tbody id="ao-table"></tbody></table>
+  <p class="small" style="margin-top:14px" data-i18n="ao_note"></p>
+</main>
+</section>
+
+<section class="screen dash" id="s-admin-payouts" data-title="Beheer: uitbetalingen">
+<aside data-side="admin"></aside>
+<main>
+  <h1 data-i18n="ap_t"></h1><p class="small" data-i18n="ap_s"></p>
+  <div class="two">
+    <div class="fieldset"><h3 data-i18n="ap_hold"></h3>
+      <div class="big mono">EUR 395,25</div>
+      <p class="small" data-i18n="ap_hold_s"></p>
+      <div class="seg" style="margin-top:12px" id="ap-view"><button class="on" data-i18n="ap_sched"></button><button data-i18n="ap_unrouted"></button></div>
+    </div>
+    <div class="fieldset"><h3 data-i18n="ap_next"></h3>
+      <table class="data"><thead><tr><th data-i18n="ao_brand"></th><th data-i18n="vp_net"></th><th data-i18n="ao_release"></th><th></th></tr></thead>
+        <tbody id="ap-table"></tbody></table>
+      <p class="small" style="margin-top:12px" data-i18n="ap_route_s"></p>
+    </div>
+  </div>
+</main>
+</section>
+
+<section class="screen dash" id="s-admin-content" data-title="Beheer: inhoud">
+<aside data-side="admin"></aside>
+<main>
+  <h1 data-i18n="acn_t"></h1><p class="small" data-i18n="acn_s"></p>
+  <div class="two">
+    <div class="fieldset"><h3 data-i18n="acn_meet"></h3>
+      <div class="f"><label data-i18n="acn_title"></label><input id="cn-title" value="Vijf merken bij de lancering"></div>
+      <div class="f"><label data-i18n="acn_text"></label><textarea rows="4" id="cn-text"></textarea></div>
+      <div style="display:flex;gap:12px;margin-top:12px"><button class="btn sm" id="cn-save" data-i18n="vn_save"></button><span class="small" id="cn-saved"></span></div>
+    </div>
+    <div>
+      <div class="fieldset"><h3 data-i18n="acn_offer"></h3>
+        <div class="f"><label data-i18n="acn_offer_t"></label><input value="Gratis verzending boven EUR 100"></div>
+        <div class="row"><div class="f"><label data-i18n="acn_from"></label><input type="date" value="2027-05-07"></div><div class="f"><label data-i18n="acn_until"></label><input type="date" value="2027-05-31"></div></div>
+      </div>
+      <div class="fieldset"><h3 data-i18n="acn_codes"></h3>
+        <table class="data"><thead><tr><th>Code</th><th data-i18n="acn_disc"></th><th data-i18n="acn_uses"></th><th data-i18n="v_status"></th></tr></thead>
+          <tbody><tr><td>LANCERING10</td><td class="mono">10%</td><td class="mono">0 / 500</td><td><span class="pill ok" data-i18n="v_live"></span></td></tr>
+          <tr><td>LINNEN5</td><td class="mono">5%</td><td class="mono">0 / 200</td><td><span class="pill warn" data-i18n="acn_sched"></span></td></tr></tbody></table>
+      </div>
+    </div>
+  </div>
+</main>
+</section>
+
 
 <script>
 /* =============== i18n =============== */
@@ -638,7 +990,197 @@ const I18N = {
     af_block_p:'Met "geblokkeerd" blijven <b>{n}</b> product(en) geblokkeerd en verdwijnen ze uit de wachtrij.',
     af_review_p:'<b>{n}</b> product(en) van <b>{b}</b> merk(en) wachten op deze beslissing.',
     af_note:'Dit scherm is de "to decide" uit de brief, met cijfers erbij. De beheerder ziet direct hoeveel producten en merken geraakt zijn.', af_apply:'Pas toe', af_applied:'Toegepast. Vezelbeleid actief voor alle merken.',
-    tot:'Totaal',
+    tot:'Totaal', n_basket:'Mandje', v_pass:'Voldoet',
+    va_k: "Verkoopprikkel",
+    va_t: "Meld je aan als merk",
+    va_s: "Vijf minuten. Je verhaal, je certificaten en je eerste product met vezelsamenstelling. De vezelcontrole loopt direct.",
+    va_story: "Jouw verhaal",
+    va_name: "Merknaam",
+    va_desc: "Korte omschrijving",
+    va_desc_v: "Linnen geweven in Friesland uit Vlaams vlas, genaaid in Drachten.",
+    va_made: "Productielocatie",
+    va_certs: "Certificaten",
+    va_drop: "+ Certificaat toevoegen (PDF)",
+    va_certs_s: "GOTS, OEKO-TEX, RWS of EU Flax. Je ziet per certificaat wanneer het verloopt; je krijgt 30 dagen van tevoren een melding.",
+    va_first: "Eerste product",
+    va_gate_ok: "Voldoet aan het vezelbeleid: 100% linnen, plantvezel. Kan gepubliceerd worden.",
+    va_gate_s: "Deze controle draait op elk product dat je daarna toevoegt. Synthetische vezels worden geblokkeerd, hoe klein het percentage ook.",
+    va_submit: "Aanmelden",
+    va_done: "Aanmelding ontvangen. Zand & Zon beoordeelt je certificaten binnen 2 werkdagen.",
+    apd_t: "Productbeoordeling",
+    apd_s: "Wachtrij van producten die wachten op een beslissing. De vezelcontrole staat erbij.",
+    apd_q: "Wachtrij (2)",
+    apd_blocked: "Geblokkeerd (1)",
+    apd_all: "Alles",
+    apd_check: "Vezelcontrole",
+    apd_action: "Actie",
+    apd_approve: "Goedkeuren",
+    apd_block_fibre: "Blokkeer lyocell",
+    apd_keep: "Blijft geblokkeerd",
+    apd_note: "\"Blokkeer lyocell\" zet de regel voor alle merken tegelijk, via het vezelbeleid-scherm. Je beslist één keer, niet per product.",
+    se_k: "Zoeken",
+    se_t: "Resultaten voor \"linnen overhemd\"",
+    se_s: "8 resultaten, gegroepeerd op producten, merken en vezels",
+    se_prod: "Producten (5)",
+    se_brands: "Merken (2)",
+    se_fibres: "Vezels (1)",
+    br_k: "Merk",
+    br_story: "Linnen geweven in Friesland uit Vlaams vlas. Elk kledingstuk wordt op bestelling genaaid in Drachten, zonder overproductie. De volledige vezelsamenstelling staat op elk product.",
+    br_col: "Collectie",
+    br_f1k: "Gemaakt in",
+    br_f1: "Geweven in Friesland, genaaid in Drachten",
+    br_f2k: "Sinds",
+    br_f2: "2019",
+    br_f3k: "Certificaten",
+    br_f3: "GOTS (geldig t/m 03/2027), OEKO-TEX (t/m 08/2027), EU Flax (t/m 11/2027)",
+    br_f4k: "Verzonden door",
+    br_f4: "Noordvlas, 2 tot 3 dagen",
+    ac_t: "Mijn account",
+    ac_orders: "Bestellingen",
+    ac_returns: "Retouren",
+    ac_addresses: "Adressen",
+    ac_wishlist: "Verlanglijst",
+    ac_view: "Bekijk bestelling",
+    or_t: "Bestelling ZZ-2027-0412",
+    or_s: "Eén betaling, drie pakketten. Elk merk stuurt zijn eigen pakket.",
+    or_paid: "Betaald met",
+    or_invoice: "Download factuur (PDF)",
+    or_return: "Retour aanmelden",
+    rt_k: "14 dagen retourrecht",
+    rt_t: "Retour aanmelden",
+    rt_s: "U heeft 14 dagen na levering om een artikel terug te sturen.",
+    rt_item: "Artikel kiezen",
+    rt_reason: "Reden",
+    rt_r1: "Past niet",
+    rt_r2: "Anders dan verwacht",
+    rt_r3: "Beschadigd",
+    rt_r4: "Verkeerd artikel",
+    rt_note: "Toelichting (optioneel)",
+    rt_window: "Retourtermijn",
+    rt_left: "Nog {n} dagen. U kunt dit artikel terugsturen tot en met {end}.",
+    rt_closed: "De retourtermijn van 14 dagen is voorbij.",
+    rt_label: "Retourlabel",
+    rt_label_s: "Voorbeeld van het retourlabel dat de klant per e-mail ontvangt (demo data).",
+    rt_submit: "Retour bevestigen",
+    rt_cancel: "Annuleren",
+    rt_delivered: "geleverd",
+    em_k: "E-mail",
+    em_t: "E-mails bij de bestelling",
+    em_s: "Drie voorbeelden van de automatische e-mails, zonder huisstijl van de betaalprovider.",
+    em_from: "Zand & Zon",
+    em_view: "Bekijk bestelling",
+    em_track: "Volg uw pakket",
+    em_rlabel: "Retourlabel downloaden",
+    em_1: "Uw bestelling is bevestigd",
+    em_1b: "Bestelling {no} is betaald. Totaal {total}. U ontvangt dit pakket van drie merken in drie aparte pakketten.",
+    em_1c: "Pakket 1 van {n} is onderweg. Tracking volgt na verzending.",
+    em_2: "Uw pakket is onderweg",
+    em_2b: "{brand} heeft uw pakket verzonden. Volg uw pakket met trackingcode {trk}.",
+    em_2c: "De andere pakketten volgen apart.",
+    em_3: "Uw retour is bevestigd",
+    em_3b: "Retour {no} is geregistreerd. Het retourlabel vindt u als bijlage.",
+    em_3c: "Uiterlijk {days} dagen na ontvangst door het merk wordt het bedrag teruggestort.",
+    shipped_by: "verzonden door",
+    tracking: "Tracking",
+    placed: "Geplaatst",
+    st_received: "Ontvangen",
+    st_packed: "Ingepakt",
+    st_shipped: "Onderweg",
+    st_delivered: "Bezorgd",
+    vh_t: "Overzicht",
+    vh_s: "Noordvlas, merkdashboard. Alleen uw eigen subbestellingen en uw eigen aandeel.",
+    vh_k1: "Open bestellingen",
+    vh_k2: "Te verzenden",
+    vh_k3: "Retouren",
+    vh_k4: "Gehouden saldo",
+    vh_open: "Openstaande bestellingen",
+    vh_cust: "Klant",
+    vh_payout: "Volgende uitbetaling",
+    vh_held: "Gehouden",
+    vh_release: "Vrijgave",
+    vh_hold_s: "14-daagse retourtermijn: uw aandeel staat op de marketplace-rekening tot het retourrecht van de klant afloopt.",
+    vh_payouts: "Naar uitbetalingen",
+    vo_t: "Bestellingen",
+    vo_s: "Alleen subbestellingen die bij Noordvlas horen. Eén betaling van de klant, één pakket per merk.",
+    vo_only: "Export bevat alleen uw eigen subbestellingen.",
+    vp_t: "Uitbetalingen",
+    vp_s: "Uw aandeel per bestelling, na 15% marketplace-commissie.",
+    vp_avail: "Beschikbaar",
+    vp_held: "Gehouden",
+    vp_paid: "Uitbetaald (totaal)",
+    vp_comm: "Commissie",
+    vp_order: "Bestelling",
+    vp_date: "Betaald op",
+    vp_gross: "Bruto",
+    vp_fee: "Commissie (15%)",
+    vp_net: "Uw aandeel",
+    vp_status: "Status",
+    vp_held_s: "Gehouden tot {d}",
+    vp_paid_s: "Uitbetaald",
+    vp_note: "De commissie is per merk in te stellen door Zand & Zon. Verzendkosten gaan door naar het merk.",
+    ah_t: "Overzicht",
+    ah_s: "Vandaag: vrijdag 7 mei 2027, lancering.",
+    ah_k1: "Bestellingen vandaag",
+    ah_k2: "Omzet deze week",
+    ah_k3: "Open retouren",
+    ah_k4: "Merken in afwachting",
+    ah_chart: "Bestellingen per dag (laatste 7 dagen)",
+    ah_chart_s: "Demo data. Zodra de shop live is, loopt dit grafiekje direct uit de database.",
+    ah_alerts: "Meldingen",
+    ah_a1k: "Certificaat",
+    ah_a1: "GOTS van Noordvlas verloopt over 20 dagen. Nieuw certificaat uploaden.",
+    ah_a2k: "Terugbetaling",
+    ah_a2: "Terugbetaling RTN-2027-00318 van EUR 89,00 wacht op bevestiging.",
+    ah_a3k: "Uitbetaling",
+    ah_a3: "Uitbetaling Noordvlas EUR 252,45 staat gepland voor 14 mei 2027.",
+    v_paused: "Gepauzeerd",
+    v_pending: "In afwachting",
+    ab_t: "Merken",
+    ab_s: "Per merk: commissie, certificaten en status. Goedkeuren, pauzeren en verwijderen.",
+    ab_brand: "Merk",
+    ab_prods: "Producten",
+    ab_comm: "Commissie",
+    ab_certs: "Certificaten",
+    ab_approve: "Goedkeuren",
+    ab_pause: "Pauzeren",
+    ab_resume: "Hervatten",
+    ao_t: "Bestellingen",
+    ao_s: "Alle bestellingen, per subbestelling. De klant betaalt een keer, elk merk heeft zijn eigen status en afwikkeling.",
+    ao_order: "Bestelling",
+    ao_brand: "Merk",
+    ao_items: "Artikelen",
+    ao_status: "Status",
+    ao_release: "Vrijgave",
+    ao_held: "Gehouden",
+    ao_view: "Afwikkeling",
+    ao_note: "Verzendkosten gaan door naar het merk, de commissie blijft bij Zand & Zon.",
+    ap_t: "Uitbetalingen",
+    ap_s: "Gehouden saldo = som van alle merkandelen binnen de 14-daagse termijn.",
+    ap_hold: "Gehouden saldo",
+    ap_hold_s: "Som van alle aandelen die nog binnen de retourtermijn vallen (Noordvlas, Wolveld, Katoen & Co).",
+    ap_sched: "Gepland",
+    ap_unrouted: "Niet-doorgestuurd",
+    ap_next: "Volgende uitbetalingen",
+    ap_route: "Nu doorsturen",
+    ap_disabled: "Kan pas na de vrijgavedatum",
+    ap_route_s: "De knop is geblokkeerd tot de vrijgavedatum. Dan wordt het merkaandeel automatisch doorgestuurd.",
+    acn_t: "Inhoud en campagnes",
+    acn_s: "Zonder ontwikkelaar: de merkenpagina, de lanceringsofferte en kortingscodes.",
+    acn_meet: "Meet the brands",
+    acn_title: "Titel",
+    acn_text: "Introductie",
+    acn_text_v: "Vijf merken die op dezelfde manier werken: natuurlijke vezels, eerlijke productie, geen tussenhandelaars.",
+    acn_saved: "Opgeslagen",
+    acn_offer: "Lanceringsofferte",
+    acn_offer_t: "Titel",
+    acn_from: "Van",
+    acn_until: "Tot en met",
+    acn_codes: "Kortingscodes",
+    acn_disc: "Korting",
+    acn_uses: "Gebruikt",
+    acn_sched: "Gepland",
+    vo_trk_ph: "Trackingcode van PostNL, DHL of bpost",
+    vo_trk_add: "Trackingcode toevoegen",
   },
   en: {
     demo:'Demo data',
@@ -695,7 +1237,197 @@ const I18N = {
     af_block_p:'With "blocked", <b>{n}</b> products stay blocked and leave the review queue.',
     af_review_p:'<b>{n}</b> products from <b>{b}</b> brands are waiting for this decision.',
     af_note:'This screen is the "to decide" from your brief, with numbers attached. The admin sees at once how many products and brands are affected.', af_apply:'Apply', af_applied:'Applied. Fibre policy active for all brands.',
-    tot:'Total',
+    tot:'Total', n_basket:'Basket', v_pass:'Passes',
+    va_k: "Why brands join",
+    va_t: "Apply as a brand",
+    va_s: "Five minutes. Your story, your certificates and your first product with fibre composition. The fibre check runs immediately.",
+    va_story: "Your story",
+    va_name: "Brand name",
+    va_desc: "Short description",
+    va_desc_v: "Linen woven in Friesland from Flemish flax, sewn in Drachten.",
+    va_made: "Production location",
+    va_certs: "Certificates",
+    va_drop: "+ Add certificate (PDF)",
+    va_certs_s: "GOTS, OEKO-TEX, RWS or EU Flax. You see per certificate when it expires; you get a warning 30 days ahead.",
+    va_first: "First product",
+    va_gate_ok: "Meets the fibre policy: 100% linen, plant fibre. Can be published.",
+    va_gate_s: "This check runs on every product you add afterwards. Synthetic fibres are blocked, however small the percentage.",
+    va_submit: "Apply",
+    va_done: "Application received. Zand & Zon reviews your certificates within 2 working days.",
+    apd_t: "Product review",
+    apd_s: "Queue of products waiting for a decision. The fibre check result is shown with each.",
+    apd_q: "Queue (2)",
+    apd_blocked: "Blocked (1)",
+    apd_all: "All",
+    apd_check: "Fibre check",
+    apd_action: "Action",
+    apd_approve: "Approve",
+    apd_block_fibre: "Block lyocell",
+    apd_keep: "Stays blocked",
+    apd_note: "\"Block lyocell\" sets the rule for all brands at once, through the fibre policy screen. You decide once, not per product.",
+    se_k: "Search",
+    se_t: "Results for \"linen shirt\"",
+    se_s: "8 results, grouped by products, brands and fibres",
+    se_prod: "Products (5)",
+    se_brands: "Brands (2)",
+    se_fibres: "Fibres (1)",
+    br_k: "Brand",
+    br_story: "Linen woven in Friesland from Flemish flax. Every garment is cut and sewn to order in Drachten, no overproduction. The full fibre composition is on every product.",
+    br_col: "Collection",
+    br_f1k: "Made in",
+    br_f1: "Woven in Friesland, sewn in Drachten",
+    br_f2k: "Since",
+    br_f2: "2019",
+    br_f3k: "Certificates",
+    br_f3: "GOTS (valid until 03/2027), OEKO-TEX (until 08/2027), EU Flax (until 11/2027)",
+    br_f4k: "Shipped by",
+    br_f4: "Noordvlas, 2 to 3 days",
+    ac_t: "My account",
+    ac_orders: "Orders",
+    ac_returns: "Returns",
+    ac_addresses: "Addresses",
+    ac_wishlist: "Wishlist",
+    ac_view: "View order",
+    or_t: "Order ZZ-2027-0412",
+    or_s: "One payment, three parcels. Each brand ships its own parcel.",
+    or_paid: "Paid with",
+    or_invoice: "Download invoice (PDF)",
+    or_return: "Start a return",
+    rt_k: "14-day return window",
+    rt_t: "Start a return",
+    rt_s: "You have 14 days after delivery to send an item back.",
+    rt_item: "Choose the item",
+    rt_reason: "Reason",
+    rt_r1: "Does not fit",
+    rt_r2: "Different from expected",
+    rt_r3: "Damaged",
+    rt_r4: "Wrong item",
+    rt_note: "Notes (optional)",
+    rt_window: "Return window",
+    rt_left: "{n} days left. You can return this item until {end}.",
+    rt_closed: "The 14-day return window has closed.",
+    rt_label: "Return label",
+    rt_label_s: "Preview of the return label the customer receives by e-mail (demo data).",
+    rt_submit: "Confirm return",
+    rt_cancel: "Cancel",
+    rt_delivered: "delivered",
+    em_k: "E-mail",
+    em_t: "Order e-mails",
+    em_s: "Three examples of the automatic e-mails, without any payment provider branding.",
+    em_from: "Zand & Zon",
+    em_view: "View order",
+    em_track: "Track your parcel",
+    em_rlabel: "Download return label",
+    em_1: "Your order is confirmed",
+    em_1b: "Order {no} is paid. Total {total}. You will receive this three-brand order in three separate parcels.",
+    em_1c: "Parcel 1 of {n} is on its way. Tracking follows after dispatch.",
+    em_2: "Your parcel is on its way",
+    em_2b: "{brand} has dispatched your parcel. Track it with code {trk}.",
+    em_2c: "The other parcels follow separately.",
+    em_3: "Your return is confirmed",
+    em_3b: "Return {no} is registered. The return label is attached.",
+    em_3c: "The amount is refunded within {days} days after the brand receives the item.",
+    shipped_by: "shipped by",
+    tracking: "Tracking",
+    placed: "Placed",
+    st_received: "Received",
+    st_packed: "Packed",
+    st_shipped: "Shipped",
+    st_delivered: "Delivered",
+    vh_t: "Overview",
+    vh_s: "Noordvlas, brand dashboard. Only your own sub-orders and your own share.",
+    vh_k1: "Open orders",
+    vh_k2: "To dispatch",
+    vh_k3: "Returns",
+    vh_k4: "Held balance",
+    vh_open: "Open orders",
+    vh_cust: "Customer",
+    vh_payout: "Next payout",
+    vh_held: "Held",
+    vh_release: "Release",
+    vh_hold_s: "14-day withdrawal window: your share sits on the marketplace account until the customer's return right expires.",
+    vh_payouts: "Go to payouts",
+    vo_t: "Orders",
+    vo_s: "Only sub-orders that belong to Noordvlas. One payment from the customer, one parcel per brand.",
+    vo_only: "The export contains only your own sub-orders.",
+    vp_t: "Payouts",
+    vp_s: "Your share per order, after 15% marketplace commission.",
+    vp_avail: "Available",
+    vp_held: "Held",
+    vp_paid: "Paid out (total)",
+    vp_comm: "Commission",
+    vp_order: "Order",
+    vp_date: "Paid on",
+    vp_gross: "Gross",
+    vp_fee: "Commission (15%)",
+    vp_net: "Your share",
+    vp_status: "Status",
+    vp_held_s: "Held until {d}",
+    vp_paid_s: "Paid out",
+    vp_note: "Commission is set per brand by Zand & Zon. Shipping fees go to the brand.",
+    ah_t: "Overview",
+    ah_s: "Today: Friday 7 May 2027, launch day.",
+    ah_k1: "Orders today",
+    ah_k2: "Revenue this week",
+    ah_k3: "Open returns",
+    ah_k4: "Brands pending",
+    ah_chart: "Orders per day (last 7 days)",
+    ah_chart_s: "Demo data. Once the shop is live this chart reads straight from the database.",
+    ah_alerts: "Alerts",
+    ah_a1k: "Certificate",
+    ah_a1: "GOTS for Noordvlas expires in 20 days. Upload the new certificate.",
+    ah_a2k: "Refund",
+    ah_a2: "Refund RTN-2027-00318 of EUR 89.00 awaits confirmation.",
+    ah_a3k: "Payout",
+    ah_a3: "Payout to Noordvlas of EUR 252.45 is scheduled for 14 May 2027.",
+    v_paused: "Paused",
+    v_pending: "Pending",
+    ab_t: "Brands",
+    ab_s: "Per brand: commission, certificates and status. Approve, pause, remove.",
+    ab_brand: "Brand",
+    ab_prods: "Products",
+    ab_comm: "Commission",
+    ab_certs: "Certificates",
+    ab_approve: "Approve",
+    ab_pause: "Pause",
+    ab_resume: "Resume",
+    ao_t: "Orders",
+    ao_s: "All orders, per sub-order. The customer pays once, each brand has its own status and settlement.",
+    ao_order: "Order",
+    ao_brand: "Brand",
+    ao_items: "Items",
+    ao_status: "Status",
+    ao_release: "Release",
+    ao_held: "Held",
+    ao_view: "Settlement",
+    ao_note: "Shipping fees go to the brand, the commission stays with Zand & Zon.",
+    ap_t: "Payouts",
+    ap_s: "Held balance = the sum of all brand shares inside the 14-day window.",
+    ap_hold: "Held balance",
+    ap_hold_s: "Sum of all shares still inside the return window (Noordvlas, Wolveld, Katoen & Co).",
+    ap_sched: "Scheduled",
+    ap_unrouted: "Not routed",
+    ap_next: "Next payouts",
+    ap_route: "Route now",
+    ap_disabled: "Available after the release date",
+    ap_route_s: "The button is locked until the release date. Then the brand share is routed automatically.",
+    acn_t: "Content and campaigns",
+    acn_s: "Without a developer: the brands page, the launch offer and discount codes.",
+    acn_meet: "Meet the brands",
+    acn_title: "Title",
+    acn_text: "Introduction",
+    acn_text_v: "Five brands that work the same way: natural fibres, fair production, no middlemen.",
+    acn_saved: "Saved",
+    acn_offer: "Launch offer",
+    acn_offer_t: "Title",
+    acn_from: "From",
+    acn_until: "Until",
+    acn_codes: "Discount codes",
+    acn_disc: "Discount",
+    acn_uses: "Used",
+    acn_sched: "Scheduled",
+    vo_trk_ph: "Tracking code from PostNL, DHL or bpost",
+    vo_trk_add: "Add tracking code",
   }
 };
 let LANG = 'nl';
@@ -716,7 +1448,7 @@ function setLang(l, save){
   document.querySelectorAll('[data-i18n]').forEach(el => { el.innerHTML = t(el.dataset.i18n); });
   document.querySelectorAll('[data-i18n-ph]').forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
   document.querySelectorAll('.lang button').forEach(b => b.classList.toggle('on', b.dataset.lang === l));
-  buildSteps(); renderShopChrome(); renderCatalog(); renderBasket(); renderCheckout(); renderConfirm(); renderVendor(); renderComp(); renderGate(); renderPolicy(); labelTableCells();
+  buildSteps(); renderShopChrome(); renderPass2(); renderCatalog(); renderBasket(); renderCheckout(); renderConfirm(); renderVendor(); renderComp(); renderGate(); renderPolicy(); labelTableCells();
 }
 document.addEventListener('click', e => {
   const lb = e.target.closest('[data-lang]'); if(lb){ setLang(lb.dataset.lang, true); return; }
@@ -729,9 +1461,9 @@ document.addEventListener('keydown', e => {
 
 /* =============== screens =============== */
 const STEPS = [
-  {grp:() => LANG === 'nl' ? 'Shopper' : 'Shopper', ids:['home','catalog','product','basket','checkout','confirm']},
-  {grp:() => LANG === 'nl' ? 'Merk (dashboard)' : 'Brand (dashboard)', ids:['vendor-products','vendor-product-new']},
-  {grp:() => LANG === 'nl' ? 'Beheer (admin)' : 'Admin', ids:['admin-fibre']},
+  {grp:() => 'Shopper', ids:['home','catalog','search','product','brand','basket','checkout','confirm','account','orders','return','emails']},
+  {grp:() => LANG === 'nl' ? 'Merk (dashboard)' : 'Brand (dashboard)', ids:['vendor-apply','vendor-home','vendor-products','vendor-product-new','vendor-orders','vendor-payouts']},
+  {grp:() => LANG === 'nl' ? 'Beheer (admin)' : 'Admin', ids:['admin-home','admin-fibre','admin-products','admin-brands','admin-orders','admin-payouts','admin-content']},
 ];
 let consentGiven = false;
 function show(id){
@@ -742,7 +1474,7 @@ function show(id){
   history.replaceState(null, '', location.pathname + '?s=' + id);
   window.scrollTo(0, 0);
   const cs = document.getElementById('consent'); if(cs) cs.classList.toggle('on', id === 'home' && !consentGiven);
-  renderBasket(); renderCheckout(); renderGate(); renderPolicy(); labelTableCells();
+  renderBasket(); renderCheckout(); renderGate(); renderPolicy(); renderPass2(); labelTableCells();
 }
 function buildSteps(){
   const bar = document.getElementById('steps');
@@ -751,6 +1483,7 @@ function buildSteps(){
   document.getElementById('s-vendor-products').dataset.title = t('v_products');
   document.getElementById('s-vendor-product-new').dataset.title = t('v_new');
   document.getElementById('s-admin-fibre').dataset.title = t('a_fibre');
+  [['s-vendor-apply','va_t'],['s-vendor-home','vh_t'],['s-admin-products','apd_t'],['s-vendor-orders','v_orders'],['s-vendor-payouts','v_payouts'],['s-admin-home','a_home'],['s-admin-brands','a_brands'],['s-admin-orders','a_orders'],['s-admin-payouts','a_payouts'],['s-admin-content','a_content'],['s-search','se_k'],['s-brand','br_k'],['s-account','ac_t'],['s-orders',null],['s-return',null],['s-emails',null]].forEach(([id, k]) => { document.getElementById(id).dataset.title = k ? t(k) : (LANG === 'nl' ? ({'s-orders':'Bestelling','s-return':'Retour','s-emails':'E-mails'})[id] : ({'s-orders':'Order','s-return':'Return','s-emails':'E-mails'})[id]); });
 }
 
 /* =============== shared chrome: header, footer, sidebar (one template each) =============== */
@@ -766,13 +1499,14 @@ function renderShopChrome(){
     '<img class="wordmark" src="img/wordmark-on-linen.png" alt="Zand & Zon">' +
     '<nav class="main"><a href="#" data-go="catalog" data-i18n="n_dames"></a><a href="#" data-go="catalog" data-i18n="n_heren"></a><a href="#" class="later" data-i18n="n_kids"></a><a href="#" data-go="brand" data-i18n="n_brands"></a></nav>' +
     '<div class="tools"><div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input data-i18n-ph="n_search" data-go="search" data-go-on="enter"></div>' +
+    '<a class="account-link" href="#" data-go="account" aria-label="Account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg><span data-i18n="n_account"></span></a>' +
     '<div class="lang"><button data-lang="nl">NL</button><button data-lang="en">EN</button></div>' +
     '<a href="#" data-go="basket" class="basket-link">' + (LANG === 'nl' ? 'Mandje (' + count + ')' : 'Basket (' + count + ')') + '</a></div></div></header>';
   const footer = '<footer class="shop"><div class="wrap cols">' +
     '<div><img class="wordmark" src="img/wordmark-on-linen.png" alt="Zand & Zon"><p style="margin-top:14px" data-i18n="f_t"></p></div>' +
     '<div><b data-i18n="f_s"></b><br><a href="#" data-go="catalog" data-i18n="n_dames"></a><br><a href="#" data-go="catalog" data-i18n="n_heren"></a><br><a href="#" data-go="brand" data-i18n="n_brands"></a></div>' +
-    '<div><b data-i18n="f_a"></b><br><a href="#" data-go="basket" data-i18n="n_basket"></a><br><span class="small" data-i18n="f_ret"></span></div>' +
-    '<div><b data-i18n="f_l"></b><br><span class="small">GDPR</span><br><span class="small">AVG</span></div></div></footer>';
+    '<div><b data-i18n="f_a"></b><br><a href="#" data-go="account" data-i18n="ac_orders"></a><br><a href="#" data-go="basket" data-i18n="n_basket"></a><br><a href="#" data-go="return" data-i18n="ac_returns"></a><br><span class="small" data-i18n="f_ret"></span></div>' +
+    '<div><b data-i18n="f_l"></b><br><span class="small">GDPR</span><br><span class="small">AVG</span><br><a href="#" data-go="vendor-apply" data-i18n="va_t"></a></div></div></footer>';
   document.querySelectorAll('.screen:not(.dash)').forEach(s => {
     let h = s.querySelector(':scope > header.shop'); if(!h){ h = document.createElement('div'); s.prepend(h); }
     h.outerHTML = header;
@@ -781,7 +1515,7 @@ function renderShopChrome(){
   });
   const side = (who, items) => '<div class="who">' + who + '</div>' + items.map(([go, key]) => '<a href="#" data-go="' + go + '" data-i18n="' + key + '"></a>').join('');
   document.querySelectorAll('aside[data-side="vendor"]').forEach(a => a.innerHTML = side('Noordvlas', [['vendor-products','v_products'],['vendor-orders','v_orders'],['vendor-payouts','v_payouts']]));
-  document.querySelectorAll('aside[data-side="admin"]').forEach(a => a.innerHTML = side(t('a_who'), [['admin-home','a_home'],['admin-fibre','a_fibre'],['admin-brands','a_brands'],['admin-orders','a_orders'],['admin-payouts','a_payouts'],['admin-content','a_content']]));
+  document.querySelectorAll('aside[data-side="admin"]').forEach(a => a.innerHTML = side(t('a_who'), [['admin-home','a_home'],['admin-fibre','a_fibre'],['admin-products','apd_t'],['admin-brands','a_brands'],['admin-orders','a_orders'],['admin-payouts','a_payouts'],['admin-content','a_content']]));
   // re-apply i18n to the freshly injected nodes
   document.querySelectorAll('[data-i18n]').forEach(el => { el.innerHTML = t(el.dataset.i18n); });
   document.querySelectorAll('[data-i18n-ph]').forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
@@ -953,6 +1687,159 @@ document.getElementById('regen-seg').addEventListener('click', e => {
 document.getElementById('policy-apply').onclick = () => { POLICY.regen = PENDING_POLICY; renderPolicy(); renderGate(); document.getElementById('policy-applied').textContent = t('af_applied'); };
 
 /* =============== boot =============== */
+
+/* =============== pass 2: data =============== */
+const BRANDS = [
+  {name:'Noordvlas',   story:'Linnen geweven in Friesland uit Vlaams vlas', certs:['GOTS','OEKO-TEX','EU Flax'], made:'Woven in Friesland, sewn in Drachten', since:2019, commission:15, status:'live',     products:6},
+  {name:'Terre de Lin',story:'Belgisch linnen en hennep werkkleding',        certs:['OEKO-TEX'],             made:'Woven in Kortrijk, sewn in Brugge',   since:2016, commission:15, status:'live',     products:2},
+  {name:'Wolveld',     story:'Merino van Nederlandse schapen, gesponnen in Twente', certs:['RWS'],      made:'Spun in Twente, knit in Almelo',       since:2021, commission:15, status:'live',     products:2},
+  {name:'Katoen & Co', story:'Biologisch katoen basics, genaaid in Porto',  certs:['GOTS'],                  made:'GOTS cotton from Turkey, sewn in Porto', since:2018, commission:15, status:'paused',  products:2},
+  {name:'Zijdevrouw',  story:'Zijde en zijde-katoen mengsels',              certs:['OEKO-TEX'],             made:'Silk from Suzhou, sewn in Antwerp',   since:2022, commission:15, status:'pending',  products:1},
+];
+const ORDERS = [
+  { no:'ZZ-2027-0412', paid:'2027-04-30', delivery:'2027-05-04', parent:'ZZ-2027-0412', items:ORDER.items, commission:0.15, status:{Noordvlas:'shipped', 'Wolveld':'delivered', 'Katoen & Co':'delivered'} },
+  { no:'ZZ-2027-0410', paid:'2027-04-28', delivery:'2027-05-03', parent:'ZZ-2027-0410', items:[{id:'p2', brand:'Noordvlas', price:119, ship:4.95, qty:1}, {id:'p1', brand:'Noordvlas', price:89, ship:0, qty:1}], commission:0.15, status:{Noordvlas:'delivered'} },
+];
+const PARCEL_STATUS = ['received', 'packed', 'shipped', 'delivered'];
+const TRACK = { 'ZZ-2027-0412': {Noordvlas:'3SZZKLV0412A', 'Wolveld':'3SZZKLV0412B', 'Katoen & Co':'3SZZKLV0412C'}, 'ZZ-2027-0410': {Noordvlas:'3SZZKLV0410A'} };
+const PAYOUTS = [
+  { order:'ZZ-2027-0412', date:'2027-04-30', gross:89,  fee:13.35, net:75.65,  release:'2027-05-14', status:'held' },
+  { order:'ZZ-2027-0410', date:'2027-04-28', gross:208, fee:31.20, net:176.80, release:'2027-05-12', status:'held' },
+  { order:'ZZ-2027-0405', date:'2027-04-22', gross:139, fee:20.85, net:118.15, release:'2027-05-06', status:'paid' },
+  { order:'ZZ-2027-0398', date:'2027-04-15', gross:178, fee:26.70, net:151.30, release:'2027-04-29', status:'paid' },
+  { order:'ZZ-2027-0390', date:'2027-04-09', gross:119, fee:17.85, net:101.15, release:'2027-04-23', status:'paid' },
+];
+const PAYOUT_PAID_TOTAL = PAYOUTS.filter(p => p.status === 'paid').reduce((s, p) => s + p.net, 0);  // 370.60
+const RETURN_ITEMS = [{id:'p1', qty:1, price:89, brand:'Noordvlas', delivered:'2027-05-04'}];
+const RETURN_DEMO_TODAY = '2027-05-10';  // demo data: fixed so "days left" is stable in every capture (8 days)
+
+/* =============== pass 2: shopper =============== */
+function productCard(p, extra){ return '<a class="card" href="#" data-go="product"' + (extra || '') + '><div class="ph"><img src="img/' + (IMG[p.id] || IMG.p1) + '" alt="' + t(p.id + '_t') + '" loading="lazy"></div><div class="b">' + p.brand + '</div><div class="t">' + t(p.id + '_t') + '</div><div class="p mono">' + eur(p.price) + '</div><span class="fibre' + (p.g ? ' g' : '') + '">' + p.fibre + '</span></a>'; }
+function renderSearch(){
+  const g = document.getElementById('search-products'); if(!g) return;
+  g.innerHTML = CATALOG.filter(p => p.fibre.indexOf('linnen') > -1).concat(CATALOG.filter(p => p.fibre.indexOf('linnen') === -1)).map(p => productCard(p)).join('');
+  document.getElementById('search-brands').innerHTML = BRANDS.filter(b => b.name === 'Noordvlas' || b.name === 'Terre de Lin').map(b => '<a class="brand" href="#" data-go="brand"><img src="img/cat-men.webp" alt=""><b>' + b.name + '</b><span>' + (LANG === 'nl' ? b.story : b.story) + '</span></a>').join('');
+  document.getElementById('search-fibres').innerHTML = '<a class="fibre-tile" href="#" data-go="catalog"><b>Linnen / Linen</b><span>' + (LANG === 'nl' ? '6 producten' : '6 products') + '</span></a>';
+}
+function renderBrand(){
+  const g = document.getElementById('brand-grid'); if(!g) return;
+  g.innerHTML = CATALOG.filter(p => p.brand === 'Noordvlas').concat(CATALOG.filter(p => p.brand !== 'Noordvlas').slice(0, 2)).map(p => productCard(p)).join('');
+}
+function statusPill(st){ const cls = st === 'delivered' ? 'ok' : st === 'shipped' ? 'ok' : 'warn'; return '<span class="pill ' + cls + '">' + t('st_' + st) + '</span>'; }
+function renderOrderCard(el, o, who){
+  if(!el) return;
+  const s = split(o);
+  const parcels = s.groups.map(g => {
+    const st = o.status[g.brand] || 'received';
+    const trk = (TRACK[o.no] || {})[g.brand];
+    return '<div style="display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)">' +
+      '<div><b>' + g.brand + '</b> <span class="small">· ' + t('shipped_by') + ' ' + g.brand + '</span><div class="small">' + g.items.map(i => t(i.id + '_t') + ' × ' + i.qty).join(', ') + '</div>' +
+      (trk && st !== 'received' && st !== 'packed' ? '<div class="small mono">' + t('tracking') + ' ' + trk + '</div>' : '') + '</div>' + statusPill(st) + '</div>';
+  }).join('');
+  el.innerHTML = '<div class="oc-head"><b>' + o.no + '</b><span class="small">' + t('placed') + ' ' + fmtDate(o.paid) + ' · ' + eur(s.total) + '</span></div>' + parcels +
+    '<div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap"><a class="btn sm" href="#" data-go="orders">' + t('ac_view') + '</a>' + (Object.values(o.status).includes('delivered') ? '<a class="btn sm o" href="#" data-go="return">' + t('or_return') + '</a>' : '') + '</div>';
+}
+function fmtDate(iso, opts){ const d = new Date(iso + 'T00:00:00Z'); return d.toLocaleDateString(LANG === 'nl' ? 'nl-NL' : 'en-GB', opts || {weekday:'short', day:'numeric', month:'long', year:'numeric', timeZone:'UTC'}); }
+function renderAccount(){ renderOrderCard(document.getElementById('ac-order-1'), ORDERS[0], 'buyer'); renderOrderCard(document.getElementById('ac-order-2'), ORDERS[1], 'buyer'); }
+function renderOrders(){
+  const el = document.getElementById('orders-timeline'); if(!el) return;
+  const o = ORDERS[0]; const s = split(o);
+  el.innerHTML = s.groups.map(g => {
+    const st = o.status[g.brand]; const idx = PARCEL_STATUS.indexOf(st); const trk = (TRACK[o.no] || {})[g.brand];
+    const steps = PARCEL_STATUS.map((k, i) => '<li class="' + (i < idx ? 'done' : i === idx ? 'now' : '') + '"><b>' + t('st_' + k) + '</b><span>' + (i === idx ? (k === 'delivered' ? fmtDate(o.delivery) : k === 'shipped' ? fmtDate(o.paid) : '') : (k === 'received' ? fmtDate(o.paid) : '')) + '</span></li>').join('');
+    return '<div class="fieldset"><h3>' + g.brand + ' <span class="small">· ' + g.items.map(i => t(i.id + '_t')).join(', ') + '</span>' + statusPill(st) + '</h3><ul class="tl">' + steps + '</ul>' + (trk && idx >= 2 ? '<p class="small mono">' + t('tracking') + ' ' + trk + ' <a href="#" data-go="orders">↗</a></p>' : '') + '</div>';
+  }).join('');
+  const sum = document.getElementById('or-sum'); if(sum) sum.innerHTML = '<tr><td>' + t('bk_sub') + '</td><td class="mono">' + eur(s.subtotal) + '</td></tr><tr><td>' + t('bk_ship_p', {n:s.groups.length}) + '</td><td class="mono">' + eur(s.shipping) + '</td></tr><tr class="tot"><td>' + t('tot') + '</td><td class="mono">' + eur(s.total) + '</td></tr>';
+}
+function renderReturn(){
+  const el = document.getElementById('return-items'); if(!el) return;
+  el.innerHTML = RETURN_ITEMS.map(r => '<label class="chk" style="align-items:flex-start;padding:8px;border:1px solid var(--line);border-radius:6px;margin-bottom:8px"><input type="checkbox" checked style="margin-top:4px"><img src="img/' + IMG[r.id] + '" alt="" style="width:44px;height:56px;object-fit:cover;border-radius:4px"><span><b>' + t(r.id + '_t') + '</b><br><span class="small">' + r.brand + ' · ' + eur(r.price) + ' · ' + t('rt_delivered') + ' ' + fmtDate(r.delivered) + '</span></span></label>').join('');
+  const left = withdrawalDaysLeft(RETURN_ITEMS[0].delivered, RETURN_DEMO_TODAY);
+  const gate = document.getElementById('return-gate'), msg = document.getElementById('return-gate-msg');
+  if(gate){ gate.classList.toggle('ok', left > 0); gate.classList.toggle('bad', left <= 0); }
+  if(msg) msg.innerHTML = left > 0 ? t('rt_left', {n:left, end:fmtDate(holdDates(RETURN_ITEMS[0].delivered, 14))}) : t('rt_closed');
+  const btn = document.getElementById('return-submit'); if(btn) btn.disabled = left <= 0;
+}
+function renderEmails(){
+  const el = document.getElementById('emails'); if(!el) return;
+  const o = ORDERS[0]; const s = split(o);
+  const mails = [
+    {k:'em_1', body: t('em_1b', {no:o.no, total:eur(s.total)}) + '<img src="img/p-duin-shirt.webp" alt=""><p>' + t('em_1c', {n:s.groups.length}) + '</p><div class="p-btn">' + t('em_view') + '</div>'},
+    {k:'em_2', body: t('em_2b', {brand:'Noordvlas', trk:TRACK[o.no].Noordvlas}) + '<img src="img/p-duin-shirt.webp" alt=""><p>' + t('em_2c') + '</p><div class="p-btn">' + t('em_track') + '</div>'},
+    {k:'em_3', body: t('em_3b', {no:'RTN-2027-00318'}) + '<p>' + t('em_3c', {days:7}) + '</p><div class="p-btn">' + t('em_rlabel') + '</div>'},
+  ];
+  el.innerHTML = mails.map(m => '<div class="phone"><div class="p-top"><span>' + t('em_from') + '</span><span>09:12</span></div><div class="p-body"><h4>' + t(m.k) + '</h4>' + m.body + '</div></div>').join('');
+}
+
+/* =============== pass 2: dashboards =============== */
+function renderVendorHome(){
+  const el = document.getElementById('vh-orders'); if(!el) return;
+  const rows = [
+    {no:'ZZ-2027-0412', cust:'Sanne de Vries', items:'p1 × 1', st:'shipped'},
+    {no:'ZZ-2027-0411', cust:'L. Peeters', items:'p2 × 1', st:'packed'},
+    {no:'ZZ-2027-0410', cust:'M. Bakker', items:'p2 × 1, p1 × 1', st:'delivered'},
+  ];
+  el.innerHTML = '<thead><tr><th>' + t('ao_order') + '</th><th>' + t('vh_cust') + '</th><th>' + t('ao_items') + '</th><th>' + t('v_status') + '</th></tr></thead><tbody>' + rows.map(r => '<tr><td class="mono">' + r.no + '</td><td>' + r.cust + '</td><td>' + r.items.replace(/p(\d)/g, (m, d) => t('p' + d + '_t')) + '</td><td>' + statusPill(r.st) + '</td></tr>').join('') + '</tbody>';
+}
+function renderVendorOrders(){
+  renderOrderCard(document.getElementById('vo-order-1'), Object.assign({}, ORDERS[0], {items:[{id:'p1', brand:'Noordvlas', price:89, ship:4.95, qty:1}], status:{Noordvlas:'shipped'}}), 'vendor');
+  renderOrderCard(document.getElementById('vo-order-2'), Object.assign({}, ORDERS[1], {status:{Noordvlas:'delivered'}}), 'vendor');
+  // add a tracking input to the open sub-order only
+  const open = document.getElementById('vo-order-1'); if(open && !open.querySelector('.trk')){
+    const box = document.createElement('div'); box.className = 'trk'; box.style.cssText = 'display:flex;gap:10px;margin-top:12px;flex-wrap:wrap';
+    box.innerHTML = '<input data-i18n-ph="vo_trk_ph" id="vo-trk" style="flex:1;min-width:200px"><button class="btn sm" data-i18n="vo_trk_add"></button>';
+    open.append(box);
+    box.querySelector('button').onclick = () => { const v = document.getElementById('vo-trk').value.trim(); if(v){ TRACK['ZZ-2027-0412'].Noordvlas = v; open.classList.add('flash'); setTimeout(() => open.classList.remove('flash'), 800); } };
+    open.querySelector('input').placeholder = t('vo_trk_ph'); box.querySelector('button').textContent = t('vo_trk_add');
+  }
+}
+function renderVendorPayouts(){
+  const el = document.getElementById('vp-table'); if(!el) return;
+  el.innerHTML = PAYOUTS.map(p => '<tr><td class="mono">' + p.order + '</td><td>' + fmtDate(p.date, {day:'numeric', month:'short', year:'numeric'}) + '</td><td class="mono">' + eur(p.gross) + '</td><td class="mono">−' + eur(p.fee) + '</td><td class="mono"><b>' + eur(p.net) + '</b></td><td>' + (p.status === 'held' ? '<span class="pill warn">' + t('vp_held_s', {d:fmtDate(p.release)}) + '</span>' : '<span class="pill ok">' + t('vp_paid_s') + '</span>') + '</td></tr>').join('');
+}
+function renderAdminHome(){
+  const el = document.getElementById('ah-chart'); if(!el) return;
+  const bars = [42, 58, 51, 66, 74, 61, 95];  // demo data: orders per day, last 7 days
+  el.innerHTML = bars.map((v, i) => '<div style="height:' + v + '%" class="' + (i === 6 ? 'hot' : '') + '"><span>' + fmtDate('2027-05-' + (4 + i), {weekday:'short'}) + '</span></div>').join('');
+}
+function renderAdminBrands(){
+  const el = document.getElementById('ab-table'); if(!el) return;
+  el.innerHTML = BRANDS.map(b => '<tr' + (b.status === 'pending' ? ' class="blocked"' : '') + '><td><b>' + b.name + '</b></td><td class="mono">' + b.products + '</td><td class="mono">' + b.commission + '%</td><td class="small">' + b.certs.join(', ') + '</td><td><span class="pill ' + (b.status === 'live' ? 'ok' : b.status === 'pending' ? 'warn' : '') + '">' + t('v_' + b.status) + '</span></td><td>' + (b.status === 'pending' ? '<button class="btn sm">' + t('ab_approve') + '</button>' : '<button class="btn sm o">' + t('ab_' + (b.status === 'live' ? 'pause' : 'resume')) + '</button>') + '</td></tr>').join('');
+}
+function renderAdminOrders(){
+  const el = document.getElementById('ao-table'); if(!el) return;
+  const rows = []; ORDERS.forEach(o => split(o).groups.forEach(g => rows.push({no:o.no, brand:g.brand, items:g.items.length, held:round2(g.items.reduce((s, i) => s + i.price * i.qty, 0) * (1 - o.commission)), release:holdDates(o.paid, 14), st:o.status[g.brand]})));
+  el.innerHTML = rows.map(r => '<tr><td class="mono">' + r.no + '</td><td>' + r.brand + '</td><td class="mono">' + r.items + '</td><td class="mono">' + eur(r.held) + '</td><td><span class="pill warn">' + t('ao_held') + '</span></td><td>' + fmtDate(r.release, {day:'numeric', month:'long'}) + '</td><td><a class="btn sm o" href="#" data-go="admin-payouts">' + t('ao_view') + '</a></td></tr>').join('');
+}
+function renderAdminPayouts(){
+  const el = document.getElementById('ap-table'); if(!el) return;
+  const rows = []; let total = 0;
+  ORDERS.forEach(o => split(o).shares.forEach(s => { const release = holdDates(o.paid, 14); rows.push({order:o.no, brand:s.brand, net:s.held, release}); total += s.held; }));
+  el.innerHTML = rows.map(r => '<tr><td><b>' + r.brand + '</b> <span class="small mono">' + r.order + '</span></td><td class="mono">' + eur(r.net) + '</td><td>' + fmtDate(r.release, {day:'numeric', month:'long'}) + '</td><td><button class="btn sm" disabled title="' + t('ap_disabled') + '">' + t('ap_route') + '</button></td></tr>').join('');
+  const big = document.querySelector('#s-admin-payouts .big'); if(big) big.textContent = eur(round2(total));
+}
+function renderAdminContent(){
+  const ta = document.getElementById('cn-text'); if(ta && !ta.dataset.typed) ta.value = t('acn_text_v');
+  if(ta && !ta.oninput) ta.oninput = () => { ta.dataset.typed = '1'; };
+  const save = document.getElementById('cn-save'); if(save && !save.onclick){ save.onclick = () => { document.getElementById('cn-saved').textContent = t('acn_saved'); }; }
+}
+
+function renderVendorApply(){
+  const ta = document.querySelector('#s-vendor-apply textarea[data-i18n-val]'); if(ta && !ta.value) ta.value = t('va_desc_v');
+  const d = document.getElementById('va-drop'); if(d && !d.onclick) d.onclick = e => { if(e.target.closest('.add')){ const f = document.createElement('div'); f.className = 'file'; f.innerHTML = '<span class="pill ok">RWS</span> noordvlas-rws-2027.pdf <span class="small">· 0,6 MB</span>'; d.querySelector('.add').before(f); } };
+  const s = document.getElementById('va-submit'); if(s && !s.onclick) s.onclick = () => { document.getElementById('va-done').textContent = t('va_done'); };
+}
+function renderAdminProducts(){
+  const el = document.getElementById('apd-table'); if(!el) return;
+  const rows = [
+    {id:'p8', brand:'Zijdevrouw', f:'60% lyocell, 40% katoen', res:'review', fb:'lyocell', act:'apd_approve', act2:'apd_block_fibre'},
+    {id:'p7', brand:'Katoen & Co', f:'97% katoen, 3% elastaan', res:'blocked', fb:'elastaan', act:'apd_keep', act2:null},
+    {id:'p6', brand:'Terre de Lin', f:'55% hennep, 45% katoen', res:'pass', fb:null, act:'apd_approve', act2:null},
+  ];
+  el.innerHTML = rows.map(r => '<tr' + (r.res === 'blocked' ? ' class="blocked"' : '') + '><td>' + t(r.id + '_t') + '</td><td>' + r.brand + '</td><td>' + r.f + '</td><td><span class="pill ' + (r.res === 'pass' ? 'ok' : r.res === 'blocked' ? 'bad' : 'warn') + '">' + t(r.res === 'pass' ? 'v_pass' : 'v_' + r.res) + '</span>' + (r.fb ? '<div class="small">' + r.fb + '</div>' : '') + '</td><td>' + (r.res === 'blocked' ? '<span class="small">' + t(r.act) + '</span>' : '<button class="btn sm">' + t(r.act) + '</button>' + (r.act2 ? ' <button class="btn sm o" onclick="show(\'admin-fibre\')">' + t(r.act2) + '</button>' : '')) + '</td></tr>').join('');
+}
+function renderPass2(){ renderVendorApply(); renderAdminProducts(); renderSearch(); renderBrand(); renderAccount(); renderOrders(); renderReturn(); renderEmails(); renderVendorHome(); renderVendorOrders(); renderVendorPayouts(); renderAdminHome(); renderAdminBrands(); renderAdminOrders(); renderAdminPayouts(); renderAdminContent(); }
+
 setLang(resolveLang(), false);
 const params = new URLSearchParams(location.search);
 if(params.get('test') === '1') runTests(); else show(params.get('s') || 'home');
