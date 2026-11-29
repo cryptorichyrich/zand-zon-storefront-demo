@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zand &amp; Zon | Storefront demo (demo data)</title>
+<link rel="icon" href="img/mark-on-linen.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --forest:#1F2A24; --linen:#F4F0E8; --gold:#C9A46A;
+  --sand:#E4E0D4; --dune:#B9B2A0; --clay:#D9C9B0;
+  --brick:#A4321F; --ink-60:rgba(31,42,36,.62); --ink-40:rgba(31,42,36,.4); --line:rgba(31,42,36,.14);
+  --serif:'Cormorant Garamond',Georgia,serif; --sans:'Inter',system-ui,sans-serif;
+  --max:1280px; --gutter:24px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto}
+body{margin:0;background:var(--linen);color:var(--forest);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,4.6vw,56px);letter-spacing:.005em}
+h2{font-size:clamp(26px,3vw,38px)}
+h3{font-size:22px}
+.small{font-size:14px;color:var(--ink-60)}
+.mono{font-variant-numeric:tabular-nums}
+
+/* step bar (demo navigation; not part of the shop) */
+#steps{position:sticky;top:0;z-index:50;background:var(--forest);color:var(--linen);display:flex;gap:4px;overflow-x:auto;padding:8px 12px;font:12px/1 var(--sans);scrollbar-width:none}
+#steps::-webkit-scrollbar{display:none}
+#steps button{background:transparent;color:rgba(244,240,232,.65);border:0;padding:8px 10px;white-space:nowrap;border-radius:2px}
+#steps button.on{background:var(--linen);color:var(--forest)}
+#steps .grp{color:var(--gold);padding:8px 8px 8px 14px;white-space:nowrap}
+
+/* demo label */
+#demo{position:fixed;left:12px;bottom:12px;z-index:60;background:var(--forest);color:var(--gold);font:11px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;padding:7px 10px;border-radius:2px;pointer-events:none}
+
+/* screens */
+.screen{display:none;min-height:100vh;padding-top:40px}
+.screen.on{display:block}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gutter)}
+
+/* header */
+header.shop{border-bottom:1px solid var(--line);background:var(--linen)}
+header.shop .wrap{display:flex;align-items:center;gap:32px;height:72px}
+header.shop img.wordmark{height:22px;width:auto}
+nav.main{display:flex;gap:24px;font-size:14px}
+nav.main a{text-decoration:none;padding:6px 0;border-bottom:1px solid transparent}
+nav.main a:hover,nav.main a.act{border-bottom-color:var(--gold)}
+nav.main .later{color:var(--ink-40)}
+header.shop .tools{margin-left:auto;display:flex;align-items:center;gap:16px;font-size:14px}
+header.shop .tools a{text-decoration:none}
+.lang{display:flex;border:1px solid var(--line);border-radius:2px;overflow:hidden}
+.lang button{background:transparent;border:0;padding:6px 10px;font-size:12px;color:var(--ink-60)}
+.lang button.on{background:var(--forest);color:var(--linen)}
+.search{flex:1;max-width:360px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding:6px 0}
+.search input{border:0;background:transparent;font:14px var(--sans);color:var(--forest);width:100%;outline:none}
+.search svg{width:16px;height:16px;stroke:var(--ink-60);fill:none;stroke-width:1.6}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--forest);color:var(--linen);border:1px solid var(--forest);padding:14px 26px;border-radius:2px;font-size:14px;font-weight:500;text-decoration:none;letter-spacing:.02em}
+.btn:hover{background:#2a382f}
+.btn.o{background:transparent;color:var(--forest)}
+.btn.o:hover{background:rgba(31,42,36,.06)}
+.btn.gold{background:var(--gold);color:var(--forest);border-color:var(--gold)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn.sm{padding:9px 14px;font-size:13px}
+
+/* badges */
+.fibre{display:inline-block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--forest);padding:3px 7px;border-radius:2px}
+.fibre.g{border-color:var(--gold)}
+.ok,.warn,.bad{font-size:13px;font-weight:500;display:inline-flex;align-items:center;gap:6px}
+.ok{color:var(--forest)}.warn{color:#8a6a1f}.bad{color:var(--brick)}
+.dot{width:8px;height:8px;border-radius:50%;background:currentColor;display:inline-block}
+
+/* HOME */
+.hero{position:relative;min-height:72vh;display:flex;align-items:flex-end;color:var(--linen);overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(31,42,36,.10) 0%,rgba(31,42,36,.45) 40%,rgba(31,42,36,.86) 100%)}
+.hero .wrap{position:relative;z-index:1;padding-top:120px;padding-bottom:64px;width:100%}
+.hero .eyebrow{color:rgba(244,240,232,.9);max-width:60ch;font-size:13px}
+.hero h1{max-width:18ch}
+.hero .lead{max-width:46ch}
+.hero p.lead{max-width:34ch;font-size:18px;margin:16px 0 28px;color:rgba(244,240,232,.92)}
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:var(--gutter);padding:80px 0}
+.cat{position:relative;aspect-ratio:16/10;overflow:hidden;color:var(--linen);display:block}
+.cat img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;transition:transform .6s ease}
+.cat:hover img{transform:scale(1.03)}
+.cat h3{position:absolute;left:28px;bottom:24px;z-index:1;margin:0;font-family:var(--serif);font-weight:500;font-size:28px;line-height:1.1}
+.cat .sub{position:absolute;left:28px;bottom:60px;z-index:1;margin:0 0 6px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:rgba(244,240,232,.85)}
+.cat::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(31,42,36,0) 45%,rgba(31,42,36,.72))}
+.cat h3{position:absolute;left:24px;bottom:20px;z-index:1;font-size:28px}
+section{padding:72px 0}
+section.tint{background:var(--sand)}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-60);margin:0 0 12px}
+.brands{display:grid;grid-template-columns:repeat(5,1fr);gap:var(--gutter)}
+.brand{border-top:1px solid var(--forest);padding-top:16px}
+.brand b{display:block;font-family:var(--serif);font-weight:500;font-size:20px;margin-bottom:6px}
+.fibres{display:flex;flex-wrap:wrap;gap:12px 28px;font-family:var(--serif);font-size:26px}
+.fibres span{border-bottom:1px solid transparent;cursor:pointer}
+.fibres span:hover{border-bottom-color:var(--gold)}
+.offer{display:grid;grid-template-columns:2fr 1fr;gap:var(--gutter);align-items:end}
+.offer .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+
+/* CATALOG */
+.cat-head{padding:48px 0 24px}
+.cat-head h1{font-size:clamp(30px,3.4vw,44px)}
+.cat-body{display:grid;grid-template-columns:240px 1fr;gap:48px;padding-bottom:80px}
+.filters{font-size:14px}
+.filters .fg{border-top:1px solid var(--line);padding:16px 0}
+.filters h4{margin:0 0 10px;font:600 12px var(--sans);letter-spacing:.1em;text-transform:uppercase}
+.filters label{display:flex;align-items:center;gap:10px;padding:5px 0;color:var(--ink-60)}
+.filters label input{accent-color:var(--forest)}
+.filters .n{margin-left:auto;font-size:12px;color:var(--ink-40)}
+.toolbar{display:flex;align-items:center;gap:16px;margin-bottom:20px;font-size:14px}
+.toolbar select{font:14px var(--sans);background:transparent;border:1px solid var(--line);padding:8px 10px;border-radius:2px;color:var(--forest)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px 20px}
+.card{display:block;text-decoration:none}
+.card .ph{aspect-ratio:3/4;overflow:hidden;background:var(--sand)}
+.card img{width:100%;height:100%;object-fit:cover}
+.card .b{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-60);margin:12px 0 2px}
+.card .t{font-family:var(--serif);font-size:19px}
+.card .p{font-size:14px;margin-top:4px}
+.card .fibre{margin-top:8px}
+
+/* PRODUCT */
+.pdp{display:grid;grid-template-columns:1.2fr 1fr;gap:56px;padding:48px 0 80px}
+.pdp .gal{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pdp .gal img:first-child{grid-row:span 2}
+.pdp .gal .ph{background:var(--sand);aspect-ratio:3/4;overflow:hidden}
+.pdp .gal .ph img{width:100%;height:100%;object-fit:cover}
+.pdp .brandline{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-60)}
+.pdp h1{font-size:clamp(30px,3vw,42px);margin:8px 0 10px}
+.pdp .price{font-size:22px;margin:6px 0 24px}
+.pdp .sizes{display:flex;gap:8px;margin:12px 0 4px}
+.pdp .sizes button{width:46px;height:46px;border:1px solid var(--line);background:transparent;border-radius:2px;font-size:14px}
+.pdp .sizes button.on{border-color:var(--forest);background:var(--forest);color:var(--linen)}
+.pdp .sizes button[disabled]{color:var(--ink-40);text-decoration:line-through}
+.mat{border:1px solid var(--forest);padding:24px;margin:28px 0;background:rgba(244,240,232,.6)}
+.mat h3{font-size:20px;margin-bottom:10px}
+.mat table{width:100%;border-collapse:collapse;font-size:14px}
+.mat td{padding:6px 0;border-top:1px solid var(--line);vertical-align:top}
+.mat td:last-child{text-align:right}
+.mat .pct{font-weight:600}
+.certs{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 0}
+.cert{font-size:12px;border:1px solid var(--gold);padding:4px 8px;border-radius:2px;color:var(--ink-60)}
+.fit{display:flex;gap:16px;font-size:13px;color:var(--ink-60);margin:20px 0;padding:14px;border:1px dashed var(--line)}
+.ship{font-size:14px;color:var(--ink-60);margin:18px 0 24px;padding-left:12px;border-left:2px solid var(--gold)}
+.fitbar{display:flex;height:8px;background:var(--sand);border-radius:4px;overflow:hidden;margin:8px 0 4px}
+.fitbar i{display:block;height:100%}
+
+/* BASKET / CHECKOUT */
+.crud{display:grid;grid-template-columns:1.4fr 1fr;gap:56px;padding:48px 0 80px;align-items:start}
+.line{display:grid;grid-template-columns:96px 1fr auto;gap:20px;padding:20px 0;border-top:1px solid var(--line)}
+.line img{width:96px;aspect-ratio:3/4;object-fit:cover;background:var(--sand)}
+.line .t{font-family:var(--serif);font-size:19px}
+.line .qty{display:inline-flex;align-items:center;border:1px solid var(--line);margin-top:10px}
+.line .qty button{width:30px;height:30px;border:0;background:transparent}
+.line .qty span{width:28px;text-align:center;font-size:14px}
+.grpship{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-60);padding:28px 0 6px}
+.grpship:first-child{padding-top:0}
+.summary{border:1px solid var(--forest);padding:24px;position:sticky;top:56px;background:#fff}
+.summary .pm-h{font-size:18px;margin:22px 0 10px}
+.summary .paym{margin:0 0 18px}
+.summary .paym label.row{grid-template-columns:18px 40px 1fr auto;gap:10px;padding:10px 12px}
+.summary .paym .gt{padding:10px 12px 4px}
+.summary .paym .banklist{padding:0 12px 12px}
+.summary .btn{width:100%;justify-content:center;margin-top:4px}
+.summary h3{font-size:22px;margin-bottom:18px}
+.summary table{width:100%;border-collapse:collapse;font-size:14px}
+.summary td{padding:7px 0;border-top:1px solid var(--line)}
+.summary td:last-child{text-align:right}
+.summary tr.tot td{border-top:1px solid var(--forest);font-weight:600;font-size:16px;padding-top:12px}
+.summary .btn{width:100%;margin-top:20px}
+.summary .note{font-size:13px;color:var(--ink-60);margin:14px 0 0}
+form .f{margin-bottom:16px}
+form label{display:block;font-size:13px;color:var(--ink-60);margin-bottom:6px}
+form input,form select{width:100%;font:15px var(--sans);padding:12px 12px;border:1px solid var(--line);background:#fff;border-radius:2px;color:var(--forest)}
+form .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.paym{border:1px solid var(--line);background:#fff}
+.paym .grp{padding:8px 0;border-bottom:1px solid var(--line)}
+.paym .grp:last-child{border-bottom:0}
+.paym .gt{font:600 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-60);padding:10px 18px 4px}
+.paym label.row{display:grid;grid-template-columns:20px 48px 1fr auto;align-items:center;gap:14px;padding:12px 18px;margin:0;cursor:pointer;border-top:1px solid var(--line)}
+.paym label.row:first-of-type{border-top:0}
+.paym label.row.on{background:rgba(201,164,106,.12);box-shadow:inset 3px 0 0 var(--forest)}
+.paym input{display:none}
+.paym .radio{width:18px;height:18px;border:1px solid var(--ink-40);border-radius:50%;position:relative}
+.paym label.on .radio{border-color:var(--forest)}
+.paym label.on .radio::after{content:"";position:absolute;inset:4px;background:var(--forest);border-radius:50%}
+.paym .logo{width:48px;height:36px;border:1px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:center;font:600 10px var(--sans);letter-spacing:.02em;color:var(--forest)}
+.paym .nm{font-size:14px}
+.paym .nm small{display:block;font-size:12px;color:var(--ink-60)}
+.paym .fee{font-size:13px;color:var(--ink-60)}
+.banklist{padding:0 18px 14px;display:none}
+.banklist.on{display:block}
+.banklist select{width:100%}
+
+/* CONFIRM */
+.confirm{padding:72px 0 96px;max-width:820px;margin:0 auto}
+.confirm .tick{width:48px;height:48px;border:1px solid var(--forest);border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:24px;font-size:22px}
+.parcel{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:32px 0}
+.parcel .pc{border:1px solid var(--line);padding:20px}
+.parcel .pc b{font-family:var(--serif);font-weight:500;font-size:20px;display:block;margin-bottom:8px}
+.parcel .pc .st{font-size:13px;color:var(--ink-60);margin-top:10px}
+
+/* DASHBOARDS (vendor + admin) */
+body.dash header.shop .wrap{height:60px}
+.screen.dash.on{display:grid;grid-template-columns:220px minmax(0,1fr);gap:0;min-height:calc(100vh - 40px)}
+.dash aside,.dash main{min-width:0}
+.dash aside{border-right:1px solid var(--line);padding:24px 16px;font-size:14px}
+.dash aside a{display:block;text-decoration:none;padding:9px 12px;border-radius:2px;color:var(--ink-60)}
+.dash aside a.act{background:var(--forest);color:var(--linen)}
+.dash aside .who{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-60);padding:0 12px 10px}
+.dash main{padding:32px 40px 80px}
+.dash h1{font-size:32px;margin-bottom:6px}
+.dash .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:28px 0}
+.kpi{border:1px solid var(--line);padding:18px}
+.kpi .l{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-60)}
+.kpi .v{font-family:var(--serif);font-size:30px;margin-top:6px}
+.kpi .s{font-size:13px;color:var(--ink-60);margin-top:2px}
+table.data{width:100%;border-collapse:collapse;font-size:14px;background:#fff;border:1px solid var(--line)}
+table.data th{text-align:left;font:600 12px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-60);padding:12px 14px;border-bottom:1px solid var(--line);background:rgba(228,224,212,.4)}
+table.data td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+table.data tr.blocked td{background:rgba(164,50,31,.05)}
+table.data tr:last-child td{border-bottom:0}
+.pill{font-size:12px;padding:3px 8px;border-radius:2px;border:1px solid currentColor}
+.pill.ok{color:var(--forest)}.pill.warn{color:#8a6a1f}.pill.bad{color:var(--brick)}.pill.hold{color:#8a6a1f}
+.composer{display:grid;grid-template-columns:1fr 1fr;gap:28px;padding:48px 0 80px}
+.fieldset{border:1px solid var(--line);background:#fff;padding:24px;margin-bottom:20px}
+.fieldset h3{font-size:20px;margin-bottom:14px}
+.compo{display:grid;grid-template-columns:1fr 100px;gap:10px;align-items:center;margin-bottom:10px;font-size:14px}
+.compo input{width:100%;font:15px var(--sans);padding:10px;border:1px solid var(--line);border-radius:2px}
+.compo .sum{font-size:13px;color:var(--ink-60);margin-top:6px}
+.gate{border-left:3px solid var(--line);padding:14px 18px;margin-top:16px;font-size:14px}
+.gate.ok{border-left-color:var(--forest);background:rgba(31,42,36,.04)}
+.gate.warn{border-left-color:var(--gold);background:rgba(201,164,106,.12)}
+.gate.bad{border-left-color:var(--brick);background:rgba(164,50,31,.06)}
+.policy{display:grid;grid-template-columns:1fr 1fr;gap:32px;padding:48px 0 80px}
+.policy table.data td:first-child{font-weight:500}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:2px;overflow:hidden}
+.seg button{background:#fff;border:0;padding:9px 14px;font-size:13px;color:var(--ink-60)}
+.seg button.on{background:var(--forest);color:var(--linen)}
+.impact{border:1px solid var(--forest);padding:24px;margin-top:24px;background:rgba(244,240,232,.7)}
+.impact h3{font-size:20px;margin-bottom:8px}
+.impact .big{font-family:var(--serif);font-size:34px;line-height:1.1}
+.impact p{font-size:14px;color:var(--ink-60);margin:8px 0 0}
+.steps4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:28px 0}
+.steps4 .s{border-top:2px solid var(--gold);padding-top:12px;font-size:14px}
+.steps4 .s b{display:block;font-family:var(--serif);font-size:20px;font-weight:500;margin-bottom:4px}
+.steps4 .s span{color:var(--ink-60)}
+
+/* consent */
+#consent{position:fixed;inset:auto 24px 24px;z-index:70;max-width:520px;background:#fff;border:1px solid var(--forest);padding:24px;box-shadow:0 10px 40px rgba(31,42,36,.25);display:none}
+#consent.on{display:block}
+#consent h3{font-size:20px;margin-bottom:8px}
+#consent p{font-size:14px;color:var(--ink-60);margin:0 0 18px}
+#consent .btns{display:flex;gap:10px;flex-wrap:wrap}
+footer.shop{border-top:1px solid var(--line);padding:48px 0 80px;font-size:14px;color:var(--ink-60)}
+footer.shop .cols{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px}
+footer.shop b{color:var(--forest);font-weight:500}
+
+/* responsive */
+@media (max-width:980px){
+  nav.main{display:none}
+  header.shop .tools .search{display:none}
+  header.shop .wrap{gap:14px}
+  header.shop img.wordmark{height:18px;max-width:150px;object-fit:contain;object-position:left}
+  header.shop .tools{gap:10px}
+  header.shop .basket-link{white-space:nowrap;font-size:13px}
+  .lang button{padding:5px 8px}
+  .cats{grid-template-columns:1fr;padding:56px 0}
+  .brands{grid-template-columns:1fr 1fr}
+  .hero{min-height:62vh}
+  .hero .wrap{padding-top:24px;padding-bottom:36px}
+  .hero .eyebrow{font-weight:700;font-size:12px;color:#fff;text-shadow:0 1px 8px rgba(31,42,36,.7)}
+  .hero h1,.hero .lead{text-shadow:0 1px 8px rgba(31,42,36,.45)}
+  .offer{grid-template-columns:1fr}
+  .cat-body{grid-template-columns:1fr}
+  .filters{display:none}
+  .grid{grid-template-columns:1fr 1fr}
+  .pdp{grid-template-columns:1fr;gap:32px}
+  .crud{grid-template-columns:1fr}
+  .summary{position:static}
+  .parcel{grid-template-columns:1fr}
+  .screen.dash.on{grid-template-columns:minmax(0,1fr)}
+  .dash aside{display:flex;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);padding:12px}
+  .dash aside .who{display:none}
+  .dash aside a{white-space:nowrap}
+  .dash main table.data{display:block;border:0;background:transparent}
+  .dash main table.data thead{display:none}
+  .dash main table.data tbody{display:block}
+  .dash main table.data tr{display:block;background:#fff;border:1px solid var(--line);margin-bottom:12px;padding:6px 14px}
+  .dash main table.data tr.blocked{border-left:3px solid var(--brick)}
+  .dash main table.data td{display:grid;grid-template-columns:110px 1fr;gap:10px;border-bottom:1px solid var(--line);padding:10px 0;word-break:break-word}
+  .dash main table.data td:last-child{border-bottom:0}
+  .dash main table.data td:nth-last-child(-n+2){grid-template-columns:1fr;gap:6px}
+  .dash main table.data td .small{margin-top:6px}
+  .dash main table.data td::before{content:attr(data-l);font:600 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-60);padding-top:2px}
+  .policy .seg{flex-wrap:wrap;width:100%}
+  .policy .seg button{flex:1 1 auto}
+  .dash main{padding:24px 16px 80px}
+  .dash .kpis{grid-template-columns:1fr 1fr}
+  .composer,.policy{grid-template-columns:1fr}
+  .steps4{grid-template-columns:1fr 1fr}
+  footer.shop .cols{grid-template-columns:1fr 1fr}
+  form .row{grid-template-columns:1fr}
+}
+
+/* consent: prior consent, essential only until agreed (NL/BE) */
+#consent{position:fixed;left:0;right:0;bottom:0;z-index:90;display:none;padding:0 16px 16px}
+#consent.on{display:block}
+.consent-card{max-width:720px;margin:0 auto;background:#fff;border:1px solid var(--line);box-shadow:0 12px 40px rgba(31,42,36,.18);padding:22px 24px;border-radius:12px}
+.consent-card b{font-size:16px}
+.consent-card p{font-size:14px;color:var(--ink-60);margin:8px 0 14px;line-height:1.55}
+.consent-actions{display:flex;gap:10px;flex-wrap:wrap}
+@media(max-width:720px){#consent{padding:0}.consent-card{border-radius:16px 16px 0 0;box-shadow:0 -8px 30px rgba(31,42,36,.2)}}
+
+/* mockup step bar */
+#steps{position:fixed;top:0;left:0;right:0;z-index:80;display:flex;gap:4px;align-items:center;flex-wrap:wrap;padding:6px 14px;background:rgba(31,42,36,.94);color:#F4F0E8;font:12px/1.3 system-ui,sans-serif;backdrop-filter:blur(6px)}
+#steps .grp{opacity:.55;margin:0 6px 0 10px;text-transform:uppercase;letter-spacing:.08em;font-size:10px}
+#steps button{background:transparent;border:1px solid transparent;color:#F4F0E8;padding:4px 9px;border-radius:999px;cursor:pointer;font:inherit}
+#steps button.on{background:#C9A46A;color:#1F2A24;border-color:#C9A46A;font-weight:600}
+@media(max-width:720px){#steps{font-size:11px;padding:4px 8px;flex-wrap:nowrap;overflow-x:auto}#steps .grp{display:none}#steps button{white-space:nowrap;padding:4px 8px}}
+/* demo data badge: visible on every screen (mockup rule) */
+#demo-badge{position:fixed;right:14px;bottom:14px;z-index:85;background:var(--gold);color:var(--forest);font:600 11px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;padding:7px 10px;border-radius:999px;pointer-events:none;box-shadow:0 2px 10px rgba(31,42,36,.2)}
+</style>
+</head>
+<body>
+<div id="steps" aria-label="Demo screens"></div>
+<div id="demo-badge" data-i18n="demo"></div>
+<div id="consent" role="dialog" aria-live="polite" aria-label="Cookies">
+  <div class="consent-card">
+    <b data-i18n="c_t"></b>
+    <p data-i18n="c_p"></p>
+    <div class="consent-actions">
+      <button class="btn sm" data-consent="all" data-i18n="c_all"></button>
+      <button class="btn sm o" data-consent="nec" data-i18n="c_nec"></button>
+    </div>
+  </div>
+</div>
+<!-- ============ SHOPPER SCREENS (header/footer are rendered by JS from one template) ============ -->
+<section class="screen" id="s-home" data-title="Home">
+<div class="hero">
+  <img src="img/hero-dunes.webp" alt="">
+  <div class="wrap">
+    <p class="eyebrow" style="color:rgba(244,240,232,.8)" data-i18n="h_k"></p>
+    <h1 data-i18n="h_t"></h1>
+    <p class="lead" data-i18n="h_l"></p>
+    <a class="btn" href="#" data-go="catalog" data-i18n="h_cta"></a>
+  </div>
+</div>
+<div class="wrap">
+  <div class="cats">
+    <a class="cat" href="#" data-go="catalog"><img src="img/cat-women.webp" alt=""><p class="sub" data-i18n="c_s1w"></p><h3 data-i18n="n_dames"></h3></a>
+    <a class="cat" href="#" data-go="catalog"><img src="img/cat-men.webp" alt=""><p class="sub" data-i18n="c_s1m"></p><h3 data-i18n="n_heren"></h3></a>
+  </div>
+</div>
+<section class="tint"><div class="wrap">
+  <p class="eyebrow" data-i18n="h_bk"></p>
+  <div class="brands">
+    <div class="brand"><b>Noordvlas</b><span class="small" data-i18n="b1"></span></div>
+    <div class="brand"><b>Terre de Lin</b><span class="small" data-i18n="b2"></span></div>
+    <div class="brand"><b>Wolveld</b><span class="small" data-i18n="b3"></span></div>
+    <div class="brand"><b>Katoen &amp; Co</b><span class="small" data-i18n="b4"></span></div>
+    <div class="brand"><b>Zijdevrouw</b><span class="small" data-i18n="b5"></span></div>
+  </div>
+  <p class="eyebrow" style="margin-top:56px" data-i18n="h_fk"></p>
+  <div class="fibres"><span data-go="catalog">Linnen</span><span data-go="catalog">Biologisch katoen</span><span data-go="catalog">Wol</span><span data-go="catalog">Hennep</span><span data-go="catalog">Zijde</span></div>
+  <p class="small" style="margin-top:16px" data-i18n="h_f"></p>
+</div></section>
+<section><div class="wrap offer">
+  <div>
+    <p class="eyebrow" data-i18n="h_ok"></p>
+    <h2 data-i18n="h_ot"></h2>
+    <p class="small" style="margin-top:10px" data-i18n="h_ol"></p>
+    <div class="cta"><a class="btn gold" href="#" data-go="catalog" data-i18n="h_cta2"></a><a class="btn o" href="#" data-go="brand" data-i18n="n_brands"></a></div>
+  </div>
+  <div style="border-left:1px solid var(--line);padding-left:24px">
+    <p class="eyebrow" data-i18n="h_rk"></p>
+    <p class="small" data-i18n="h_r"></p>
+  </div>
+</div></section>
+</section>
+
+<section class="screen" id="s-catalog" data-title="Catalogue">
+<div class="wrap">
+  <div class="cat-head"><p class="eyebrow" data-i18n="c_k"></p><h1 data-i18n="c_t"></h1></div>
+  <div class="cat-body">
+    <aside class="filters">
+      <div class="fg"><h4 data-i18n="f_fibre"></h4>
+        <label><input type="checkbox" checked> Linnen <span class="n">14</span></label>
+        <label><input type="checkbox"> Biologisch katoen <span class="n">9</span></label>
+        <label><input type="checkbox"> Wol <span class="n">6</span></label>
+        <label><input type="checkbox"> Hennep <span class="n">3</span></label>
+        <label><input type="checkbox"> Zijde <span class="n">4</span></label>
+        <label><input type="checkbox"> Lyocell <span class="n">2</span></label>
+      </div>
+      <div class="fg"><h4 data-i18n="f_brand"></h4>
+        <label><input type="checkbox"> Noordvlas <span class="n">11</span></label>
+        <label><input type="checkbox"> Wolveld <span class="n">5</span></label>
+        <label><input type="checkbox"> Katoen &amp; Co <span class="n">7</span></label>
+        <label><input type="checkbox"> Terre de Lin <span class="n">6</span></label>
+        <label><input type="checkbox"> Zijdevrouw <span class="n">4</span></label>
+      </div>
+      <div class="fg"><h4 data-i18n="f_size"></h4>
+        <label><input type="checkbox"> XS</label><label><input type="checkbox"> S</label><label><input type="checkbox"> M</label><label><input type="checkbox"> L</label><label><input type="checkbox"> XL</label>
+      </div>
+      <div class="fg"><h4 data-i18n="f_colour"></h4>
+        <label><input type="checkbox"> Naturel</label><label><input type="checkbox"> Zand</label><label><input type="checkbox"> Mos</label><label><input type="checkbox"> Ecru</label>
+      </div>
+      <div class="fg"><h4 data-i18n="f_price"></h4>
+        <label><input type="checkbox"> tot EUR 50</label><label><input type="checkbox"> EUR 50 tot 100</label><label><input type="checkbox"> EUR 100 tot 150</label><label><input type="checkbox"> EUR 150 en meer</label>
+      </div>
+      <div class="fg"><h4 data-i18n="f_cert"></h4>
+        <label><input type="checkbox"> GOTS <span class="n">18</span></label><label><input type="checkbox"> OEKO-TEX <span class="n">14</span></label><label><input type="checkbox"> RWS <span class="n">4</span></label>
+      </div>
+    </aside>
+    <div>
+      <div class="toolbar"><span class="small" data-i18n="c_n"></span><span style="margin-left:auto"></span><span class="small" data-i18n="c_sort"></span><select><option data-i18n="c_s1"></option><option data-i18n="c_s2"></option><option data-i18n="c_s3"></option></select></div>
+      <div class="grid" id="catalog-grid"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="screen" id="s-product" data-title="Product">
+<div class="wrap"><div class="pdp">
+  <div class="gal"><div class="ph"><img src="img/p-duin-shirt.webp" alt="Overhemd Duin, naturel"></div><div class="ph"><img src="img/p-trousers.webp" alt="Detail"></div><div class="ph"><img src="img/p-duin-shirt.webp" alt="Gedragen"></div></div>
+  <div>
+    <a class="brandline" href="#" data-go="brand">Noordvlas</a>
+    <h1 data-i18n="pd_t"></h1>
+    <p class="small" data-i18n="pd_s"></p>
+    <div class="price mono">EUR 89,00</div>
+    <div class="small" data-i18n="pd_sz"></div>
+    <div class="sizes"><button>S</button><button class="on">M</button><button>L</button><button disabled>XL</button></div>
+    <p class="small" data-i18n="pd_stock"></p>
+    <div style="display:flex;gap:12px;margin:24px 0 28px"><a class="btn" href="#" data-go="basket" data-i18n="pd_add"></a><button class="btn o" data-i18n="pd_wish"></button></div>
+    <div class="mat">
+      <h3 data-i18n="pd_m"></h3>
+      <table>
+        <tr><td data-i18n="pd_m1"></td><td class="pct mono">100%</td></tr>
+        <tr><td data-i18n="pd_m2"></td><td class="mono">220 g/m²</td></tr>
+        <tr><td data-i18n="pd_m3"></td><td data-i18n="pd_m3v"></td></tr>
+        <tr><td data-i18n="pd_m4"></td><td data-i18n="pd_m4v"></td></tr>
+      </table>
+      <div class="certs"><span class="cert">GOTS</span><span class="cert">OEKO-TEX</span></div>
+    </div>
+    <div class="fit"><div style="flex:1"><b class="small" data-i18n="pd_fit"></b><div class="fitbar"><i style="width:25%;background:var(--gold)"></i><i style="width:50%;background:var(--forest)"></i><i style="width:25%;background:var(--gold)"></i></div><span class="small" data-i18n="pd_fitn"></span></div></div>
+    <div class="ship" data-i18n="pd_ship"></div>
+  </div>
+</div></div>
+</section>
+
+<section class="screen" id="s-basket" data-title="Basket">
+<div class="wrap"><div class="cat-head"><h1 data-i18n="bk_t"></h1></div>
+<div class="crud">
+  <div id="basket-lines"></div>
+  <div class="summary"><h3 data-i18n="bk_sum"></h3>
+    <table id="sum"></table>
+    <a class="btn" href="#" data-go="checkout" data-i18n="bk_cta"></a>
+    <p class="note" data-i18n="bk_note"></p>
+  </div>
+</div></div>
+</section>
+
+<section class="screen" id="s-checkout" data-title="Checkout">
+<div class="wrap"><div class="cat-head"><h1 data-i18n="ck_t"></h1><p class="small" data-i18n="ck_s"></p></div>
+<div class="crud">
+  <form id="checkout" novalidate>
+    <div class="fieldset"><h3 data-i18n="ck_c"></h3>
+      <div class="f"><label data-i18n="ck_e"></label><input type="email" value="sanne@example.nl"></div>
+    </div>
+    <div class="fieldset"><h3 data-i18n="ck_a"></h3>
+      <div class="row"><div class="f"><label data-i18n="ck_fn"></label><input value="Sanne"></div><div class="f"><label data-i18n="ck_ln"></label><input value="de Vries"></div></div>
+      <div class="f"><label data-i18n="ck_st"></label><input value="Herengracht 12"></div>
+      <div class="row"><div class="f"><label data-i18n="ck_pc"></label><input value="1015 BD"></div><div class="f"><label data-i18n="ck_city"></label><input value="Amsterdam"></div></div>
+      <div class="f"><label data-i18n="ck_ct"></label><select><option>Nederland</option><option>België</option></select></div>
+      <p class="small" data-i18n="ck_only"></p>
+    </div>
+    <div class="fieldset"><h3 data-i18n="ck_sh"></h3>
+      <p class="small" style="margin-top:-6px;margin-bottom:14px" data-i18n="ck_shp"></p>
+      <table class="data" id="ship-table"></table>
+    </div>
+  </form>
+  <div class="summary"><h3 data-i18n="bk_sum"></h3>
+    <table id="ck-sum"></table>
+    <h3 class="pm-h" data-i18n="ck_p"></h3>
+    <div class="paym" id="paym"></div>
+    <button class="btn" type="submit" form="checkout" id="ck-pay" data-i18n="ck_cta"></button>
+    <p class="note" data-i18n="ck_note"></p>
+  </div>
+</div></div>
+</section>
+
+<section class="screen" id="s-confirm" data-title="Confirmation">
+<div class="wrap"><div class="confirm">
+  <div class="tick">✓</div>
+  <p class="eyebrow" data-i18n="cf_k"></p>
+  <h1 data-i18n="cf_t"></h1>
+  <p class="small" data-i18n="cf_s"></p>
+  <div class="steps4">
+    <div class="s"><b>01</b><span data-i18n="cf_1"></span><br><span class="small" data-i18n="cf_1s"></span></div>
+    <div class="s"><b>02</b><span data-i18n="cf_2"></span><br><span class="small" data-i18n="cf_2s"></span></div>
+    <div class="s"><b>03</b><span data-i18n="cf_3"></span><br><span class="small" data-i18n="cf_3s"></span></div>
+    <div class="s"><b>04</b><span data-i18n="cf_4"></span><br><span class="small" data-i18n="cf_4s"></span></div>
+  </div>
+  <h2 style="font-size:26px;margin-top:8px" data-i18n="cf_p"></h2>
+  <div class="parcel" id="parcels"></div>
+  <h2 style="font-size:26px" data-i18n="cf_w"></h2>
+  <p class="small" data-i18n="cf_w1"></p>
+  <p class="small" data-i18n="cf_w2"></p>
+  <div style="display:flex;gap:12px;margin-top:24px;flex-wrap:wrap"><a class="btn" href="#" data-go="vendor-products" data-i18n="cf_next"></a><a class="btn o" href="#" data-go="catalog" data-i18n="cf_back"></a></div>
+</div></div>
+</section>
+
+<!-- ============ DASHBOARDS (sidebar rendered by JS) ============ -->
+<section class="screen dash" id="s-vendor-products" data-title="Merk: producten">
+<aside data-side="vendor"></aside>
+<main>
+  <h1 data-i18n="v_t"></h1>
+  <p class="small" data-i18n="v_s"></p>
+  <div style="display:flex;gap:12px;margin:20px 0"><button class="btn sm" data-go="vendor-product-new" data-i18n="v_new"></button><button class="btn sm o" data-i18n="v_exp"></button></div>
+  <table class="data"><thead><tr><th data-i18n="v_prod"></th><th data-i18n="f_fibre"></th><th data-i18n="v_price"></th><th data-i18n="v_stock"></th><th data-i18n="v_status"></th><th></th></tr></thead>
+  <tbody id="vtable"></tbody></table>
+</main>
+</section>
+
+<section class="screen dash" id="s-vendor-product-new" data-title="Merk: nieuw product">
+<aside data-side="vendor"></aside>
+<main>
+  <h1 data-i18n="vn_t"></h1>
+  <p class="small" data-i18n="vn_s"></p>
+  <div class="composer">
+    <div>
+      <div class="fieldset"><h3 data-i18n="vn_k"></h3>
+        <div class="f"><label data-i18n="vn_n"></label><input id="np-name" value="Jurk Zomer"></div>
+        <div class="row"><div class="f"><label data-i18n="v_price"></label><input id="np-price" value="129"></div><div class="f"><label data-i18n="v_stock4"></label><input value="4/6/4/2"></div></div>
+      </div>
+      <div class="fieldset"><h3 data-i18n="vn_c"></h3>
+        <div id="comp"></div>
+        <p class="sum" id="comp-sum"></p>
+        <button type="button" class="btn sm o" id="add-fibre" data-i18n="vn_add"></button>
+      </div>
+    </div>
+    <div>
+      <div class="gate" id="gate"><b data-i18n="vn_g0"></b><div id="gate-msg"></div></div>
+      <div class="impact" style="margin-top:24px"><h3 data-i18n="vn_imp"></h3>
+        <p data-i18n="vn_imp1"></p>
+        <p data-i18n="vn_imp2"></p>
+      </div>
+      <div style="display:flex;gap:12px;margin-top:24px"><button class="btn" id="np-publish" data-i18n="vn_pub"></button><button class="btn o" id="np-save" data-i18n="vn_save"></button></div>
+    </div>
+  </div>
+</main>
+</section>
+
+<section class="screen dash" id="s-admin-fibre" data-title="Beheer: vezelbeleid">
+<aside data-side="admin"></aside>
+<main>
+  <h1 data-i18n="af_t"></h1>
+  <p class="small" data-i18n="af_s"></p>
+  <div class="policy">
+    <table class="data"><thead><tr><th data-i18n="af_g"></th><th data-i18n="af_e"></th><th data-i18n="v_status"></th></tr></thead>
+    <tbody>
+      <tr><td data-i18n="af_1"></td><td data-i18n="af_1e"></td><td><span class="pill ok" data-i18n="af_allow"></span></td></tr>
+      <tr><td data-i18n="af_2"></td><td data-i18n="af_2e"></td><td><span class="pill ok" data-i18n="af_allow"></span></td></tr>
+      <tr><td data-i18n="af_3"></td><td data-i18n="af_3e"></td><td><span class="pill bad" data-i18n="af_block"></span></td></tr>
+      <tr><td data-i18n="af_4"></td><td data-i18n="af_4e"></td><td><div class="seg" id="regen-seg"><button data-policy="allow" data-i18n="af_allow"></button><button data-policy="review" class="on" data-i18n="af_review"></button><button data-policy="block" data-i18n="af_block"></button></div></td></tr>
+    </tbody></table>
+    <div>
+      <div class="impact" id="impact"><h3 data-i18n="af_i"></h3><div class="big" id="impact-n">0</div><p id="impact-p"></p></div>
+      <p class="small" style="margin-top:18px" data-i18n="af_note"></p>
+      <div style="display:flex;gap:12px;margin-top:18px;align-items:center"><button class="btn sm" id="policy-apply" data-i18n="af_apply"></button><span class="small" id="policy-applied"></span></div>
+    </div>
+  </div>
+</main>
+</section>
+
+<script>
+/* =============== i18n =============== */
+const I18N = {
+  nl: {
+    demo:'Demo data',
+    c_t:'Cookies op Zand & Zon', c_p:'Noodzakelijke cookies houden je sessie en mandje bij. Statistieken en advertenties worden pas geplaatst nadat je toestemming geeft.', c_all:'Alles toestaan', c_nec:'Alleen noodzakelijk', c_set:'Instellingen',
+    n_dames:'Dames', n_heren:'Heren', n_kids:'Kinderen (later)', n_brands:'Merken', n_search:'Zoek op product, merk of vezel', n_account:'Account',
+    h_k:'Kleding van natuurlijke vezels', h_t:'Many brands, one place.',
+    h_l:'Linnen, biologisch katoen, wol en zijde van geselecteerde merken. Geen polyester, geen nylon. Een mandje, een afrekenen.',
+    h_cta:'Shop dames', c_s1w:'Linnen, katoen, wol en zijde', c_s1m:'Linnen, merino en katoen',
+    b1:'Linnen geweven in Friesland van Vlaams vlas', b2:'Belgisch linnen en hennep werkkleding', b3:'Merino van Nederlandse schapen, gesponnen in Twente', b4:'Biologisch katoen, genaaid in Porto', b5:'Zijde en zijde-katoen mengsels',
+    h_bk:'Vijf merken bij de lancering', h_fk:'Alleen natuurlijke vezels',
+    h_f:'Elk product vermeldt de volledige vezelsamenstelling. Producten met synthetische vezels kunnen niet live op Zand & Zon.',
+    h_ok:'Lanceeractie', h_ot:'Maak kennis met de vijf merken.',
+    h_ol:'Gratis verzending op bestellingen boven EUR 100 deze maand. Een mandje over alle merken heen, verzonden door elk merk.', h_cta2:'Shop de lancering',
+    h_rk:'Hoe bestellingen werken', h_r:'Een betaling. Elk merk pakt en verzendt zijn eigen pakket. Je ziet per pakket een track & trace-code.',
+    f_t:'Curated marketplace voor kleding van natuurlijke vezels. Nederland en België.', f_s:'Shop', f_a:'Account', f_ret:'14 dagen retourrecht', f_l:'Juridisch',
+    c_k:'Dames', c_t:'Linnen, katoen, wol en zijde', c_n:'38 producten', c_sort:'Sorteren', c_s1:'Aanbevolen', c_s2:'Prijs laag naar hoog', c_s3:'Prijs hoog naar laag',
+    f_fibre:'Vezel', f_brand:'Merk', f_size:'Maat', f_colour:'Kleur', f_price:'Prijs', f_cert:'Certificaat',
+    p1_t:'Overhemd Duin', p2_t:'Broek Duin', p3_t:'Sweater Heide', p4_t:'T-shirt Bas', p5_t:'Blouse Zij', p6_t:'Jurk Terre', p7_t:'Broek Zoom', p8_t:'Rok Lucht',
+    pd_t:'Overhemd Duin', pd_s:'Relaxed fit, lange mouw, natuurlijke onbehandelde kleur', pd_sz:'Maat', pd_stock:'M: nog 4 stuks. XL: uitverkocht.', pd_add:'In mandje', pd_wish:'Verlanglijst',
+    pd_m:'Materiaal', pd_m1:'Linnen (vlas)', pd_m2:'Gewicht', pd_m3:'Geweven in', pd_m3v:'Friesland, Nederland', pd_m4:'Verzorging', pd_m4v:'Wassen op 30 graden, aan de lucht droog',
+    pd_fit:'Valt groot', pd_fitn:'42 reviews (fase 2)', pd_ship:'Verzonden door Noordvlas. Bezorgd in 2 tot 3 dagen in Nederland en België.',
+    bk_t:'Jouw mandje', bk_by:'Verzonden door', bk_sum:'Overzicht', bk_sub:'Subtotaal', bk_ship_p:'Verzending ({n} pakketten)', bk_cta:'Afrekenen',
+    bk_note:'14 dagen retourrecht. Je betaalt een keer, elk merk verzendt zijn eigen pakket.',
+    ck_t:'Afrekenen', ck_s:'Een betaling, drie pakketten. Alleen Nederland en België op dit moment.', ck_c:'Contact', ck_e:'E-mail', ck_a:'Bezorgadres', ck_fn:'Voornaam', ck_ln:'Achternaam',
+    ck_st:'Straat en nummer', ck_pc:'Postcode', ck_city:'Plaats', ck_ct:'Land', ck_only:'Alleen NL en BE op dit moment. Andere EU-landen volgen in fase 3.',
+    ck_sh:'Verzending', ck_shp:'Elk merk verzendt zijn eigen pakket. Je ziet per pakket een track & trace-code zodra het is verzonden.', ck_items:'{n} item(s)',
+    ck_p:'Betaalwijze', ck_id:'Direct online bankieren', ck_free:'Gratis', ck_bc:'Belgische debetkaart', ck_cards:'Kaart', ck_kl:'Achteraf betalen of in 3 termijnen', ck_klf:'EUR 0,29',
+    ck_cta:'Betaal {t}', ck_note:'Je gaat nu naar de betaalomgeving. We slaan geen kaartgegevens op.',
+    cf_k:'Bestelling bevestigd', cf_t:'Bedankt, Sanne.', cf_s:'Bestelnummer ZZ-2027-0412. Betaald op vrijdag 30 april 2027 met iDEAL.',
+    cf_1:'Jij bestelt', cf_1s:'Webshop of app, een mandje, een betaling', cf_2:'Bestelling gaat naar merken', cf_2s:'Het platform splitst de bestelling en stuurt elk merk zijn items',
+    cf_3:'Merken verzenden', cf_3s:'Elk merk pakt en verzendt zijn eigen pakket', cf_4:'Jij ontvangt', cf_4s:'Per pakket een track & trace-code',
+    cf_p:'Drie pakketten, onderweg naar Amsterdam', cf_st:'Status: ontvangen. Track & trace volgt na verzending.',
+    cf_w:'Wat gebeurt er nu?', cf_w1:'Je ontvangt een bevestiging per e-mail. Zodra elk merk zijn pakket heeft verzonden, krijg je per pakket een e-mail met track & trace.',
+    cf_w2:'Je hebt 14 dagen retourrecht vanaf de bezorgdatum van elk pakket.', cf_next:'Bekijk hoe de merken het zien', cf_back:'Verder winkelen',
+    v_products:'Producten', v_orders:'Bestellingen', v_payouts:'Uitbetalingen', v_t:'Producten',
+    v_s:'Vezels zijn verplicht voor elk product. Producten met synthetische vezels kunnen niet live.', v_new:'Nieuw product', v_exp:'Export CSV', v_prod:'Product', v_price:'Prijs', v_stock:'Voorraad', v_status:'Status', v_edit:'Bewerken',
+    v_live:'Live', v_blocked:'Geblokkeerd', v_review:'In beoordeling',
+    v_why:'Bevat 3% elastaan. Producten met synthetische vezels kunnen niet live.', v_why2:'Geregenereerde cellulose is nog niet beslist. Een beheerder beslist.',
+    vn_t:'Nieuw product', vn_s:'De vezelsamenstelling is verplicht en moet optellen tot 100%. De controle loopt terwijl je typt.', vn_k:'Product', vn_n:'Naam',
+    vn_c:'Vezelsamenstelling', vn_add:'+ Vezel toevoegen', vn_total:'Totaal', vn_g0:'Controle', vn_g0m:'Vul de samenstelling in.',
+    vn_imp:'Wat de regel betekent',
+    vn_imp1:'Plant: linnen, katoen, hennep, ramie: toegestaan. Dier: wol, merino, kasjmier, alpaca, zijde: toegestaan. Synthetisch: polyester, nylon, acryl, elastaan: geblokkeerd, ook als het maar 2% is.',
+    vn_imp2:'Geregenereerde cellulose (lyocell, viscose, modal): nog niet beslist door Zand & Zon. Producten met deze vezel worden opgeslagen en wachten op beoordeling.',
+    vn_pub:'Publiceren', vn_save:'Opslaan als concept', vn_saved:'Opgeslagen als concept.', vn_published:'Gepubliceerd.',
+    g_sum:'Totaal is {t}%, moet 100% zijn.', g_blocked:'Bevat {f}. Synthetische vezels zijn geblokkeerd, ook in kleine percentages.', g_review:'Bevat {f}. Geregenereerde cellulose is nog niet beslist: opgeslagen, wacht op beoordeling.',
+    g_regenblock:'Bevat {f}. Geregenereerde cellulose is momenteel geblokkeerd.', g_unknown:'Onbekende vezel: handmatige beoordeling nodig.', g_pass:'Voldoet aan het vezelbeleid. Kan gepubliceerd worden.',
+    a_home:'Overzicht', a_cat:'Beleid', a_fibre:'Vezelbeleid', a_brands:'Merken', a_orders:'Bestellingen', a_payouts:'Uitbetalingen', a_content:'Inhoud en campagnes', a_who:'Zand & Zon beheer',
+    af_t:'Vezelbeleid', af_s:'De regels staan als configuratie in het beheerpaneel. Je wijzigt een instelling, geen code.', af_g:'Groep', af_e:'Voorbeelden',
+    af_allow:'Toegestaan', af_block:'Geblokkeerd', af_review:'Nog te beslissen',
+    af_1:'Plantvezels', af_1e:'Linnen (vlas), biologisch katoen, hennep, ramie', af_2:'Dierlijke vezels', af_2e:'Wol, merino, kasjmier, alpaca, zijde',
+    af_3:'Synthetische vezels', af_3e:'Polyester, nylon (polyamide), acryl, elastaan', af_4:'Geregenereerde cellulose', af_4e:'Lyocell, viscose, modal',
+    af_i:'Wat verandert er?', af_i0:'Geen producten wachten op deze beslissing.',
+    af_allow_p:'Met "toegestaan" kunnen <b>{n}</b> product(en) van <b>{b}</b> merk(en) publiceren zodra je toepast.',
+    af_block_p:'Met "geblokkeerd" blijven <b>{n}</b> product(en) geblokkeerd en verdwijnen ze uit de wachtrij.',
+    af_review_p:'<b>{n}</b> product(en) van <b>{b}</b> merk(en) wachten op deze beslissing.',
+    af_note:'Dit scherm is de "to decide" uit de brief, met cijfers erbij. De beheerder ziet direct hoeveel producten en merken geraakt zijn.', af_apply:'Pas toe', af_applied:'Toegepast. Vezelbeleid actief voor alle merken.',
+    tot:'Totaal',
+  },
+  en: {
+    demo:'Demo data',
+    c_t:'Cookies on Zand & Zon', c_p:'Essential cookies keep your session and basket. Statistics and advertising cookies are only set after you agree.', c_all:'Allow all', c_nec:'Essential only', c_set:'Settings',
+    n_dames:'Women', n_heren:'Men', n_kids:'Kids (later)', n_brands:'Brands', n_search:'Search product, brand or fibre', n_account:'Account',
+    h_k:'Natural fibre clothing', h_t:'Many brands, one place.',
+    h_l:'Linen, organic cotton, wool and silk from vetted brands. No polyester, no nylon. One basket, one checkout.',
+    h_cta:'Shop women', c_s1w:'Linen, cotton, wool and silk', c_s1m:'Linen, merino and cotton',
+    b1:'Linen woven in Friesland from Flemish flax', b2:'Belgian linen and hemp workwear', b3:'Merino from Dutch sheep, spun in Twente', b4:'Organic cotton basics, sewn in Porto', b5:'Silk and silk-cotton blends',
+    h_bk:'Five brands at launch', h_fk:'Natural fibres only',
+    h_f:'Every product states its full fibre composition. Products with synthetic fibres cannot go live on Zand & Zon.',
+    h_ok:'Launch offer', h_ot:'Meet the five brands.',
+    h_ol:'Free shipping on orders over EUR 100 this month. One basket across all brands, shipped by each brand.', h_cta2:'Shop the launch',
+    h_rk:'How orders work', h_r:'One payment. Each brand packs and ships its own parcel. Each parcel has its own tracking code.',
+    f_t:'Curated marketplace for natural-fibre clothing. Netherlands and Belgium.', f_s:'Shop', f_a:'Account', f_ret:'14-day returns', f_l:'Legal',
+    c_k:'Women', c_t:'Linen, cotton, wool and silk', c_n:'38 products', c_sort:'Sort', c_s1:'Recommended', c_s2:'Price low to high', c_s3:'Price high to low',
+    f_fibre:'Fibre', f_brand:'Brand', f_size:'Size', f_colour:'Colour', f_price:'Price', f_cert:'Certificate',
+    p1_t:'Duin shirt', p2_t:'Duin trousers', p3_t:'Heide sweater', p4_t:'Bas t-shirt', p5_t:'Zij blouse', p6_t:'Terre dress', p7_t:'Zoom trousers', p8_t:'Lucht skirt',
+    pd_t:'Duin shirt', pd_s:'Relaxed fit, long sleeve, natural undyed colour', pd_sz:'Size', pd_stock:'M: 4 left. XL: sold out.', pd_add:'Add to basket', pd_wish:'Wishlist',
+    pd_m:'Material', pd_m1:'Linen (flax)', pd_m2:'Weight', pd_m3:'Woven in', pd_m3v:'Friesland, Netherlands', pd_m4:'Care', pd_m4v:'Wash at 30 degrees, line dry',
+    pd_fit:'Runs large', pd_fitn:'42 reviews (phase 2)', pd_ship:'Shipped by Noordvlas. Delivered in 2 to 3 days in the Netherlands and Belgium.',
+    bk_t:'Your basket', bk_by:'Shipped by', bk_sum:'Summary', bk_sub:'Subtotal', bk_ship_p:'Shipping ({n} parcels)', bk_cta:'Checkout',
+    bk_note:'14-day returns. You pay once, each brand ships its own parcel.',
+    ck_t:'Checkout', ck_s:'One payment, three parcels. Netherlands and Belgium only at the moment.', ck_c:'Contact', ck_e:'Email', ck_a:'Delivery address', ck_fn:'First name', ck_ln:'Last name',
+    ck_st:'Street and number', ck_pc:'Postcode', ck_city:'City', ck_ct:'Country', ck_only:'NL and BE only at the moment. Other EU countries follow in phase 3.',
+    ck_sh:'Shipping', ck_shp:'Each brand ships its own parcel. You see a tracking code per parcel once dispatched.', ck_items:'{n} item(s)',
+    ck_p:'Payment', ck_id:'Direct online banking', ck_free:'Free', ck_bc:'Belgian debit card', ck_cards:'Card', ck_kl:'Pay later or in 3 instalments', ck_klf:'EUR 0.29',
+    ck_cta:'Pay {t}', ck_note:'You will now be taken to the payment environment. We do not store card details.',
+    cf_k:'Order confirmed', cf_t:'Thank you, Sanne.', cf_s:'Order number ZZ-2027-0412. Paid on Friday 30 April 2027 with iDEAL.',
+    cf_1:'You order', cf_1s:'Webshop or app, one basket, one payment', cf_2:'Order goes to the brands', cf_2s:'The platform splits the order and sends each brand its items',
+    cf_3:'Brands ship', cf_3s:'Each brand packs and ships its own parcel', cf_4:'You receive', cf_4s:'A tracking code per parcel',
+    cf_p:'Three parcels, on their way to Amsterdam', cf_st:'Status: received. Tracking follows after dispatch.',
+    cf_w:'What happens next?', cf_w1:'You receive a confirmation e-mail. As soon as each brand has dispatched its parcel you get an e-mail per parcel with tracking.',
+    cf_w2:'You have 14 days to return from the delivery date of each parcel.', cf_next:'See how the brands see it', cf_back:'Continue shopping',
+    v_products:'Products', v_orders:'Orders', v_payouts:'Payouts', v_t:'Products',
+    v_s:'Fibre composition is required on every product. Products with synthetic fibres cannot go live.', v_new:'New product', v_exp:'Export CSV', v_prod:'Product', v_price:'Price', v_stock:'Stock', v_status:'Status', v_edit:'Edit',
+    v_live:'Live', v_blocked:'Blocked', v_review:'In review',
+    v_why:'Contains 3% elastane. Products with synthetic fibres cannot go live.', v_why2:'Regenerated cellulose is not decided yet. An admin decides.',
+    vn_t:'New product', vn_s:'Fibre composition is required and must total 100%. The check runs while you type.', vn_k:'Product', vn_n:'Name',
+    vn_c:'Fibre composition', vn_add:'+ Add fibre', vn_total:'Total', vn_g0:'Check', vn_g0m:'Fill in the composition.',
+    vn_imp:'What the rule means',
+    vn_imp1:'Plant: linen, cotton, hemp, ramie: allowed. Animal: wool, merino, cashmere, alpaca, silk: allowed. Synthetic: polyester, nylon, acrylic, elastane: blocked, even at 2%.',
+    vn_imp2:'Regenerated cellulose (lyocell, viscose, modal): not decided yet by Zand & Zon. Products with this fibre are saved and wait for review.',
+    vn_pub:'Publish', vn_save:'Save as draft', vn_saved:'Saved as draft.', vn_published:'Published.',
+    g_sum:'Total is {t}%, must be 100%.', g_blocked:'Contains {f}. Synthetic fibres are blocked, even in small percentages.', g_review:'Contains {f}. Regenerated cellulose is not decided yet: saved, waiting for review.',
+    g_regenblock:'Contains {f}. Regenerated cellulose is currently blocked.', g_unknown:'Unknown fibre: manual review needed.', g_pass:'Meets the fibre policy. Can be published.',
+    a_home:'Overview', a_cat:'Policy', a_fibre:'Fibre policy', a_brands:'Brands', a_orders:'Orders', a_payouts:'Payouts', a_content:'Content and campaigns', a_who:'Zand & Zon admin',
+    af_t:'Fibre policy', af_s:'The rules live in the admin panel as configuration. You change a setting, not code.', af_g:'Group', af_e:'Examples',
+    af_allow:'Allowed', af_block:'Blocked', af_review:'To decide',
+    af_1:'Plant fibres', af_1e:'Linen (flax), organic cotton, hemp, ramie', af_2:'Animal fibres', af_2e:'Wool, merino, cashmere, alpaca, silk',
+    af_3:'Synthetic fibres', af_3e:'Polyester, nylon (polyamide), acrylic, elastane', af_4:'Regenerated cellulose', af_4e:'Lyocell, viscose, modal',
+    af_i:'What changes?', af_i0:'No products are waiting for this decision.',
+    af_allow_p:'With "allowed", <b>{n}</b> products from <b>{b}</b> brands can publish once you apply.',
+    af_block_p:'With "blocked", <b>{n}</b> products stay blocked and leave the review queue.',
+    af_review_p:'<b>{n}</b> products from <b>{b}</b> brands are waiting for this decision.',
+    af_note:'This screen is the "to decide" from your brief, with numbers attached. The admin sees at once how many products and brands are affected.', af_apply:'Apply', af_applied:'Applied. Fibre policy active for all brands.',
+    tot:'Total',
+  }
+};
+let LANG = 'nl';
+const T = () => I18N[LANG];
+function t(k, vars){ let s = T()[k] || I18N.nl[k] || k; if(vars) for(const v in vars) s = s.replace('{' + v + '}', vars[v]); return s; }
+function eur(n){ return 'EUR ' + n.toFixed(2).replace('.', ','); }
+
+/* =============== language resolution (spec section 5) =============== */
+function resolveLang(){
+  const saved = localStorage.getItem('zz_lang'); if(saved) return saved;
+  const loc = (navigator.language || 'en').toLowerCase();
+  if(loc.startsWith('nl')) return 'nl';
+  return 'en';
+}
+function setLang(l, save){
+  LANG = l; if(save) localStorage.setItem('zz_lang', l);
+  document.documentElement.lang = l;
+  document.querySelectorAll('[data-i18n]').forEach(el => { el.innerHTML = t(el.dataset.i18n); });
+  document.querySelectorAll('[data-i18n-ph]').forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
+  document.querySelectorAll('.lang button').forEach(b => b.classList.toggle('on', b.dataset.lang === l));
+  buildSteps(); renderShopChrome(); renderCatalog(); renderBasket(); renderCheckout(); renderConfirm(); renderVendor(); renderComp(); renderGate(); renderPolicy(); labelTableCells();
+}
+document.addEventListener('click', e => {
+  const lb = e.target.closest('[data-lang]'); if(lb){ setLang(lb.dataset.lang, true); return; }
+  const go = e.target.closest('[data-go]'); if(go){ e.preventDefault(); show(go.dataset.go); return; }
+  const cons = e.target.closest('[data-consent]'); if(cons){ consentGiven = true; document.getElementById('consent').classList.remove('on'); }
+});
+document.addEventListener('keydown', e => {
+  const inp = e.target.closest('[data-go-on="enter"]'); if(inp && e.key === 'Enter'){ show(inp.dataset.go); }
+});
+
+/* =============== screens =============== */
+const STEPS = [
+  {grp:() => LANG === 'nl' ? 'Shopper' : 'Shopper', ids:['home','catalog','product','basket','checkout','confirm']},
+  {grp:() => LANG === 'nl' ? 'Merk (dashboard)' : 'Brand (dashboard)', ids:['vendor-products','vendor-product-new']},
+  {grp:() => LANG === 'nl' ? 'Beheer (admin)' : 'Admin', ids:['admin-fibre']},
+];
+let consentGiven = false;
+function show(id){
+  document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === 's-' + id));
+  document.body.classList.toggle('dash', !!document.querySelector('.screen.on.dash'));
+  document.querySelectorAll('#steps button[data-id]').forEach(b => b.classList.toggle('on', b.dataset.id === id));
+  document.querySelectorAll('nav.main a, .dash aside a').forEach(a => a.classList.toggle('act', a.dataset.go === id));
+  history.replaceState(null, '', location.pathname + '?s=' + id);
+  window.scrollTo(0, 0);
+  const cs = document.getElementById('consent'); if(cs) cs.classList.toggle('on', id === 'home' && !consentGiven);
+  renderBasket(); renderCheckout(); renderGate(); renderPolicy(); labelTableCells();
+}
+function buildSteps(){
+  const bar = document.getElementById('steps');
+  bar.innerHTML = STEPS.map(g => '<span class="grp">' + g.grp() + '</span>' + g.ids.map(id => '<button data-id="' + id + '">' + document.getElementById('s-' + id).dataset.title + '</button>').join('')).join('');
+  bar.querySelectorAll('button[data-id]').forEach(b => b.onclick = () => show(b.dataset.id));
+  document.getElementById('s-vendor-products').dataset.title = t('v_products');
+  document.getElementById('s-vendor-product-new').dataset.title = t('v_new');
+  document.getElementById('s-admin-fibre').dataset.title = t('a_fibre');
+}
+
+/* =============== shared chrome: header, footer, sidebar (one template each) =============== */
+function labelTableCells(scope){
+  (scope || document).querySelectorAll('table.data').forEach(tb => {
+    const heads = [...tb.querySelectorAll('thead th')].map(th => th.textContent.trim());
+    tb.querySelectorAll('tbody tr').forEach(tr => [...tr.children].forEach((td, i) => { if(heads[i]) td.setAttribute('data-l', heads[i]); }));
+  });
+}
+function renderShopChrome(){
+  const count = ORDER.items.reduce((s, i) => s + i.qty, 0);
+  const header = '<header class="shop"><div class="wrap">' +
+    '<img class="wordmark" src="img/wordmark-on-linen.png" alt="Zand & Zon">' +
+    '<nav class="main"><a href="#" data-go="catalog" data-i18n="n_dames"></a><a href="#" data-go="catalog" data-i18n="n_heren"></a><a href="#" class="later" data-i18n="n_kids"></a><a href="#" data-go="brand" data-i18n="n_brands"></a></nav>' +
+    '<div class="tools"><div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input data-i18n-ph="n_search" data-go="search" data-go-on="enter"></div>' +
+    '<div class="lang"><button data-lang="nl">NL</button><button data-lang="en">EN</button></div>' +
+    '<a href="#" data-go="basket" class="basket-link">' + (LANG === 'nl' ? 'Mandje (' + count + ')' : 'Basket (' + count + ')') + '</a></div></div></header>';
+  const footer = '<footer class="shop"><div class="wrap cols">' +
+    '<div><img class="wordmark" src="img/wordmark-on-linen.png" alt="Zand & Zon"><p style="margin-top:14px" data-i18n="f_t"></p></div>' +
+    '<div><b data-i18n="f_s"></b><br><a href="#" data-go="catalog" data-i18n="n_dames"></a><br><a href="#" data-go="catalog" data-i18n="n_heren"></a><br><a href="#" data-go="brand" data-i18n="n_brands"></a></div>' +
+    '<div><b data-i18n="f_a"></b><br><a href="#" data-go="basket" data-i18n="n_basket"></a><br><span class="small" data-i18n="f_ret"></span></div>' +
+    '<div><b data-i18n="f_l"></b><br><span class="small">GDPR</span><br><span class="small">AVG</span></div></div></footer>';
+  document.querySelectorAll('.screen:not(.dash)').forEach(s => {
+    let h = s.querySelector(':scope > header.shop'); if(!h){ h = document.createElement('div'); s.prepend(h); }
+    h.outerHTML = header;
+    let f = s.querySelector(':scope > footer.shop'); if(!f){ f = document.createElement('div'); s.append(f); }
+    f.outerHTML = footer;
+  });
+  const side = (who, items) => '<div class="who">' + who + '</div>' + items.map(([go, key]) => '<a href="#" data-go="' + go + '" data-i18n="' + key + '"></a>').join('');
+  document.querySelectorAll('aside[data-side="vendor"]').forEach(a => a.innerHTML = side('Noordvlas', [['vendor-products','v_products'],['vendor-orders','v_orders'],['vendor-payouts','v_payouts']]));
+  document.querySelectorAll('aside[data-side="admin"]').forEach(a => a.innerHTML = side(t('a_who'), [['admin-home','a_home'],['admin-fibre','a_fibre'],['admin-brands','a_brands'],['admin-orders','a_orders'],['admin-payouts','a_payouts'],['admin-content','a_content']]));
+  // re-apply i18n to the freshly injected nodes
+  document.querySelectorAll('[data-i18n]').forEach(el => { el.innerHTML = t(el.dataset.i18n); });
+  document.querySelectorAll('[data-i18n-ph]').forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
+  document.querySelectorAll('.lang button').forEach(b => b.classList.toggle('on', b.dataset.lang === LANG));
+}
+
+/* =============== data =============== */
+const IMG = { p1:'p-duin-shirt.webp', p2:'p-trousers.webp', p3:'p-heide-sweater.webp', p4:'p-bas-tshirt.webp', p5:'p-silk-blouse.webp' };
+const CATALOG = [
+  {id:'p1', brand:'Noordvlas', price:89, fibre:'100% linnen', g:false}, {id:'p2', brand:'Noordvlas', price:119, fibre:'100% linnen', g:false},
+  {id:'p3', brand:'Wolveld', price:129, fibre:'100% merino', g:true}, {id:'p4', brand:'Katoen & Co', price:39, fibre:'100% katoen', g:false},
+  {id:'p5', brand:'Zijdevrouw', price:159, fibre:'100% zijde', g:true}, {id:'p6', brand:'Terre de Lin', price:149, fibre:'55% hennep 45% katoen', g:false},
+];
+function renderCatalog(){
+  const g = document.getElementById('catalog-grid'); if(!g) return;
+  g.innerHTML = CATALOG.map(p => '<a class="card" href="#" data-go="product"><div class="ph"><img src="img/' + (IMG[p.id] || IMG.p1) + '" alt="' + t(p.id + '_t') + '" loading="lazy"></div><div class="b">' + p.brand + '</div><div class="t">' + t(p.id + '_t') + '</div><div class="p mono">' + eur(p.price) + '</div><span class="fibre' + (p.g ? ' g' : '') + '">' + p.fibre + '</span></a>').join('');
+}
+
+/* =============== mechanic 1: fibre gate =============== */
+const FIBRES = {
+  plant: ['linnen','linen','katoen','cotton','biologisch katoen','hennep','hemp','ramie'],
+  animal: ['wol','wool','merino','kasjmier','cashmere','alpaca','zijde','silk'],
+  synthetic: ['polyester','nylon','polyamide','acryl','acrylic','elastaan','elastane'],
+  regen: ['lyocell','viscose','modal'],
+};
+const FIBRE_GROUP = {}; for(const g in FIBRES) FIBRES[g].forEach(f => { FIBRE_GROUP[f] = g; });
+const POLICY = { plant:'allow', animal:'allow', synthetic:'block', regen:'review' };
+const DEMO_PRODUCTS = [
+  {b:'Noordvlas', f:[['linnen',100]]}, {b:'Noordvlas', f:[['linnen',100]]}, {b:'Noordvlas', f:[['linnen',100]]}, {b:'Noordvlas', f:[['linnen',100]]}, {b:'Noordvlas', f:[['linnen',100]]}, {b:'Noordvlas', f:[['linnen',100]]},
+  {b:'Wolveld', f:[['merino',100]]}, {b:'Wolveld', f:[['wol',100]]},
+  {b:'Katoen & Co', f:[['katoen',100]]}, {b:'Katoen & Co', f:[['katoen',97],['elastaan',3]]},
+  {b:'Terre de Lin', f:[['hennep',55],['katoen',45]]},
+  {b:'Zijdevrouw', f:[['lyocell',60],['katoen',40]]},
+];
+function gate(compo, policy){
+  const total = compo.reduce((s, r) => s + (Number(r[1]) || 0), 0);
+  if(!compo.length) return {status:'empty', key:'vn_g0m'};
+  if(Math.abs(total - 100) > 0.01) return {status:'sum', key:'g_sum', vars:{t: total}};
+  for(const r of compo){ if(FIBRE_GROUP[r[0]] === 'synthetic') return {status:'blocked', fibre:r[0], key:'g_blocked', vars:{f:r[0]}}; }
+  for(const r of compo){
+    if(FIBRE_GROUP[r[0]] === 'regen'){
+      if(policy.regen === 'review') return {status:'review', fibre:r[0], key:'g_review', vars:{f:r[0]}};
+      if(policy.regen === 'block') return {status:'blocked', fibre:r[0], key:'g_regenblock', vars:{f:r[0]}};
+    }
+  }
+  if(compo.some(r => !FIBRE_GROUP[r[0]])) return {status:'review', key:'g_unknown'};
+  return {status:'pass', key:'g_pass'};
+}
+function impact(policy){
+  // products affected by the regenerated-cellulose decision = every product containing a regen fibre, whatever the current policy says
+  let n = 0; const brands = new Set();
+  DEMO_PRODUCTS.forEach(p => { if(p.f.some(r2 => FIBRE_GROUP[r2[0]] === 'regen')){ n++; brands.add(p.b); } });
+  return {n, brands: brands.size};
+}
+
+/* =============== mechanic 2: order split =============== */
+const ORDER = {
+  items: [{id:'p1', brand:'Noordvlas', price:89, ship:4.95, qty:1}, {id:'p3', brand:'Wolveld', price:129, ship:0, qty:1}, {id:'p4', brand:'Katoen & Co', price:39, ship:3.95, qty:1}],
+  commission: 0.15, paid: '2027-04-30', delivery: '2027-05-04',
+};
+const round2 = n => Math.round(n * 100) / 100;
+function split(order){
+  const by = {}; order.items.forEach(i => { (by[i.brand] = by[i.brand] || {brand:i.brand, items:[], ship:i.ship}); by[i.brand].items.push(i); });
+  const groups = Object.values(by);
+  const subtotal = round2(order.items.reduce((s, i) => s + i.price * i.qty, 0));
+  const shipping = round2(groups.reduce((s, g) => s + g.ship, 0));
+  const shares = groups.map(g => { const line = g.items.reduce((s, i) => s + i.price * i.qty, 0); return {brand:g.brand, held:round2(line * (1 - order.commission)), fee:round2(line * order.commission)}; });
+  return { groups, subtotal, shipping, total: round2(subtotal + shipping), shares };
+}
+function renderBasket(){
+  const lines = document.getElementById('basket-lines'); if(!lines) return;
+  const s = split(ORDER);
+  lines.innerHTML = s.groups.map(g => '<div class="grpship">' + t('bk_by') + ' ' + g.brand + '</div>' + g.items.map(i =>
+    '<div class="line"><img src="img/' + IMG[i.id] + '" alt="' + t(i.id + '_t') + '"><div><div class="t">' + t(i.id + '_t') + '</div><div class="small">M</div>' +
+    '<div class="qty"><button data-qty="-1" data-id="' + i.id + '">−</button><span>' + i.qty + '</span><button data-qty="1" data-id="' + i.id + '">+</button></div></div><div class="mono">' + eur(i.price * i.qty) + '</div></div>').join('')).join('');
+  document.getElementById('sum').innerHTML = '<tr><td>' + t('bk_sub') + '</td><td class="mono">' + eur(s.subtotal) + '</td></tr>' +
+    '<tr><td>' + t('bk_ship_p', {n: s.groups.length}) + '</td><td class="mono">' + eur(s.shipping) + '</td></tr>' +
+    '<tr class="tot"><td>' + t('tot') + '</td><td class="mono">' + eur(s.total) + '</td></tr>';
+  const link = document.querySelector('.basket-link'); if(link) link.textContent = (LANG === 'nl' ? 'Mandje (' : 'Basket (') + ORDER.items.reduce((s, i) => s + i.qty, 0) + ')';
+}
+document.addEventListener('click', e => {
+  const q = e.target.closest('[data-qty]'); if(!q) return;
+  const it = ORDER.items.find(i => i.id === q.dataset.id); it.qty = Math.max(0, it.qty + Number(q.dataset.qty));
+  if(it.qty === 0) ORDER.items = ORDER.items.filter(i => i !== it);
+  renderBasket(); renderCheckout();
+});
+
+/* =============== checkout =============== */
+const PAY_GROUPS = [
+  {gt:'iDEAL', rows:[{logo:'iDEAL', nm:'iDEAL', hint:'ck_id', fee:'ck_free', bank:true, on:true}]},
+  {gt:'Bancontact', rows:[{logo:'Bc', nm:'Bancontact', hint:'ck_bc', fee:'ck_free'}]},
+  {gt:'ck_cards', rows:[{logo:'VISA', nm:'VISA / Mastercard', hint:null, fee:'ck_free'}]},
+  {gt:'PayPal', rows:[{logo:'PP', nm:'PayPal', hint:null, fee:'ck_free'}]},
+  {gt:'Wallet', rows:[{logo:'Pay', nm:'Apple Pay', hint:null, fee:'ck_free'}, {logo:'GPay', nm:'Google Pay', hint:null, fee:'ck_free'}]},
+  {gt:'ck_kl', rows:[{logo:'Klarna', nm:'Klarna', hint:'ck_kl', fee:'ck_klf'}]},
+];
+const BANKS = ['ABN AMRO', 'ING', 'Rabobank', 'ASN Bank', 'RegioBank', 'SNS', 'Triodos Bank', 'van Lanschot', 'Knab', 'bunq'];
+function renderCheckout(){
+  const pm = document.getElementById('paym'); if(!pm) return;
+  pm.innerHTML = PAY_GROUPS.map((g, gi) => '<div class="grp"><div class="gt">' + (g.gt.startsWith('ck_') ? t(g.gt) : g.gt) + '</div>' + g.rows.map((r, ri) =>
+    '<label class="row' + (r.on ? ' on' : '') + '"><input type="radio" name="pay"' + (r.on ? ' checked' : '') + ' data-g="' + gi + '"><span class="radio"></span><span class="logo">' + r.logo + '</span><span class="nm">' + r.nm + (r.hint ? '<small>' + t(r.hint) + '</small>' : '') + '</span><span class="fee">' + t(r.fee) + '</span></label>' +
+    (r.bank ? '<div class="banklist' + (r.on ? ' on' : '') + '"><select>' + BANKS.map(b => '<option>' + b + '</option>').join('') + '</select></div>' : '')).join('') + '</div>').join('');
+  const s = split(ORDER);
+  document.getElementById('ship-table').innerHTML = s.groups.map(g => '<tr><td>' + g.brand + '</td><td>' + t('ck_items', {n: g.items.reduce((a, i) => a + i.qty, 0)}) + '</td><td class="mono">' + eur(g.ship) + '</td></tr>').join('');
+  document.getElementById('ck-sum').innerHTML = '<tr><td>' + t('bk_sub') + '</td><td class="mono">' + eur(s.subtotal) + '</td></tr><tr><td>' + t('bk_ship_p', {n: s.groups.length}) + '</td><td class="mono">' + eur(s.shipping) + '</td></tr><tr class="tot"><td>' + t('tot') + '</td><td class="mono">' + eur(s.total) + '</td></tr>';
+  document.getElementById('ck-pay').textContent = t('ck_cta', {t: eur(s.total)});
+}
+document.addEventListener('change', e => {
+  const r = e.target.closest('.paym input[name=pay]'); if(!r) return;
+  document.querySelectorAll('.paym label.row').forEach(l => l.classList.remove('on')); r.closest('label').classList.add('on');
+  document.querySelectorAll('.banklist').forEach(b => b.classList.remove('on')); const g = r.closest('.grp'); if(g.querySelector('.banklist')) g.querySelector('.banklist').classList.add('on');
+});
+document.addEventListener('submit', e => { if(e.target.id === 'checkout'){ e.preventDefault(); show('confirm'); } });
+
+/* =============== confirmation =============== */
+function renderConfirm(){
+  const p = document.getElementById('parcels'); if(!p) return;
+  const s = split(ORDER);
+  p.innerHTML = s.groups.map(g => '<div class="pc"><b>' + g.brand + '</b><span class="small">' + g.items.map(i => t(i.id + '_t')).join(', ') + '</span><div class="st">' + t('cf_st') + '</div></div>').join('');
+}
+
+/* =============== vendor =============== */
+function renderVendor(){
+  const v = document.getElementById('vtable'); if(!v) return;
+  const rows = [
+    {id:'p1', fibre:'100% linnen', price:89, stock:'4 / 6 / 2 / 0', st:'live'},
+    {id:'p2', fibre:'100% linnen', price:119, stock:'2 / 5 / 3 / 1', st:'live'},
+    {id:'p7', fibre:'97% katoen, 3% elastaan', price:99, stock:'0 / 0 / 0 / 0', st:'blocked', why:'v_why'},
+    {id:'p8', fibre:'60% lyocell, 40% katoen', price:109, stock:'3 / 4 / 0 / 0', st:'review', why:'v_why2'},
+  ];
+  v.innerHTML = rows.map(r => '<tr' + (r.st === 'blocked' ? ' class="blocked"' : '') + '><td>' + t(r.id + '_t') + '</td><td>' + r.fibre + '</td><td class="mono">' + eur(r.price) + '</td><td class="mono">' + r.stock + '</td>' +
+    '<td><span class="pill ' + (r.st === 'live' ? 'ok' : r.st === 'blocked' ? 'bad' : 'warn') + '">' + t('v_' + r.st) + '</span>' + (r.why ? '<div class="small" style="margin-top:6px">' + t(r.why) + '</div>' : '') + '</td>' +
+    '<td><button class="btn sm o">' + t('v_edit') + '</button></td></tr>').join('');
+}
+let COMPO = [['linnen', 70], ['katoen', 30]];
+const FIBRE_OPTIONS = [...FIBRES.plant, ...FIBRES.animal, ...FIBRES.synthetic, ...FIBRES.regen];
+function renderComp(){
+  const c = document.getElementById('comp'); if(!c) return;
+  c.innerHTML = COMPO.map((row, i) => '<div class="compo"><select data-fi="' + i + '">' + FIBRE_OPTIONS.map(f => '<option' + (f === row[0] ? ' selected' : '') + '>' + f + '</option>').join('') + '</select><input type="number" min="0" max="100" data-pi="' + i + '" value="' + row[1] + '" aria-label="%"></div>').join('') +
+    '<div class="compo" style="grid-template-columns:1fr 100px"><span style="font-size:13px;color:var(--ink-60)">' + t('vn_total') + '</span><span class="mono">' + COMPO.reduce((s, r) => s + (Number(r[1]) || 0), 0) + '%</span></div>';
+  c.querySelectorAll('select[data-fi]').forEach(s => s.onchange = () => { COMPO[+s.dataset.fi][0] = s.value; renderGate(); });
+  c.querySelectorAll('input[data-pi]').forEach(inp => inp.oninput = () => { COMPO[+inp.dataset.pi][1] = inp.value; renderComp(); renderGate(); });
+}
+function renderGate(){
+  const g = document.getElementById('gate'); if(!g) return;
+  const r = gate(COMPO.map(x => [x[0], Number(x[1])]), POLICY);
+  g.className = 'gate ' + ({pass:'ok', review:'warn', blocked:'bad'}[r.status] || '');
+  document.getElementById('gate-msg').innerHTML = t(r.key, r.vars);
+  document.getElementById('np-publish').disabled = r.status !== 'pass';
+}
+document.getElementById('add-fibre').onclick = () => { COMPO.push(['linnen', 0]); renderComp(); renderGate(); };
+document.getElementById('np-save').onclick = () => { document.getElementById('gate-msg').innerHTML = t('vn_saved'); };
+document.getElementById('np-publish').onclick = () => { document.getElementById('gate-msg').innerHTML = t('vn_published'); };
+
+/* =============== admin: fibre policy =============== */
+let PENDING_POLICY = 'review';
+function renderPolicy(){
+  const seg = document.getElementById('regen-seg'); if(!seg) return;
+  seg.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.policy === PENDING_POLICY));
+  const pol = Object.assign({}, POLICY, {regen: PENDING_POLICY});
+  const imp = impact(pol);
+  document.getElementById('impact-n').textContent = imp.n;
+  const key = PENDING_POLICY === 'allow' ? 'af_allow_p' : PENDING_POLICY === 'block' ? 'af_block_p' : 'af_review_p';
+  document.getElementById('impact-p').innerHTML = imp.n ? t(key, {n: imp.n, b: imp.brands}) : t('af_i0');
+}
+document.getElementById('regen-seg').addEventListener('click', e => {
+  const b = e.target.closest('[data-policy]'); if(!b) return; PENDING_POLICY = b.dataset.policy; renderPolicy();
+});
+document.getElementById('policy-apply').onclick = () => { POLICY.regen = PENDING_POLICY; renderPolicy(); renderGate(); document.getElementById('policy-applied').textContent = t('af_applied'); };
+
+/* =============== boot =============== */
+setLang(resolveLang(), false);
+const params = new URLSearchParams(location.search);
+if(params.get('test') === '1') runTests(); else show(params.get('s') || 'home');
+
+/* =============== self-test =============== */
+function runTests(){
+  const results = []; const ok = (name, cond) => results.push([name, !!cond]);
+  ok('gate 100% linen passes', gate([['linnen', 100]], POLICY).status === 'pass');
+  ok('gate 97/3 elastane blocked', gate([['katoen', 97], ['elastaan', 3]], POLICY).status === 'blocked');
+  ok('gate names elastane', gate([['katoen', 97], ['elastaan', 3]], POLICY).fibre === 'elastaan');
+  ok('gate lyocell review by default', gate([['lyocell', 60], ['katoen', 40]], POLICY).status === 'review');
+  ok('gate lyocell passes when allowed', gate([['lyocell', 60], ['katoen', 40]], Object.assign({}, POLICY, {regen:'allow'})).status === 'pass');
+  ok('gate lyocell blocked when blocked', gate([['lyocell', 60], ['katoen', 40]], Object.assign({}, POLICY, {regen:'block'})).status === 'blocked');
+  ok('gate total 90 fails sum', gate([['linnen', 90]], POLICY).status === 'sum');
+  const impR = impact(POLICY), impA = impact(Object.assign({}, POLICY, {regen:'allow'})), impB = impact(Object.assign({}, POLICY, {regen:'block'}));
+  ok('impact review = 1 product (Zijdevrouw)', impR.n === 1 && impR.brands === 1);
+  ok('impact allow = 1 (affected count is policy-independent)', impA.n === 1 && impA.brands === 1);
+  ok('impact block = 1 (still blocked, counted)', impB.n === 1);
+  const s = split(ORDER);
+  ok('3 brands -> 3 sub-orders', s.groups.length === 3);
+  ok('subtotal 257', s.subtotal === 257);
+  ok('shipping 8.90', s.shipping === 8.9);
+  ok('total 265.90', s.total === 265.9);
+  ok('share Noordvlas 75.65', s.shares.find(x => x.brand === 'Noordvlas').held === 75.65);
+  ok('share Wolveld 109.65', s.shares.find(x => x.brand === 'Wolveld').held === 109.65);
+  ok('share Katoen 33.15', s.shares.find(x => x.brand === 'Katoen & Co').held === 33.15);
+  ok('held sum + fees = subtotal', Math.abs(s.shares.reduce((a, b) => a + b.held + b.fee, 0) - 257) < 0.01);
+  ok('hold release = paid + 14', holdDates('2027-04-30', 14) === '2027-05-14');
+  ok('withdrawal 14 on delivery day', withdrawalDaysLeft('2027-05-04', '2027-05-04') === 14);
+  ok('withdrawal 0 on last day', withdrawalDaysLeft('2027-05-04', '2027-05-18') === 0);
+  const ids = STEPS.flatMap(g => g.ids);
+  ids.forEach(id => { show(id); ok('screen ' + id + ' reachable, one on', document.querySelectorAll('.screen.on').length === 1 && document.getElementById('s-' + id).classList.contains('on')); });
+  setLang('en', false); ok('EN switch: pay button translated', document.getElementById('ck-pay').textContent.indexOf('Pay') === 0);
+  setLang('nl', false); ok('NL switch back', document.getElementById('ck-pay').textContent.indexOf('Betaal') === 0);
+  const passed = results.filter(r => r[1]).length;
+  document.title = 'SELFTEST ' + passed + '/' + results.length;
+  console.log(results.map(r => (r[1] ? 'PASS ' : 'FAIL ') + r[0]).join('\n'));
+  show('home');
+}
+function holdDates(paidISO, days){ const d = new Date(paidISO + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + days); return d.toISOString().slice(0, 10); }
+function withdrawalDaysLeft(deliveryISO, todayISO, window){ const d = new Date(deliveryISO + 'T00:00:00Z'), n = new Date(todayISO + 'T00:00:00Z'); return (window || 14) - Math.round((n - d) / 864e5); }
+</script>
+</body>
+</html>
