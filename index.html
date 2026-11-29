@@ -1218,7 +1218,10 @@ body:not(.gt-has-tab) #gt-tabbar{display:none}
 /* v8.1 footer store badges */
 .ft-stores{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 .ft-store{display:inline-flex;align-items:center;gap:9px;height:40px;padding:0 14px 0 12px;border-radius:9px;background:#000;color:#fff;border:1px solid rgba(255,255,255,.28);text-decoration:none;min-width:150px}
-.ft-store svg.ft-logo{width:24px;height:24px;flex:none;stroke:none;fill:none;display:block}
+.ft-store svg.ft-logo{width:24px;height:24px;flex:none;display:block;fill:#fff}
+footer.shop .ft-store svg.ft-logo,footer.shop .ft-store svg.ft-logo *{stroke:none!important}
+footer.shop .ft-store b,footer.shop .ft-store small{color:#fff!important;text-transform:none;letter-spacing:0}
+footer.shop .ft-store small{color:rgba(255,255,255,.82)!important;font-size:10px}
 .ft-store span{display:grid;line-height:1.05}
 .ft-store small{font-size:9px;letter-spacing:.02em;color:rgba(255,255,255,.8)}
 .ft-store b{font:500 14px/1.1 var(--sans);color:#fff}
@@ -2887,7 +2890,7 @@ function renderShopChrome(){
         '<span>' + ico('<path d="M3 12h13"/><path d="M11 6l6 6-6 6"/>') + t('ft_trust3') + '</span></div>' +
         '<div class="ft-stores">' +
         '<a class="ft-store" href="#" data-noact="1" aria-label="' + t('ft_ios') + ' ' + t('ft_ios_b') + '">' +
-        '<svg class="ft-logo" viewBox="0 0 24 24" aria-hidden="true" fill="#fff"><path d="M16.37 12.6c-.02-2.06 1.68-3.05 1.76-3.1-.96-1.4-2.45-1.6-2.98-1.62-1.27-.13-2.48.75-3.12.75-.64 0-1.64-.73-2.7-.71-1.39.02-2.67.81-3.38 2.05-1.44 2.5-.37 6.19 1.03 8.22.69.99 1.51 2.1 2.58 2.06 1.04-.04 1.43-.67 2.68-.67 1.25 0 1.6.67 2.7.65 1.12-.02 1.82-1.01 2.5-2 .79-1.15 1.11-2.27 1.13-2.33-.02-.01-2.17-.84-2.2-3.3z"/><path d="M14.6 6.2c.57-.69.95-1.65.85-2.6-.82.03-1.8.54-2.39 1.23-.52.61-.98 1.58-.86 2.51.91.07 1.84-.46 2.4-1.14z"/></svg>' +
+        '<svg class="ft-logo" viewBox="0 0 24 24" aria-hidden="true" style="fill:#fff"><path fill="#fff" d="M16.37 12.6c-.02-2.06 1.68-3.05 1.76-3.1-.96-1.4-2.45-1.6-2.98-1.62-1.27-.13-2.48.75-3.12.75-.64 0-1.64-.73-2.7-.71-1.39.02-2.67.81-3.38 2.05-1.44 2.5-.37 6.19 1.03 8.22.69.99 1.51 2.1 2.58 2.06 1.04-.04 1.43-.67 2.68-.67 1.25 0 1.6.67 2.7.65 1.12-.02 1.82-1.01 2.5-2 .79-1.15 1.11-2.27 1.13-2.33-.02-.01-2.17-.84-2.2-3.3z"/><path fill="#fff" d="M14.6 6.2c.57-.69.95-1.65.85-2.6-.82.03-1.8.54-2.39 1.23-.52.61-.98 1.58-.86 2.51.91.07 1.84-.46 2.4-1.14z"/></svg>' +
         '<span><small>' + t('ft_ios') + '</small><b>' + t('ft_ios_b') + '</b></span></a>' +
         '<a class="ft-store" href="#" data-noact="1" aria-label="' + t('ft_android') + ' ' + t('ft_android_b') + '">' +
         '<svg class="ft-logo" viewBox="0 0 24 24" aria-hidden="true"><path fill="#00D7FE" d="M3.6 1.8 13.7 12 3.6 22.2c-.37-.2-.6-.6-.6-1.1V2.9c0-.5.23-.9.6-1.1z"/><path fill="#00F076" d="M17.1 8.6 4.1 1.2c-.17-.1-.35-.15-.53-.17L13.7 12l3.4-3.4z"/><path fill="#FFC900" d="M17.1 15.4 20.6 13.4c.9-.5.9-1.8 0-2.3l-3.5-2-3.4 3.4 3.4 3.4z"/><path fill="#FF3A44" d="M3.56 22.97c.19-.02.37-.08.54-.17l13-7.4-3.4-3.4L3.56 22.97z"/></svg>' +
